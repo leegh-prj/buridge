@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<meta name="theme-color" content="#0C2040">
+<meta name="description" content="15문제로 알아보는 나의 부동산 레벨 — Lv.0 빈 땅의 부린이부터 Lv.10 도시를 설계하는 마스터까지. 결과 카드를 친구와 비교해 보세요.">
+<meta property="og:site_name" content="부릿지 BuRIDGE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="나의 부동산 레벨은? — 부릿지 레벨테스트 Lv.0~10">
+<meta property="og:description" content="15문제, 약 5분. 빈 땅에서 시작해 집·아파트·도시까지 — 내 부동산 지식이 몇 레벨인지 확인하고 친구와 비교해 보세요.">
+<meta property="og:url" content="https://buridge.vercel.app/부동산_레벨테스트_2026.html">
+<meta property="og:image" content="https://buridge.vercel.app/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="나의 부동산 레벨은? — 부릿지 레벨테스트">
+<meta name="twitter:description" content="15문제로 Lv.0 빈 땅부터 Lv.10 도시까지, 내 부동산 레벨 확인하기">
+<meta name="twitter:image" content="https://buridge.vercel.app/og-image.svg">
+<title>부동산 레벨테스트 | 부릿지 BuRIDGE</title>
+<script>try{var t=localStorage.getItem('buridge-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F3F6FB;--sf:#FFFFFF;--sf2:#F7F9FC;--rule:#D8E0EC;
+  --ink:#1A2E44;--ink2:#374F6B;--ink3:#576E83;
+  --navy:#0C2040;--navy2:#13305A;--accent:#2563EB;--blue-lt:#EBF1FF;
+  --lit:#F5B83D;--lit-lt:#FFF6E2;
+  --ok:#0A6E42;--ok-lt:#E4F3EC;--dn:#B71C1C;--dn-lt:#FFEBEE;
+  --font:Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A2E;--sf:#152235;--sf2:#11203A;--rule:#22365A;
+  --ink:#D0E0F0;--ink2:#8AAAC8;--ink3:#8299B4;
+  --accent:#6AA0F0;--blue-lt:#0F2142;--lit-lt:#2A2210;
+  --ok:#4CC08A;--ok-lt:#0A2018;--dn:#F07070;--dn-lt:#2A0A0A;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E1A2E;--sf:#152235;--sf2:#11203A;--rule:#22365A;
+  --ink:#D0E0F0;--ink2:#8AAAC8;--ink3:#8299B4;
+  --accent:#6AA0F0;--blue-lt:#0F2142;--lit-lt:#2A2210;
+  --ok:#4CC08A;--ok-lt:#0A2018;--dn:#F07070;--dn-lt:#2A0A0A;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6;}
+button{cursor:pointer;font-family:inherit;}
+a{color:inherit;}
+.hd{background:var(--navy);height:50px;display:flex;align-items:center;padding:0 16px;gap:10px;}
+.hd-back{color:#7AA0C8;font-size:.75rem;text-decoration:none;display:inline-flex;align-items:center;min-height:32px;}
+.hd-sep{color:#2A4870;}
+.hd-title{font-size:.9rem;font-weight:700;color:#D0E0F0;}
+.hd-right{margin-left:auto;}
+.hd-link{color:#7AA0C8;font-size:.75rem;text-decoration:none;border:1px solid #1E3A60;border-radius:6px;padding:5px 10px;}
+.main{max-width:720px;margin:0 auto;padding:22px 16px 80px;}
+.hero{text-align:center;padding:10px 0 4px;}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.14em;color:var(--accent);}
+.hero h1{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;letter-spacing:-.03em;line-height:1.3;margin:.4rem 0 .5rem;}
+.hero p{color:var(--ink2);font-size:.92rem;max-width:520px;margin:0 auto;word-break:keep-all;}
+.hero-art{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;}
+.hero-art div{width:96px;height:96px;}
+.meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 18px;}
+.meta span{background:var(--sf);border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;color:var(--ink2);}
+.btn{border:none;border-radius:12px;padding:13px 22px;font-size:.95rem;font-weight:800;}
+.btn-main{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);}
+.btn-main:disabled{background:var(--rule);color:var(--ink3);box-shadow:none;cursor:default;}
+.btn-ghost{background:var(--sf);color:var(--ink2);border:1px solid var(--rule);}
+.start{display:block;width:100%;max-width:360px;margin:0 auto;font-size:1.05rem;padding:15px;}
+.sh{font-size:.95rem;font-weight:800;margin:30px 0 10px;letter-spacing:-.02em;}
+.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;}
+.rung{background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:8px;text-align:center;}
+.rung .a{width:100%;aspect-ratio:1;}
+.rung .a svg{width:100%;height:auto;display:block;}
+.rung b{display:block;font-size:.78rem;color:var(--accent);margin-top:5px;}
+.rung span{display:block;font-size:.75rem;color:var(--ink2);line-height:1.35;word-break:keep-all;}
+.rung.me{border:2px solid var(--lit);box-shadow:0 0 0 3px var(--lit-lt);}
+.how{background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;font-size:.82rem;color:var(--ink2);line-height:1.75;}
+.how b{color:var(--ink);}
+/* 문제 */
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.qbar{flex:1;height:12px;background:var(--sf2);border:1px solid var(--rule);border-radius:8px;overflow:hidden;}
+.qbar i{display:block;height:100%;background:var(--lit);transition:width .3s;}
+.qn{font-size:.82rem;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;}
+.qcard{background:var(--sf);border:1px solid var(--rule);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(12,32,64,.05);}
+.qfl{font-size:.75rem;font-weight:800;color:var(--ink3);margin-bottom:6px;}
+.qfl em{font-style:normal;color:#9A6A00;background:var(--lit-lt);border-radius:8px;padding:1px 8px;margin-left:4px;}
+.qq{font-size:1.02rem;font-weight:800;line-height:1.55;margin-bottom:14px;word-break:keep-all;}
+.opts{display:grid;gap:8px;}
+.opt{text-align:left;border:1.5px solid var(--rule);background:var(--sf2);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:.9rem;line-height:1.5;display:flex;gap:10px;}
+.opt .n{font-weight:900;color:var(--accent);flex:none;}
+.opt:hover:not(:disabled){border-color:var(--accent);}
+.opt.ok{border-color:var(--ok);background:var(--ok-lt);}
+.opt.ng{border-color:var(--dn);background:var(--dn-lt);}
+.opt:disabled{cursor:default;}
+.exp{margin-top:12px;font-size:.84rem;color:var(--ink2);background:var(--sf2);border-radius:10px;padding:10px 12px;line-height:1.7;display:none;}
+.exp.on{display:block;}
+.exp b.o{color:var(--ok);} .exp b.x{color:var(--dn);}
+.qfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;}
+.skip{background:none;border:none;color:var(--ink3);font-size:.82rem;font-weight:700;text-decoration:underline;margin-right:auto;}
+/* 결과 */
+.rec{display:grid;gap:10px;margin-top:8px;}
+.rec a{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:13px 15px;text-decoration:none;}
+.rec a:hover{border-color:var(--accent);}
+.rec .ic{font-size:1.4rem;flex:none;}
+.rec b{display:block;font-size:.92rem;}
+.rec span{font-size:.78rem;color:var(--ink2);}
+.flmap{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin-top:8px;}
+.flmap i{display:block;height:26px;border-radius:4px;background:var(--sf2);border:1px solid var(--rule);font-style:normal;font-size:.75rem;font-weight:800;color:var(--ink3);text-align:center;line-height:24px;}
+.flmap i.ok{background:var(--lit);border-color:#D99A1E;color:#3A2600;}
+.flmap i.ng{background:var(--dn-lt);border-color:var(--dn);color:var(--dn);}
+.flcap{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink3);margin-top:4px;}
+.wrong{margin-top:8px;display:grid;gap:8px;}
+.wrong details{background:var(--sf);border:1px solid var(--rule);border-radius:10px;padding:10px 13px;font-size:.84rem;}
+.wrong summary{cursor:pointer;font-weight:700;}
+.wrong p{margin-top:6px;color:var(--ink2);line-height:1.7;}
+.again{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap;}
+.disc{font-size:.75rem;color:var(--ink3);margin-top:26px;line-height:1.8;}
+@media(max-width:520px){.flmap i{font-size:0;height:20px;}}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <a class="hd-back" href="./index.html">🌉 부릿지</a>
+  <span class="hd-sep">/</span>
+  <span class="hd-title">레벨테스트</span>
+  <div class="hd-right"><a class="hd-link" href="./부동산_학습로드맵_2026.html">학습 로드맵 →</a></div>
+</div>
+
+<div class="main" id="app"><div style="text-align:center;padding:40px;color:var(--ink3)">불러오는 중…</div></div>
+
+<script src="lessons.js"></script>
+<script src="curriculum.js"></script>
+<script src="share-card.js"></script>
+<script>
+// ─── 레벨테스트: 로드맵 1~15층에서 한 문제씩, 위층일수록 배점이 큼 ───
+const KEY = 'buridge-level-v1';
+const T = BuridgeCard.TIERS;
+const $app = document.getElementById('app');
+const lessonOf = ref => /^i\d+$/.test(ref) ? LESSONS[+ref.slice(1)] : LESSONS.find(l => String(l.num) === ref);
+const weight = f => 1 + (f - 1) / 7;   // 1층 1점 → 15층 3점
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const AREAS = [
+  { name: '기초·거래', f: [1, 2] }, { name: '대출·세금', f: [3, 4] }, { name: '전월세·청약', f: [5, 6] },
+  { name: '시장·정책', f: [7, 8] }, { name: '정비사업·투자', f: [9, 10] }, { name: '심화', f: [11, 12, 13, 14, 15] }
+];
+let Q = [], at = 0;
+
+function intro() {
+  let last = null; try { last = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  $app.innerHTML = `
+  <div class="hero">
+    <div class="eyebrow">BuRIDGE LEVEL TEST</div>
+    <h1>나의 부동산 레벨은?</h1>
+    <p>빈 땅에서 시작해 집, 아파트, 도시까지. 15문제로 내 부동산 지식이 <b>Lv.0~10</b> 중 어디쯤인지 확인하고, 결과 카드를 친구와 비교해 보세요.</p>
+    <div class="hero-art"><div>${BuridgeCard.art(0, 96)}</div><div>${BuridgeCard.art(5, 96)}</div><div>${BuridgeCard.art(10, 96)}</div></div>
+  </div>
+  <div class="meta"><span>📝 15문제</span><span>⏱ 약 5분</span><span>🏗 1층~15층 골고루</span><span>🔁 할 때마다 다른 문제</span></div>
+  <button class="btn btn-main start" onclick="start()">${last ? '다시 테스트하기' : '테스트 시작'}</button>
+  ${last ? `<p style="text-align:center;font-size:.82rem;color:var(--ink2);margin-top:10px">지난 결과: <b>Lv.${last.lv} ${esc(T[last.lv].name)}</b> (${last.correct}/${last.total}) · <a href="#" onclick="showLast();return false">결과 카드 다시 보기</a></p>` : ''}
+  <div class="sh">레벨 11단계 — 빈 땅에서 도시까지</div>
+  <div class="ladder">${T.map((t, i) => `<div class="rung ${last && last.lv === i ? 'me' : ''}"><div class="a">${BuridgeCard.art(i, 120)}</div><b>Lv.${i}</b><span>${esc(t.name)}</span></div>`).join('')}</div>
+  <div class="sh">어떻게 레벨을 매기나요?</div>
+  <div class="how">
+    · 부릿지 <a href="./부동산_학습로드맵_2026.html">학습 로드맵</a>의 <b>1층(기초 용어)부터 15층(펜트하우스 — 사이클과 실전 판단)</b>까지 층마다 한 문제씩 나옵니다.<br>
+    · 위층 문제일수록 배점이 큽니다. 1층 문제는 1점, 15층 문제는 3점입니다(총 30점).<br>
+    · 받은 점수 비율로 Lv.0~10을 정합니다. 결과와 함께 <b>어느 층부터 공부하면 좋은지</b>도 알려 드립니다.<br>
+    · 문제는 강의 퀴즈에서 무작위로 고르므로, 다시 하면 다른 문제가 나옵니다. 모르면 "모르겠어요"를 눌러도 됩니다.
+  </div>
+  <div class="disc">· 재미로 보는 학습 진단이며, 공인 시험이나 투자 실력을 평가하지 않습니다.<br>· 대출·세금 규칙은 자주 바뀝니다. 강의를 쓴 시점 이후 바뀐 내용은 <a href="./부동산_정책모음_2026.html">정책 모음</a>에서 확인하세요.</div>`;
+  BuridgeCard.friend($app, start);
+}
+
+function start() {
+  Q = CURRICULUM.map(fl => {
+    const pool = fl.refs.map(r => ({ r, l: lessonOf(r) })).filter(x => x.l && x.l.quiz && x.l.quiz.opts && x.l.quiz.opts.length >= 2);
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const order = shuffle(pick.l.quiz.opts.map((_, i) => i));
+    return { fl, ref: pick.r, l: pick.l, order, ans: order.indexOf(pick.l.quiz.ans), picked: null };
+  });
+  at = 0; draw(); scrollTo(0, 0);
+}
+
+function draw() {
+  const q = Q[at], qz = q.l.quiz, done = q.picked !== null;
+  $app.innerHTML = `
+  <div class="qtop"><div class="qbar"><i style="width:${Math.round(at / Q.length * 100)}%"></i></div><div class="qn">${at + 1} / ${Q.length}</div></div>
+  <div class="qcard">
+    <div class="qfl">${q.fl.f}층 · ${esc(q.fl.name)}<em>${weight(q.fl.f).toFixed(1).replace('.0', '')}점</em></div>
+    <div class="qq">${esc(qz.q)}</div>
+    <div class="opts">${q.order.map((oi, k) => `<button class="opt ${done ? (k === q.ans ? 'ok' : k === q.picked ? 'ng' : '') : ''}" ${done ? 'disabled' : ''} onclick="pick(${k})"><span class="n">${k + 1}</span><span>${esc(qz.opts[oi])}</span></button>`).join('')}</div>
+    <div class="exp ${done ? 'on' : ''}">${done ? `${q.picked === q.ans ? '<b class="o">정답!</b> ' : `<b class="x">${q.picked < 0 ? '정답은 ' + (q.ans + 1) + '번' : '아쉬워요 — 정답은 ' + (q.ans + 1) + '번'}</b> `}${esc(qz.explain || '')}` : ''}</div>
+    <div class="qfoot">${done ? '' : '<button class="skip" onclick="pick(-1)">모르겠어요</button>'}<button class="btn btn-main" ${done ? '' : 'disabled'} onclick="next()">${at === Q.length - 1 ? '결과 보기' : '다음 문제 →'}</button></div>
+  </div>`;
+}
+function pick(k) { if (Q[at].picked !== null) return; Q[at].picked = k; draw(); }
+function next() { if (at < Q.length - 1) { at++; draw(); scrollTo(0, 0); } else result(); }
+
+function result() {
+  const max = Q.reduce((s, q) => s + weight(q.fl.f), 0);
+  const got = Q.reduce((s, q) => s + (q.picked === q.ans ? weight(q.fl.f) : 0), 0);
+  const lv = Math.max(0, Math.min(10, Math.round(got / max * 10)));
+  const correct = Q.filter(q => q.picked === q.ans).length;
+  const firstMiss = Q.find(q => q.picked !== q.ans);
+  const startF = firstMiss ? firstMiss.fl.f : null;
+  const rate = a => { const qs = Q.filter(q => a.f.includes(q.fl.f)); return qs.filter(q => q.picked === q.ans).length / qs.length; };
+  const ranked = AREAS.map(a => ({ a, r: rate(a) })).sort((x, y) => y.r - x.r);
+  const best = ranked[0].r > 0 ? ranked[0].a.name : '—';
+  const chips = [['정답', `${correct}/${Q.length}`], ['강점', best], ['추천', startF ? `${startF}층부터` : '전 층 통과']];
+  const rec = { lv, correct, total: Q.length, chips, startF, map: Q.map(q => q.picked === q.ans ? 1 : 0), at: Date.now() };
+  try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {}
+  showResult(rec, Q);
+}
+
+function showResult(rec, qs) {
+  const t = T[rec.lv];
+  $app.innerHTML = `<div class="hero" style="padding-bottom:12px"><div class="eyebrow">RESULT</div><h1 style="font-size:1.4rem">테스트 완료! 결과 카드를 친구에게 보내 보세요</h1></div><div id="card"></div>
+  <div class="sh">층별 결과 — 불 켜진 층이 맞힌 문제</div>
+  <div class="flmap">${rec.map.map((m, i) => `<i class="${m ? 'ok' : 'ng'}">${i + 1}</i>`).join('')}</div>
+  <div class="flcap"><span>1층 기초</span><span>15층 펜트하우스</span></div>
+  <div class="sh">다음 단계</div>
+  <div class="rec">
+    ${rec.startF ? `<a href="./부동산_학습로드맵_2026.html?floor=${rec.startF}"><span class="ic">🏗️</span><div><b>학습 로드맵 ${rec.startF}층부터 시작</b><span>처음 틀린 문제가 나온 층입니다. 그 아래층은 준공검사로 빠르게 넘어갈 수 있어요.</span></div></a>` : `<a href="./부동산_학습로드맵_2026.html?floor=15"><span class="ic">🏙️</span><div><b>펜트하우스까지 전부 정답!</b><span>로드맵에서 준공검사로 층을 빠르게 올려 보세요.</span></div></a>`}
+    <a href="./부동산_일일학습_2026.html"><span class="ic">📰</span><div><b>오늘의 강의</b><span>매일 뉴스에 맞춘 새 강의 2개 — 레벨을 꾸준히 올리는 가장 쉬운 방법</span></div></a>
+    <a href="./부동산_시험_2026.html"><span class="ic">📝</span><div><b>10단계 모의고사</b><span>분야별로 더 깊게 확인하고 싶다면</span></div></a>
+  </div>
+  ${qs ? `<div class="sh">틀린 문제 다시 보기</div><div class="wrong">${qs.filter(q => q.picked !== q.ans).map(q => `<details><summary>${q.fl.f}층 · ${esc(q.l.quiz.q)}</summary><p><b>정답: ${esc(q.l.quiz.opts[q.l.quiz.ans])}</b><br>${esc(q.l.quiz.explain || '')}<br><a href="./부동산_일일학습_2026.html?lesson=${q.ref}">관련 강의 보기 →</a></p></details>`).join('') || '<p style="font-size:.85rem;color:var(--ink2)">틀린 문제가 없어요 👏</p>'}</div>` : ''}
+  <div class="again"><button class="btn btn-ghost" onclick="start()">다시 테스트 (새 문제)</button><a class="btn btn-main" style="text-decoration:none" href="./부동산_학습로드맵_2026.html${rec.startF ? '?floor=' + rec.startF : ''}">로드맵으로 →</a></div>`;
+  BuridgeCard.render(document.getElementById('card'), rec);
+  scrollTo(0, 0);
+}
+function showLast() { try { const r = JSON.parse(localStorage.getItem(KEY)); if (r) showResult(r, null); } catch (e) {} }
+
+if (typeof LESSONS === 'undefined' || typeof CURRICULUM === 'undefined') $app.innerHTML = '<p style="text-align:center;padding:40px">문제를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>';
+else intro();
+</script>
+</body>
+</html>

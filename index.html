@@ -397,13 +397,23 @@ footer{
       <span style="width:10px;height:22px;background:#F5B83D;border-radius:2px;"></span><span style="width:10px;height:34px;background:#F5B83D;border-radius:2px;"></span><span style="width:10px;height:46px;background:#2A4A78;border-radius:2px;"></span>
     </div>
     <div style="flex:1;min-width:200px;">
-      <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;color:#F5B83D;margin-bottom:3px;">🆕 학습 로드맵 · 10층 빌딩 올리기</div>
-      <div style="font-size:1rem;font-weight:800;letter-spacing:-.02em;">1층 기초부터 10층 투자 전략까지, 순서대로 배우기</div>
-      <div style="font-size:.75rem;color:#7F9CBC;margin-top:2px;" id="rmBannerSub">94개 강의 · 퀴즈를 맞히면 창문에 불이 켜지고, 준공검사를 통과하면 다음 층이 열립니다</div>
+      <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;color:#F5B83D;margin-bottom:3px;">🆕 학습 로드맵 · 15층 빌딩 올리기</div>
+      <div style="font-size:1rem;font-weight:800;letter-spacing:-.02em;">1층 기초부터 15층 펜트하우스까지, 순서대로 배우기</div>
+      <div style="font-size:.75rem;color:#7F9CBC;margin-top:2px;" id="rmBannerSub">130개 강의 · 퀴즈를 맞히면 창문에 불이 켜지고, 준공검사를 통과하면 다음 층이 열립니다</div>
     </div>
     <span style="background:#2563EB;color:#fff;font-weight:800;font-size:.8rem;padding:9px 16px;border-radius:8px;flex-shrink:0;" id="rmBannerBtn">시작하기 →</span>
   </a>
   <script>try{var rm=JSON.parse(localStorage.getItem('buridge-roadmap-v1'));if(rm&&rm.done){var n=Object.keys(rm.done).length,fl=Object.keys(rm.floors||{}).length;if(n||fl){document.getElementById('rmBannerSub').textContent='내 진도: 완료 '+n+'개 호실 · '+fl+'개 층 준공 · 연면적 '+(rm.area||0)+'㎡';document.getElementById('rmBannerBtn').textContent='이어서 학습 →';}}}catch(e){}</script>
+  <a class="level-banner" href="./부동산_레벨테스트_2026.html" style="display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#FFF1C2,#FFD9C8);border-radius:12px;padding:14px 20px;margin-bottom:12px;text-decoration:none;color:#4A2A18;flex-wrap:wrap;">
+    <span style="font-size:1.8rem;flex-shrink:0;" aria-hidden="true">🌱→🏙️</span>
+    <div style="flex:1;min-width:200px;">
+      <div style="font-size:.75rem;font-weight:800;letter-spacing:.1em;color:#C2410C;margin-bottom:2px;">🆕 부동산 레벨테스트 · Lv.0~10</div>
+      <div style="font-size:1rem;font-weight:800;letter-spacing:-.02em;">나의 부동산 레벨은? 15문제로 확인하고 친구와 비교하기</div>
+      <div style="font-size:.75rem;color:#7A4A2A;margin-top:2px;" id="lvBannerSub">빈 땅의 부린이부터 도시를 설계하는 마스터까지 · 결과 카드 이미지 저장·공유</div>
+    </div>
+    <span style="background:#C2410C;color:#fff;font-weight:800;font-size:.8rem;padding:9px 16px;border-radius:8px;flex-shrink:0;">테스트 시작 →</span>
+  </a>
+  <script>try{var lv=JSON.parse(localStorage.getItem('buridge-level-v1'));if(lv&&lv.lv>=0)document.getElementById('lvBannerSub').textContent='내 최근 결과: Lv.'+lv.lv+' ('+lv.correct+'/'+lv.total+') · 다시 해서 레벨을 올려 보세요';}catch(e){}</script>
   <div class="path-strip">
     <div class="path-card pc-begin">
       <div class="pc-label begin">입문 · Beginner</div>

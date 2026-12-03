@@ -8,16 +8,16 @@
 <meta name="theme-color" content="#0C2040">
 <meta property="og:site_name" content="부릿지 BuRIDGE">
 <meta property="og:type" content="website">
-<meta property="og:title" content="학습 로드맵 — 10층 빌딩 올리기 | 부릿지 BuRIDGE">
-<meta property="og:description" content="부동산 기초부터 투자 전략까지, 94개 강의를 10개 층으로 나눈 순서대로 배우는 커리큘럼. 층마다 준공검사를 통과하면 다음 층이 열립니다.">
+<meta property="og:title" content="학습 로드맵 — 15층 빌딩 올리기 | 부릿지 BuRIDGE">
+<meta property="og:description" content="부동산 기초부터 펜트하우스까지, 130개 강의를 15개 층으로 나눈 순서대로 배우는 커리큘럼. 층마다 준공검사를 통과하면 다음 층이 열립니다.">
 <meta property="og:url" content="https://buridge.vercel.app/부동산_학습로드맵_2026.html">
 <meta property="og:image" content="https://buridge.vercel.app/og-image.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="학습 로드맵 — 10층 빌딩 올리기 | 부릿지 BuRIDGE">
-<meta name="twitter:description" content="부동산 기초부터 투자 전략까지, 94개 강의를 10개 층으로 나눈 순서대로 배우는 커리큘럼.">
+<meta name="twitter:title" content="학습 로드맵 — 15층 빌딩 올리기 | 부릿지 BuRIDGE">
+<meta name="twitter:description" content="부동산 기초부터 펜트하우스까지, 130개 강의를 15개 층으로 나눈 순서대로 배우는 커리큘럼.">
 <meta name="twitter:image" content="https://buridge.vercel.app/og-image.svg">
 <title>학습 로드맵 | 부릿지 BuRIDGE</title>
 <script>try{var t=localStorage.getItem('buridge-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
@@ -250,8 +250,8 @@ a{color:inherit;}
 <div class="hero">
   <div class="hero-in">
     <div>
-      <div class="hero-eyebrow">Learning Roadmap · 10층 빌딩 올리기</div>
-      <h1>1층 기초부터 10층 투자 전략까지,<br>한 층씩 지어 올리는 부동산 공부</h1>
+      <div class="hero-eyebrow">Learning Roadmap · 15층 빌딩 올리기</div>
+      <h1>1층 기초부터 15층 펜트하우스까지,<br>한 층씩 지어 올리는 부동산 공부</h1>
       <p class="hero-sub">강의 한 개는 호실 하나입니다. 퀴즈를 맞히면 창문에 불이 켜지고, 한 층을 다 채운 뒤 <b style="color:#E8F0FA">준공검사</b>를 통과하면 다음 층 공사가 시작됩니다.</p>
     </div>
     <div class="stats" id="stats"></div>
@@ -300,21 +300,9 @@ a{color:inherit;}
 </div>
 
 <script src="lessons.js"></script>
+<script src="curriculum.js"></script>
 <script>
-// ─── 커리큘럼: 일일학습 강의를 층(단원)별로 배치 ───
-// 강의 참조: 'i숫자' = 번호 없는 초기 강의의 순서(0부터), 숫자 = 강의 번호(num)
-const CURRICULUM = [
-  { f: 1, name: '첫걸음', desc: '면적·주택 유형·가격 보는 법 — 부동산 기본 용어', refs: ['i21', 'i48', 'i0', 'i51', 'i13', 'i69'] },
-  { f: 2, name: '집 사는 과정', desc: '임장부터 계약·잔금·등기까지 거래의 순서', refs: ['i61', 'i60', 'i22', 'i23', 'i43', 'i42'] },
-  { f: 3, name: '대출과 금리', desc: 'LTV·DSR, 고정·변동금리, 정책대출, 기준금리', refs: ['i1', 'i54', 'i127', '147', 'i40', 'i9', '146', '186', '188', '217', '208'] },
-  { f: 4, name: '세금', desc: '살 때·가질 때·팔 때 — 취득세·종부세·양도세', refs: ['i49', 'i2', 'i20', '144', '145', 'i36', '193', '212', '220', '221'] },
-  { f: 5, name: '전세와 월세', desc: '전세가율, 임차인 보호, 전세사기 예방, 월세화', refs: ['i7', 'i52', 'i18', 'i62', '163', 'i46', '184', '201', '206', '204'] },
-  { f: 6, name: '청약과 분양', desc: '청약 제도·가점, 분양권, 경쟁률과 미달 읽기', refs: ['i17', 'i59', 'i57', 'i71', 'i24', '169', '179', '187', '191', '202'] },
-  { f: 7, name: '시장 읽기', desc: '가격지수·매물·거래량·심리지수로 시장 온도 재기', refs: ['151', '162', '148', '161', '158', '175', 'i31', '199', '205', '210', '215', '214'] },
-  { f: 8, name: '정책과 규제', desc: '토허구역·규제지역, 공급 지표, 대출 규제의 이유', refs: ['156', '174', '173', '149', '154', '165', '182', '192', '172', '218'] },
-  { f: 9, name: '재건축·재개발·경매', desc: '정비사업의 절차와 분담금, 경매 기초', refs: ['i25', '143', 'i38', '181', '141', '142', '185', '190', '200', '170'] },
-  { f: 10, name: '투자 전략', desc: '레버리지·수익률·리츠·분산, 주거 사다리', refs: ['i19', 'i26', 'i4', 'i56', 'i55', 'i58', '155', '166', '213'] },
-];
+// 커리큘럼(CURRICULUM)은 curriculum.js — 레벨테스트와 공유
 const EXAM_N = 5, EXAM_PASS = 4;
 const STEP_NAMES = ['개념', '공식', '예시', '팁', '퀴즈'];
 
@@ -397,7 +385,7 @@ function render() {
     <div class="stat"><div class="stat-v">${doneCount()}/${total()}</div><div class="stat-l">완료한 호실</div></div>
     <div class="stat"><div class="stat-v">${st.area.toLocaleString()}㎡</div><div class="stat-l">쌓은 연면적</div></div>
     <div class="stat"><div class="stat-v">${liveStreak()}일</div><div class="stat-l">연속 학습</div></div>`;
-  document.getElementById('roof').textContent = passed === CURRICULUM.length ? '🎉 준공 완료 — 10층 빌딩 완성' : `공정률 ${pct}% · ${passed}개 층 준공`;
+  document.getElementById('roof').textContent = passed === CURRICULUM.length ? '🎉 준공 완료 — 15층 빌딩 완성' : `공정률 ${pct}% · ${passed}개 층 준공`;
 
   const nx = nextLesson();
   const rs = document.getElementById('resume');
@@ -624,6 +612,7 @@ if (typeof LESSONS === 'undefined') {
   document.getElementById('floors').innerHTML = '<div class="floor"><div class="loading">강의를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div></div>';
   document.getElementById('resume').innerHTML = '';
 } else {
+  try { const qf = +new URLSearchParams(location.search).get('floor'); if (qf >= 1 && qf <= CURRICULUM.length) selFloor = qf; } catch (e) {}
   render();
 }
 </script>
