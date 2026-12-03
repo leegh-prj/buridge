@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="부릿지 BuRIDGE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="학습 로드맵 — 10층 빌딩 올리기 | 부릿지 BuRIDGE">
-<meta property="og:description" content="부동산 기초부터 투자 전략까지, 63개 강의를 10개 층으로 나눈 순서대로 배우는 커리큘럼. 층마다 준공검사를 통과하면 다음 층이 열립니다.">
+<meta property="og:description" content="부동산 기초부터 투자 전략까지, 94개 강의를 10개 층으로 나눈 순서대로 배우는 커리큘럼. 층마다 준공검사를 통과하면 다음 층이 열립니다.">
 <meta property="og:url" content="https://buridge.vercel.app/부동산_학습로드맵_2026.html">
 <meta property="og:image" content="https://buridge.vercel.app/og-image.svg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="학습 로드맵 — 10층 빌딩 올리기 | 부릿지 BuRIDGE">
-<meta name="twitter:description" content="부동산 기초부터 투자 전략까지, 63개 강의를 10개 층으로 나눈 순서대로 배우는 커리큘럼.">
+<meta name="twitter:description" content="부동산 기초부터 투자 전략까지, 94개 강의를 10개 층으로 나눈 순서대로 배우는 커리큘럼.">
 <meta name="twitter:image" content="https://buridge.vercel.app/og-image.svg">
 <title>학습 로드맵 | 부릿지 BuRIDGE</title>
 <script>try{var t=localStorage.getItem('buridge-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
@@ -141,6 +141,34 @@ a{color:inherit;}
 .room-st{font-size:.75rem;flex-shrink:0;}
 .f-toggle{font-size:.75rem;color:var(--ink3);background:none;border:none;margin-left:auto;font-weight:700;}
 .ground{height:34px;margin:0 -10px;background:var(--navy);border-radius:0 0 8px 8px;display:flex;align-items:center;justify-content:center;color:#7F9CBC;font-size:.75rem;font-weight:700;letter-spacing:.06em;}
+.site{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start;}
+.tower-wrap{position:sticky;top:14px;padding-top:22px;}
+.tower-wrap .roof{margin:0 22px;}
+.tower-wrap .ground{margin:0 -8px;}
+.tower{border-left:6px solid var(--navy);border-right:6px solid var(--navy);background:var(--navy);display:flex;flex-direction:column;gap:4px;padding:5px;}
+.t-fl{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;background:var(--sf);border:2px solid transparent;border-radius:5px;padding:6px 8px;width:100%;text-align:left;color:var(--ink);cursor:pointer;min-height:38px;transition:border-color .12s;}
+.t-fl:hover{border-color:var(--rule);}
+.t-fl.sel{border-color:var(--accent);background:var(--blue-lt);}
+.t-fl.locked{background:repeating-linear-gradient(135deg,var(--sf2) 0 8px,var(--sf) 8px 16px);color:var(--ink3);}
+.t-fl.locked.sel{border-color:var(--accent);}
+.t-no{font-size:.8rem;font-weight:900;letter-spacing:-.03em;}
+.t-wins{display:flex;gap:3px;flex-wrap:wrap;min-width:0;}
+.t-wins i{width:9px;height:14px;border-radius:2px;background:var(--sf2);border:1px solid var(--rule);display:block;transition:background .3s,box-shadow .3s;}
+.t-wins i.on{background:var(--lit);border-color:#D99A1E;box-shadow:0 0 6px var(--lit-glow);}
+.t-wins i.nx{border:2px solid var(--accent);background:var(--blue-lt);}
+.t-st{font-size:.75rem;font-weight:800;color:var(--ink3);white-space:nowrap;}
+.t-fl.passed .t-st{color:var(--ok);}
+.t-fl.cur .t-st{color:#9A6A00;}
+:root[data-theme="dark"] .t-fl.cur .t-st{color:var(--lit);}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .t-fl.cur .t-st{color:var(--lit);}}
+.detail{min-width:0;scroll-margin-top:12px;}
+.detail .floor{border:1px solid var(--rule);border-radius:12px;box-shadow:0 2px 10px rgba(12,32,64,.05);}
+.detail .f-row{grid-template-columns:70px 1fr;}
+.detail .f-no b{font-size:1.4rem;}
+.d-hint{font-size:.75rem;color:var(--ink3);margin:0 0 8px;font-weight:700;}
+.f-nav{display:flex;gap:8px;margin-top:12px;}
+.f-nav .btn{flex:1;}
+@media(max-width:760px){.site{grid-template-columns:1fr;gap:14px;}.tower-wrap{position:static;padding-top:18px;}.tower{gap:3px;padding:4px;}.t-fl{min-height:31px;padding:4px 8px;}.detail .f-row{grid-template-columns:1fr;}.detail .f-no{display:none;}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:14px 0 4px;font-size:.75rem;color:var(--ink3);}
 .legend span{display:inline-flex;align-items:center;gap:6px;}
 .legend i{width:16px;height:13px;border-radius:3px;border:2px solid var(--rule);background:var(--sf2);display:inline-block;}
@@ -233,16 +261,18 @@ a{color:inherit;}
 <div class="main">
   <div class="resume" id="resume"><div class="loading" style="padding:4px;width:100%">강의를 불러오는 중…</div></div>
 
-  <div class="building">
-    <div class="roof" id="roof">공정률 0%</div>
-    <div class="floors" id="floors"><div class="floor"><div class="loading">강의를 불러오는 중…</div></div></div>
-    <div class="ground">기초 · 부릿지 BuRIDGE</div>
-  </div>
-  <div class="legend">
-    <span><i class="l-done"></i>학습 완료(불 켜짐)</span>
-    <span><i class="l-next"></i>다음 학습</span>
-    <span><i></i>아직</span>
-    <span>📋 준공검사 — 층 마무리 시험</span>
+  <div class="site">
+    <div class="tower-wrap">
+      <div class="roof" id="roof">공정률 0%</div>
+      <div class="tower" id="tower" aria-label="층 선택"></div>
+      <div class="ground">기초 · 부릿지 BuRIDGE</div>
+      <div class="legend">
+        <span><i class="l-done"></i>학습 완료</span>
+        <span><i class="l-next"></i>다음 학습</span>
+        <span><i></i>아직</span>
+      </div>
+    </div>
+    <div class="detail" id="floors"><div class="floor"><div class="loading">강의를 불러오는 중…</div></div></div>
   </div>
 
   <div class="intro">
@@ -276,14 +306,14 @@ a{color:inherit;}
 const CURRICULUM = [
   { f: 1, name: '첫걸음', desc: '면적·주택 유형·가격 보는 법 — 부동산 기본 용어', refs: ['i21', 'i48', 'i0', 'i51', 'i13', 'i69'] },
   { f: 2, name: '집 사는 과정', desc: '임장부터 계약·잔금·등기까지 거래의 순서', refs: ['i61', 'i60', 'i22', 'i23', 'i43', 'i42'] },
-  { f: 3, name: '대출과 금리', desc: 'LTV·DSR, 고정·변동금리, 정책대출, 기준금리', refs: ['i1', 'i54', 'i127', '147', 'i40', 'i9', '146'] },
-  { f: 4, name: '세금', desc: '살 때·가질 때·팔 때 — 취득세·종부세·양도세', refs: ['i49', 'i2', 'i20', '144', '145', 'i36'] },
-  { f: 5, name: '전세와 월세', desc: '전세가율, 임차인 보호, 전세사기 예방, 월세화', refs: ['i7', 'i52', 'i18', 'i62', '163', 'i46'] },
-  { f: 6, name: '청약과 분양', desc: '청약 제도·가점, 분양권, 경쟁률과 미달 읽기', refs: ['i17', 'i59', 'i57', 'i71', 'i24', '169', '179'] },
-  { f: 7, name: '시장 읽기', desc: '가격지수·매물·거래량·심리지수로 시장 온도 재기', refs: ['151', '162', '148', '161', '158', '175', 'i31'] },
-  { f: 8, name: '정책과 규제', desc: '토허구역·규제지역, 공급 지표, 대출 규제의 이유', refs: ['156', '174', '173', '149', '154', '165'] },
-  { f: 9, name: '재건축·재개발·경매', desc: '정비사업의 절차와 분담금, 경매 기초', refs: ['i25', '143', 'i38', '181', '141', '142'] },
-  { f: 10, name: '투자 전략', desc: '레버리지·수익률·리츠·분산, 주거 사다리', refs: ['i19', 'i26', 'i4', 'i56', 'i55', 'i58'] },
+  { f: 3, name: '대출과 금리', desc: 'LTV·DSR, 고정·변동금리, 정책대출, 기준금리', refs: ['i1', 'i54', 'i127', '147', 'i40', 'i9', '146', '186', '188', '217', '208'] },
+  { f: 4, name: '세금', desc: '살 때·가질 때·팔 때 — 취득세·종부세·양도세', refs: ['i49', 'i2', 'i20', '144', '145', 'i36', '193', '212', '220', '221'] },
+  { f: 5, name: '전세와 월세', desc: '전세가율, 임차인 보호, 전세사기 예방, 월세화', refs: ['i7', 'i52', 'i18', 'i62', '163', 'i46', '184', '201', '206', '204'] },
+  { f: 6, name: '청약과 분양', desc: '청약 제도·가점, 분양권, 경쟁률과 미달 읽기', refs: ['i17', 'i59', 'i57', 'i71', 'i24', '169', '179', '187', '191', '202'] },
+  { f: 7, name: '시장 읽기', desc: '가격지수·매물·거래량·심리지수로 시장 온도 재기', refs: ['151', '162', '148', '161', '158', '175', 'i31', '199', '205', '210', '215', '214'] },
+  { f: 8, name: '정책과 규제', desc: '토허구역·규제지역, 공급 지표, 대출 규제의 이유', refs: ['156', '174', '173', '149', '154', '165', '182', '192', '172', '218'] },
+  { f: 9, name: '재건축·재개발·경매', desc: '정비사업의 절차와 분담금, 경매 기초', refs: ['i25', '143', 'i38', '181', '141', '142', '185', '190', '200', '170'] },
+  { f: 10, name: '투자 전략', desc: '레버리지·수익률·리츠·분산, 주거 사다리', refs: ['i19', 'i26', 'i4', 'i56', 'i55', 'i58', '155', '166', '213'] },
 ];
 const EXAM_N = 5, EXAM_PASS = 4;
 const STEP_NAMES = ['개념', '공식', '예시', '팁', '퀴즈'];
@@ -359,7 +389,7 @@ const progressPct = () => {
 };
 
 // ─── 화면 ───
-let openFloor = null;
+let selFloor = null;   // 펼쳐 보는 층 (처음엔 공사 중인 층)
 function render() {
   const pct = progressPct(), passed = CURRICULUM.filter(f => floorPassed(f.f)).length;
   document.getElementById('stats').innerHTML = `
@@ -381,7 +411,20 @@ function render() {
   }
 
   const cur = nx ? nx.fl.f : null;
-  document.getElementById('floors').innerHTML = [...CURRICULUM].reverse().map(fl => {
+  if (selFloor == null) selFloor = cur || CURRICULUM.length;
+
+  // 미니 빌딩: 10개 층을 한 화면에 — 층을 누르면 오른쪽(모바일은 아래)에 그 층이 열림
+  document.getElementById('tower').innerHTML = [...CURRICULUM].reverse().map(fl => {
+    const open = floorOpen(fl.f), passedF = floorPassed(fl.f);
+    const n = fl.refs.filter(r => st.done[r]).length;
+    const wins = fl.refs.map((r, i) => `<i class="${st.done[r] ? 'on' : nx && nx.fl.f === fl.f && nx.i === i ? 'nx' : ''}"></i>`).join('');
+    const stt = passedF ? '✓ 준공' : fl.f === cur ? '🔨 공사 중' : !open ? '🚧' : `${n}/${fl.refs.length}`;
+    const cls = [passedF ? 'passed' : '', fl.f === cur ? 'cur' : '', !open ? 'locked' : '', fl.f === selFloor ? 'sel' : ''].join(' ');
+    return `<button class="t-fl ${cls}" onclick="selectFloor(${fl.f})" aria-pressed="${fl.f === selFloor}" title="${fl.f}층 ${fl.name}"><span class="t-no">${fl.f}F</span><span class="t-wins">${wins}</span><span class="t-st">${stt}</span></button>`;
+  }).join('');
+
+  const fl = CURRICULUM[selFloor - 1];
+  const floorHTML = (() => {
     const open = floorOpen(fl.f), passedF = floorPassed(fl.f);
     const n = fl.refs.filter(r => st.done[r]).length;
     const badge = passedF ? '<span class="f-badge fb-done">✓ 준공</span>' : fl.f === cur ? '<span class="f-badge fb-now">공사 중</span>' : !open ? '<span class="f-badge fb-lock">🚧 공사 예정</span>' : '';
@@ -404,27 +447,39 @@ function render() {
       const ok = lessonOpen(fl, i), d = !!st.done[r], l = lessonOf(r);
       return `<button class="room" ${ok ? '' : 'disabled'} onclick="startLesson(${fl.f},${i})"><span class="room-no">${roomNo(fl.f, i)}</span><span class="room-t">${l.title}</span><span class="room-st">${d ? '💡' : ok ? '▶' : '🔒'}</span></button>`;
     }).join('') + `<button class="room" onclick="startExam(${fl.f})"><span class="room-no">검사</span><span class="room-t">${fl.f}층 준공검사 — ${EXAM_N}문제 중 ${EXAM_PASS}문제 이상${allDone || passedF ? '' : ' (강의를 건너뛰고 바로 볼 수도 있습니다)'}</span><span class="room-st">${passedF ? '✅' : '📋'}</span></button>`;
-    return `<div class="floor ${openFloor === fl.f ? 'open' : ''}" id="fl${fl.f}"><div class="f-row"><div class="f-no"><b>${fl.f}F</b><span>${n}/${fl.refs.length}</span></div><div class="f-body">
-      <div class="f-top"><span class="f-name">${fl.name}</span>${badge}<button class="f-toggle" onclick="toggleFloor(${fl.f})">${openFloor === fl.f ? '목록 접기 ▲' : '강의 목록 ▼'}</button></div>
+    return `<div class="floor open" id="fl${fl.f}"><div class="f-row"><div class="f-no"><b>${fl.f}F</b><span>${n}/${fl.refs.length}</span></div><div class="f-body">
+      <div class="f-top"><span class="f-name">${fl.name}</span>${badge}</div>
       <div class="f-desc">${fl.desc}</div>
       <div class="windows">${wins}${exam}</div>
       <div class="f-prog"><i style="width:${Math.round(n / fl.refs.length * 100)}%"></i></div>
       <div class="rooms">${rooms}</div>
     </div></div></div>`;
-  }).join('');
+  })();
+  const up = CURRICULUM[selFloor], down = CURRICULUM[selFloor - 2];
+  document.getElementById('floors').innerHTML =
+    `<div class="d-hint">${selFloor}층 ${CURRICULUM[selFloor - 1].name}${selFloor === cur ? ' · 🔨 지금 공사 중' : ''} — 빌딩에서 다른 층을 누르면 바로 열립니다</div>` + floorHTML +
+    `<div class="f-nav">${down ? `<button class="btn btn-ghost" onclick="selectFloor(${down.f})">▼ ${down.f}층 ${down.name}</button>` : ''}${up ? `<button class="btn btn-ghost" onclick="selectFloor(${up.f})">▲ ${up.f}층 ${up.name}</button>` : ''}</div>`;
 }
-function toggleFloor(f) { openFloor = openFloor === f ? null : f; render(); }
+function selectFloor(f) {
+  selFloor = f; render();
+  if (matchMedia('(max-width:760px)').matches) document.getElementById('floors').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 // ─── 학습 화면 ───
 let S = null;   // 현재 세션
 const $ = id => document.getElementById(id);
 function openModal() { $('modal').classList.add('on'); document.body.style.overflow = 'hidden'; }
-function closeModal() { $('modal').classList.remove('on'); document.body.style.overflow = ''; S = null; render(); }
+function closeModal() {
+  $('modal').classList.remove('on'); document.body.style.overflow = ''; S = null;
+  const nx = nextLesson(); if (nx && floorPassed(selFloor)) selFloor = nx.fl.f;   // 준공했으면 다음 공사 층으로
+  render();
+}
 addEventListener('keydown', e => { if (e.key === 'Escape' && S) closeModal(); });
 
 function startLesson(f, i) {
   const fl = CURRICULUM[f - 1];
   if (!lessonOpen(fl, i)) return;
+  selFloor = f;
   S = { type: 'lesson', fl, i, ref: fl.refs[i], l: lessonOf(fl.refs[i]), step: 0, tries: 0, picked: null, solved: false };
   openModal(); drawLesson();
 }
@@ -512,6 +567,7 @@ function checkAnswer() {
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startExam(f) {
   const fl = CURRICULUM[f - 1];
+  selFloor = f;
   if (!floorOpen(f) && !(f > 1 && floorOpen(f - 1)) && f !== 1) {
     // 두 층 이상 위는 건너뛸 수 없음 — 바로 아래층이 열려 있어야 함
     alert(`${f - 1}층부터 열어 주세요.`); return;
@@ -569,8 +625,6 @@ if (typeof LESSONS === 'undefined') {
   document.getElementById('resume').innerHTML = '';
 } else {
   render();
-  const nx = nextLesson();
-  if (nx && doneCount() > 0) document.getElementById('fl' + nx.fl.f)?.scrollIntoView({ block: 'center' });
 }
 </script>
 </body>
