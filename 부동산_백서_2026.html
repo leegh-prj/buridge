@@ -3032,8 +3032,8 @@ input,select,textarea{font-family:inherit}
         <div class="ptl-date">2026.08.03</div>
         <div class="ptl-dot ptl-dot-brand"></div>
         <div class="ptl-content">
-          <div class="ptl-title">2026 세제개편안 (국회 심의 중)</div>
-          <div class="ptl-desc">1주택 장기보유특별공제를 거주 기간 중심으로 개편(2029년부터 거주 연 8%). 다주택 양도세 중과 2027~2028년 한시 완화. 종부세 실거주 1주택 공제 12억 → 14억.</div>
+          <div class="ptl-title">2026 세제개편 (12.2 국회 통과)</div>
+          <div class="ptl-desc">1주택 장기보유특별공제를 거주 기간 중심으로 개편(2029년부터 거주 연 8%). 다주택 양도세 중과 2027~2028년 한시 완화. 종부세 1주택 공제 실거주 14억·비거주 12억(공시가 14억 이하는 종부세 없음). 2027년부터 단계 적용.</div>
         </div>
       </div>
       <div class="ptl-item">
@@ -3984,7 +3984,7 @@ var IR_ISSUES = [
     ]
   },
   { id:'tax', name:'다주택 양도세 중과', status:'시행', stCls:'st-now', date:'2026.5.10~',
-    summary:'조정대상지역 2주택 양도세 +20%p, 3주택+ +30%p, 장기보유특별공제 배제. 2027~2028년 한시 완화안은 국회 심의 중.',
+    summary:'조정대상지역 2주택 양도세 +20%p, 3주택+ +30%p, 장기보유특별공제 배제. 2027~2028년 한시 완화(2주택 +5%p→+10%p, 3주택+ +10%p→+15%p)가 12.2 국회 통과.',
     impacts:[
       {r:'다주택 보유자 전체', t:'dn', d:'매도 시 양도세 폭증. 매각 vs 증여 강요. 단기 거래 동결 효과.'},
       {r:'무주택 실수요자', t:'up', d:'다주택자 처분 매물 증가 → 선택지 확대. 단, 증여 선택 시 시장 매물 출회 제한.'},
@@ -5852,11 +5852,11 @@ function testShowResult(tid, answers) {
         <div class="tl-card" onclick="tlToggle(this)">
           <div class="tl-card-top"><div class="tl-card-left">
             <div class="tl-card-date">2026.08.03</div>
-            <div class="tl-card-name">2026 세제개편안 (국회 심의 중)</div>
+            <div class="tl-card-name">2026 세제개편 — 8.3 발표, 12.2 국회 통과</div>
             <div class="tl-card-tags"><span class="tl-tag tl-tag-tax">세금</span></div>
           </div><div class="tl-toggle-ico">▾</div></div>
-          <div class="tl-detail">1주택 장기보유특별공제를 거주 중심으로(2029년부터 거주 연 8%). 다주택 양도세 중과 2027~2028년 한시 완화. 종부세 실거주 1주택 공제 12억 → 14억, 공정시장가액비율 60% → 70%.
-            <div class="tl-impact"><b>의미</b>: 정부안이라 국회에서 바뀔 수 있음.</div>
+          <div class="tl-detail">1주택 장기보유특별공제를 거주 중심으로(2029년부터 거주 연 8%). 다주택 양도세 중과 2027~2028년 한시 완화. 종부세 1주택 공제 실거주 14억·비거주 12억(과세 기준선 공시가 14억), 공정시장가액비율 법정 하한 60% → 70%. 12.2 국회 본회의 통과(파이낸셜뉴스 12.2).
+            <div class="tl-impact"><b>의미</b>: 2027년부터 오래 보유한 집보다 실제로 오래 산 집이 세금 혜택을 받음.</div>
           </div>
         </div>
       </div>
@@ -6661,7 +6661,7 @@ function tlToggle(card){card.classList.toggle('open');}
             <tr><td><b>10·15 대책</b></td><td>2025.10.16</td><td>서울 전역·경기 12곳 규제지역·토허구역, LTV 40%, 주담대 한도 차등화(15억↓ 6억 / 15~25억 4억 / 25억↑ 2억), 스트레스 금리 하한 3%</td><td>갭투자 사실상 차단</td></tr>
             <tr><td><b>다주택 양도세 중과</b></td><td>2026.05.10</td><td>조정지역 2주택 +20%p, 3주택↑ +30%p, 장기보유특별공제 배제</td><td>다주택자 매도·증여 압박</td></tr>
             <tr><td><b>규제지역 추가</b></td><td>2026.07.01</td><td>화성 동탄구·용인 기흥구·구리시</td><td>규제가 경기 인기 지역으로 확대</td></tr>
-            <tr><td><b>세제개편안</b></td><td>2026.08.03 (국회 심의 중)</td><td>1주택 장기보유공제 거주 중심, 다주택 중과 2027~2028 한시 완화, 종부세 실거주 공제 14억</td><td>거주 기간이 짧은 1주택자 양도세 증가</td></tr>
+            <tr><td><b>세제개편안</b></td><td>2026.08.03 (12.2 국회 통과)</td><td>1주택 장기보유공제 거주 중심, 다주택 중과 2027~2028 한시 완화, 종부세 실거주 공제 14억</td><td>거주 기간이 짧은 1주택자 양도세 증가</td></tr>
           </tbody>
         </table>
       </div>
