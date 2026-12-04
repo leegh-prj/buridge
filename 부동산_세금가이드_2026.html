@@ -205,16 +205,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:10
 <body>
 
 <div class="hd">
-  <a class="hd-back" href="./index.html">🌉 부릿지</a>
+  <a class="hd-back" href="./index.html">부릿지</a>
   <span class="hd-sep">/</span>
   <span class="hd-title">세금 가이드</span>
   <div class="hd-right">
-    <span class="hd-badge">2026.11.20 기준</span>
+    <span class="hd-badge">2026.12.03 기준</span>
   </div>
 </div>
 
 <div class="hero">
-  <div class="hero-eyebrow">Tax Guide · 부동산 세금 완전 정복</div>
+  <div class="hero-eyebrow">부동산 세금 완전 정복</div>
   <h1>집 사고·보유하고·팔 때<br>세금이 얼마나 나올까?</h1>
   <p class="hero-sub">취득세·재산세·종합부동산세·양도소득세까지 — 부동산 거래 전 과정의 세금을 계산기로 직접 확인하세요. 2026년 8월 3일 발표 세제개편안 반영.</p>
   <div class="tax-flow">
@@ -227,12 +227,12 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:10
 </div>
 
 <div class="main">
+<div class="city-band" data-city="taxoffice"></div>
 
   <!-- 취득세 계산기 -->
   <div class="sh"><span class="sh-label">취득세 계산기</span><span class="sh-badge sb-hot">실시간 계산</span></div>
   <div class="calc-card">
     <div class="calc-head">
-      <div class="calc-icon ci-blue">🏠</div>
       <div>
         <div class="calc-ttl">취득세 자동 계산</div>
         <div class="calc-sub">주택 매수 시 납부하는 세금 — 잔금일로부터 60일 내 신고</div>
@@ -449,7 +449,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:10
   <div class="sh"><span class="sh-label">양도소득세 계산기</span><span class="sh-badge sb-hot">실시간 계산</span></div>
   <div class="calc-card">
     <div class="calc-head">
-      <div class="calc-icon ci-green">💰</div>
       <div>
         <div class="calc-ttl">양도소득세 자동 계산</div>
         <div class="calc-sub">집 팔 때 납부하는 세금 — 거주기간과 보유기간이 핵심</div>
@@ -482,7 +481,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:10
           </div>
         </div>
         <button class="calc-btn" onclick="calcTransfer()">양도세 계산하기</button>
-        <div class="res-warn" style="margin-top:10px;">⚠️ 이 계산기는 학습 참고용입니다. 실제 신고 전 반드시 세무사와 상담하세요. 필요경비·중과세율 예외 등 개별 상황에 따라 달라집니다.</div>
+        <div class="res-warn" style="margin-top:10px;">이 계산기는 학습 참고용입니다. 실제 신고 전 반드시 세무사와 상담하세요. 필요경비·중과세율 예외 등 개별 상황에 따라 달라집니다.</div>
       </div>
       <div class="calc-result">
         <div class="res-label">계산 결과</div>
@@ -863,9 +862,10 @@ function calcTransfer() {
     <div class="res-row"><span class="res-name">양도소득세</span><span class="res-val">${fmtM(양도세)}</span></div>
     <div class="res-row"><span class="res-name">지방소득세 (10%)</span><span class="res-val">${fmtM(지방소득세)}</span></div>
     <div class="res-total"><span class="rt-label">납부 합계</span><span class="rt-val">${fmtM(납부합계)}</span></div>
-    <div class="res-warn">⚠️ 참고용 계산입니다. 필요경비(취득세·법무사비 등) 추가 공제, 다주택 중과 적용 여부 등 실제와 다를 수 있습니다. 세무사 상담 필수.</div>
+    <div class="res-warn">참고용 계산입니다. 필요경비(취득세·법무사비 등) 추가 공제, 다주택 중과 적용 여부 등 실제와 다를 수 있습니다. 세무사 상담 필수.</div>
   `;
 }
 </script>
+<script src="city-art.js"></script>
 </body>
 </html>

@@ -175,6 +175,19 @@
         '<ellipse cx="160" cy="48" rx="6" ry="1.6" fill="#000" opacity=".15"/>' +
         P('M160 46 C153 37 148.5 32 148.5 26 A11.5 11.5 0 0 1 171.5 26 C171.5 32 167 37 160 46 Z', u('p')) + C(160, 26, 4.2, '#FBF8F2');
     },
+    // 공사 중인 빌딩과 타워크레인 — 학습 로드맵·레벨테스트
+    crane: function () {
+      var o = shadow(150, 70) + box(116, 44, 60, 60, 10, M.stone) + win(122, 66, 6, 4, 5, 5.5, 3.6, 3.6, 19, .35, '#F7F2E8');
+      for (var i = 0; i < 4; i++) o += R(116, 44 + i * 5.5, 60, .6, '#B9AD96') ;
+      for (i = 0; i < 7; i++) o += R(118 + i * 9.4, 44, .8, 20, '#B9AD96');
+      o += R(114, 63, 64, 2, '#C9BDA6') + R(150, 92, 16, 12, u('l'));
+      // 크레인: 격자 마스트, 지브, 균형추, 와이어
+      o += R(196, 20, 5, 84, GOLD) + P('M196 ' + 20 + ' L201 ' + 20 + ' L201 104 L196 104 Z', 'none', ' stroke="#A8853E" stroke-width=".5"');
+      for (i = 0; i < 14; i++) o += L('M196 ' + (24 + i * 6) + ' L201 ' + (27 + i * 6) + ' M201 ' + (24 + i * 6) + ' L196 ' + (27 + i * 6), '#A8853E', .5);
+      o += R(146, 18, 76, 3, GOLD) + L('M198.5 18 L198.5 10 M198.5 10 L150 18 M198.5 10 L220 18', '#A8853E', .7) + R(212, 21, 10, 6, '#6B7488') + R(194, 21, 9, 6, INK) +
+        L('M162 21 V40', '#6B7488', .6) + R(158, 40, 8, 4, '#C9574A');
+      return o + box(94, 88, 20, 16, 5, M.sand) + cypress(236);
+    },
     // 신문사 — 최신 동향 (전광판 미디어 타워)
     news: function () {
       return shadow(160, 80) + box(92, 70, 28, 34, 6, M.stone) + win(96, 76, 3, 3, 4, 5, 3.4, 3.4, 8, .3, '#F7F2E8') +
@@ -259,5 +272,16 @@
     el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + o + bodies + winsOut + '</svg>';
   }
 
-  window.CityArt = { building: building, skyline: skyline };
+  // 페이지 상단 그림 띠: <div class="city-band" data-city="키"></div> 를 자동으로 채움
+  function mount(root) {
+    if (!document.getElementById('city-art-css')) {
+      var st = document.createElement('style'); st.id = 'city-art-css';
+      st.textContent = '.city-band{height:120px;overflow:hidden;border-radius:14px;border:1px solid rgba(30,43,68,.1);margin:0 0 20px;background:#F4F6F9}.city-band svg{width:100%;height:100%;display:block}@media(max-width:600px){.city-band{height:100px;border-radius:12px}}';
+      document.head.appendChild(st);
+    }
+    (root || document).querySelectorAll('[data-city]').forEach(function (el) { if (!el.firstChild) el.innerHTML = building(el.getAttribute('data-city')); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(); }); else mount();
+
+  window.CityArt = { building: building, skyline: skyline, mount: mount };
 })();

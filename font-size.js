@@ -61,7 +61,7 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var box = document.createElement('div'); box.className = 'bfs';
     box.innerHTML =
-      '<div class="bfs-panel" role="dialog" aria-label="글씨 크기"><div class="bfs-h">글씨 크기<button class="bfs-x" type="button" aria-label="닫기">✕</button></div>' +
+      '<div class="bfs-panel" role="dialog" aria-label="글씨 크기"><div class="bfs-h">글씨 크기<button class="bfs-x" type="button" aria-label="닫기">×</button></div>' +
       '<div class="bfs-row">' + STEPS.map(function (s, i) { return '<button class="bfs-o" type="button" data-i="' + i + '"><b style="font-size:' + Math.round(16 * s.v) + 'px">가</b><span>' + s.label + '</span></button>'; }).join('') + '</div>' +
       '<div class="bfs-note">고른 크기는 부릿지 모든 페이지에 똑같이 적용되고, 다음에 와도 유지됩니다.</div></div>' +
       '<button class="bfs-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><span class="g1">가</span><span class="g2">가</span><span class="t">글씨 크기</span></button>';
@@ -90,7 +90,7 @@
     function showTip() {
       if (box.classList.contains('open') || popupOpen() || idx()) return;
       tip = document.createElement('div'); tip.className = 'bfs-tip'; tip.setAttribute('role', 'status');
-      tip.innerHTML = '글씨가 작게 보이나요? 여기서 키울 수 있어요 👇<button type="button" aria-label="알림 닫기">✕</button>';
+      tip.innerHTML = '글씨가 작게 보이나요? 여기서 키울 수 있어요<button type="button" aria-label="알림 닫기">×</button>';
       tip.querySelector('button').onclick = function (e) { e.stopPropagation(); hideTip(true); };
       box.appendChild(tip); set(TIP, String(seen + 1));
       setTimeout(function () { hideTip(false); }, 9000);

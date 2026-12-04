@@ -189,9 +189,10 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
      탭 0 : 감정평가 3방식
 ══════════════════════════════════════════ -->
 <div class="main">
+<div class="city-band" data-city="lab"></div>
 <div class="section active" id="tab0">
   <div class="sec-hero">
-    <div class="sec-label">Advanced · Appraisal</div>
+    <div class="sec-label">심화 · 감정평가</div>
     <div class="sec-h">감정평가 3방식 — 원가·수익·비교</div>
     <div class="sec-sub">부동산의 가치를 산정하는 3가지 접근법. 세 방식을 병용·조정하여 최종 감정평가액을 결정합니다.</div>
     <div class="cert-chips">
@@ -385,7 +386,7 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 ══════════════════════════════════════════ -->
 <div class="section" id="tab1">
   <div class="sec-hero">
-    <div class="sec-label">Advanced · Reconstruction</div>
+    <div class="sec-label">심화 · 재건축·재개발</div>
     <div class="sec-h">재건축·재개발 완전 해설</div>
     <div class="sec-sub">비례율·권리가액·분담금 계산부터 초과이익환수제, 조합설립 절차까지. 실전 계산 중심으로 마스터합니다.</div>
     <div class="cert-chips">
@@ -534,7 +535,7 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 ══════════════════════════════════════════ -->
 <div class="section" id="tab2">
   <div class="sec-hero">
-    <div class="sec-label">Advanced · Investment Analysis</div>
+    <div class="sec-label">심화 · 수익형 투자분석</div>
     <div class="sec-h">수익형 부동산 투자 심화</div>
     <div class="sec-sub">NOI·Cap Rate·DSCR·레버리지 수익률·세후 IRR까지. 금융기관과 투자자 모두가 쓰는 분석 지표를 완전 정리합니다.</div>
     <div class="cert-chips">
@@ -645,7 +646,7 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 ══════════════════════════════════════════ -->
 <div class="section" id="tab3">
   <div class="sec-hero">
-    <div class="sec-label">Advanced · Tax</div>
+    <div class="sec-label">심화 · 세제</div>
     <div class="sec-h">부동산 세제 완전 계산</div>
     <div class="sec-sub">취득세·재산세·종부세·양도세·임대소득세까지 2026년 최신 세율로 단계별 계산법을 정리합니다.</div>
     <div class="cert-chips">
@@ -798,7 +799,7 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 ══════════════════════════════════════════ -->
 <div class="section" id="tab4">
   <div class="sec-hero">
-    <div class="sec-label">Advanced · Auction</div>
+    <div class="sec-label">심화 · 경매</div>
     <div class="sec-h">경매·공매 권리분석</div>
     <div class="sec-sub">말소기준권리 파악, 배당 순위, 임차인 보호 분석까지. 경매 투자의 핵심 리스크 관리법을 정리합니다.</div>
     <div class="cert-chips">
@@ -914,7 +915,7 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 ══════════════════════════════════════════ -->
 <div class="section" id="tab5">
   <div class="sec-hero">
-    <div class="sec-label">Reference · Formula Sheet</div>
+    <div class="sec-label">참고 · 공식 모음</div>
     <div class="sec-h">핵심 공식 모음</div>
     <div class="sec-sub">시험 직전 빠르게 복습할 수 있는 공식·세율 레퍼런스 카드. 감정평가사·공인중개사·투자분석사 3종 공통.</div>
   </div>
@@ -1170,5 +1171,6 @@ function calcTX(){
   show('tx_result');
 }
 </script>
+<script src="city-art.js"></script>
 </body>
 </html>

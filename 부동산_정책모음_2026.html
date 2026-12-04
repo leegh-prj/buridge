@@ -206,7 +206,7 @@ a{color:inherit;}
 <body>
 
 <div class="hd">
-  <a class="hd-back" href="./index.html">🌉 부릿지</a>
+  <a class="hd-back" href="./index.html">부릿지</a>
   <span class="hd-sep">/</span>
   <span class="hd-title">정책 모음</span>
   <div class="hd-right"><span class="hd-badge">2026.11.22 기준</span></div>
@@ -214,7 +214,7 @@ a{color:inherit;}
 
 <div class="hero">
   <div class="hero-in">
-    <div class="hero-eyebrow">Policy Hub · 부동산 정책 모음</div>
+    <div class="hero-eyebrow">부동산 정책 모음</div>
     <h1>지금 집을 사고, 빌리고, 팔 때<br>적용되는 정책은 무엇일까?</h1>
     <p class="hero-sub">대출·규제지역·토지거래허가·세금·공급·청약·임대차 정책을 한곳에 모았습니다. 각 정책에 <b style="color:#B8D6F2">지금 상태</b>(시행 중·예정·국회 심의 중)와 <b style="color:#B8D6F2">누가 영향받는지</b>, 관련 강의와 출처 기사를 함께 달았습니다.</p>
     <div class="kpis">
@@ -227,6 +227,7 @@ a{color:inherit;}
 </div>
 
 <div class="main">
+<div class="city-band" data-city="cityhall"></div>
 
   <div class="guide">
     <b>읽는 법</b> — 정부가 발표했다고 바로 적용되는 것은 아닙니다. 대출 규제는 보통 발표 다음 날부터, 세금은 법이 국회를 통과해야 바뀝니다. 그래서 카드마다 상태를 붙였습니다.
@@ -668,7 +669,7 @@ const srcLink = ([n, u]) => `<a href="${u}" target="_blank" rel="noopener">출�
 document.getElementById('evList').innerHTML = EVENTS.map(e => `<div class="ev">
   <div class="ev-head"><span class="ev-d">${e.d}</span><span class="ev-t">${e.t}</span></div>
   <div class="ev-grid"><div class="ev-col"><h4>발표 전</h4><p>${e.before}</p></div><div class="ev-col"><h4>발표 뒤</h4><p>${e.after}</p></div></div>
-  <div class="ev-why">💡 ${e.why}</div>
+  <div class="ev-why"><b>왜 중요한가</b> ${e.why}</div>
   <div class="ev-src">${e.src.map(srcLink).join('')}</div>
 </div>`).join('');
 
@@ -774,14 +775,14 @@ try { const h = location.hash.slice(1); if (CATS.some(c => c.id === h)) cur = h;
 
 function card(p) {
   const [cls, lbl] = ST[p.st];
-  const lessons = p.lessons.map(l => `<a class="pc-lsn" href="${l.href}">📘 ${l.label}</a>`).join('');
+  const lessons = p.lessons.map(l => `<a class="pc-lsn" href="${l.href}">${l.label}</a>`).join('');
   const src = p.src.map(([n, u]) => `<a class="pc-src" href="${u}" target="_blank" rel="noopener">출처: ${n} ↗</a>`).join('');
   return `<div class="pc">
     <div class="pc-top"><div><div class="pc-ttl">${p.title}</div><div class="pc-dates">${p.dates}</div></div><span class="st ${cls}">${lbl}</span></div>
     <div class="pc-one">${p.one}</div>
     <ul>${p.pts.map(x => `<li>${x}</li>`).join('')}</ul>
     <div class="pc-who"><b>누가 영향받나</b> · ${p.who}</div>
-    ${p.note ? `<div class="pc-note">⚠️ ${p.note}</div>` : ''}
+    ${p.note ? `<div class="pc-note">${p.note}</div>` : ''}
     <div class="pc-foot">${lessons}${src}</div>
   </div>`;
 }
@@ -806,5 +807,6 @@ document.getElementById('filters').addEventListener('click', e => {
 });
 render();
 </script>
+<script src="city-art.js"></script>
 </body>
 </html>

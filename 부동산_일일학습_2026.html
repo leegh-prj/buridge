@@ -363,7 +363,7 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
 .search-input {
   width: 100%; box-sizing: border-box;
   background: var(--surface); border: 1.5px solid var(--border);
-  border-radius: var(--radius); padding: 12px 38px 12px 42px;
+  border-radius: var(--radius); padding: 12px 38px 12px 16px;
   font-size: 0.9375rem; color: var(--text); font-family: inherit;
   outline: none; transition: border-color .2s;
 }
@@ -429,39 +429,39 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
 <header>
   <div class="logo">
     <a href="index.html" style="display:flex;flex-direction:column;gap:1px;line-height:1.2;text-decoration:none;color:inherit;">
-      <span>🌉 <span style="color:var(--accent);">부릿지</span></span>
+      <span><span style="color:var(--accent);">부릿지</span></span>
       <span style="font-size:0.75rem;font-weight:700;letter-spacing:.12em;color:var(--text2);">Bu<b style="color:var(--accent);">RIDGE</b></span>
     </a>
   </div>
   <div class="hdr-right">
-    <div class="streak-badge" id="streakBadge">🔥 0일 연속</div>
+    <div class="streak-badge" id="streakBadge">0일 연속</div>
     <button class="theme-btn" onclick="toggleTheme()">테마</button>
-    <button class="theme-btn" type="button" data-news-open aria-label="오늘의 뉴스 TOP 7">📰<span class="nb-txt"> TOP 7</span></button>
+    <button class="theme-btn" type="button" data-news-open aria-label="오늘의 뉴스 TOP 7">뉴스<span class="nb-txt"> TOP 7</span></button>
     <a href="index.html" class="back-btn">← 홈</a>
   </div>
 </header>
 
 <main>
-  <a href="부동산_학습로드맵_2026.html" style="display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px;text-decoration:none;color:var(--text);font-size:0.8125rem;"><span style="font-size:1.125rem">🏢</span><span style="flex:1"><b>처음이라면 학습 로드맵부터</b> — 기본 개념 130강을 1층부터 15층까지 순서대로</span><span style="color:var(--accent);font-weight:700;white-space:nowrap">로드맵 →</span></a>
+  <div class="city-band" data-city="clock" style="margin-bottom:14px"></div>
+  <a href="부동산_학습로드맵_2026.html" style="display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px;text-decoration:none;color:var(--text);font-size:0.8125rem;"><span style="flex:1"><b>처음이라면 학습 로드맵부터</b> — 기본 개념 130강을 1층부터 15층까지 순서대로</span><span style="color:var(--accent);font-weight:700;white-space:nowrap">로드맵 →</span></a>
   <!-- Stats Row -->
   <div class="stats-row">
     <div class="stat-card">
       <div class="stat-val" id="statStreak">0</div>
-      <div class="stat-lab">🔥 연속 학습일</div>
+      <div class="stat-lab">연속 학습일</div>
     </div>
     <div class="stat-card">
       <div class="stat-val" id="statTotal">0</div>
-      <div class="stat-lab">📚 총 완료 강의</div>
+      <div class="stat-lab">총 완료 강의</div>
     </div>
     <div class="stat-card">
       <div class="stat-val" id="statQuiz">0%</div>
-      <div class="stat-lab">✅ 퀴즈 정답률</div>
+      <div class="stat-lab">퀴즈 정답률</div>
     </div>
   </div>
 
   <!-- Search -->
   <div class="search-wrap" id="searchWrap">
-    <span class="search-icon">🔍</span>
     <input class="search-input" id="searchInput" type="text" autocomplete="off"
       placeholder="강의 검색... (예: LTV, 경매, 양도세, FOMC)  ·  단축키 /"
       oninput="onSearch(this.value)">
@@ -479,7 +479,7 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
         <div class="date-label">오늘의 부동산 강의</div>
         <div class="date-big" id="dateDisplay"></div>
         <div class="lesson-num" id="lessonNum"></div>
-        <button class="today-btn" id="btnToday" onclick="goToday()" hidden>오늘 강의로 ↻</button>
+        <button class="today-btn" id="btnToday" onclick="goToday()" hidden>오늘 강의로</button>
       </div>
       <button class="nav-btn" id="btnNext" onclick="goDay(1)" title="다음 날짜 (→)" disabled>다음 →</button>
     </div>
@@ -647,7 +647,7 @@ function renderLesson() {
            <div class="step-num">${i+1}</div>
            <div class="step-text">${s}</div>
          </div>`).join('')}
-       <div class="result-box">📌 ${lesson.example.result || ''}</div>`
+       <div class="result-box">${lesson.example.result || ''}</div>`
     : `<div style="white-space:pre-wrap;font-size:0.8125rem;line-height:1.7">${mdRender(lesson.example || '', '<strong>$1</strong>', true)}</div>`;
 
   const tipHTML = (typeof lesson.tip === 'string')
@@ -661,9 +661,9 @@ function renderLesson() {
 
   const pickHTML = dayList.length > 1 ? `
     <div class="day-picks" role="tablist" aria-label="이 날의 강의">
-      <span class="day-picks-lab">📚 이 날의 강의 ${dayList.length}개</span>
+      <span class="day-picks-lab">이 날의 강의 ${dayList.length}개</span>
       ${dayList.map(i => `<button class="day-pick ${i === idx ? 'on' : ''}" role="tab" aria-selected="${i === idx}"
-        title="${LESSONS[i].title.replace(/"/g, '&quot;')}" onclick="pickLesson(${i})">${state.done[stateKey(dk, i)] ? '✅ ' : ''}${lessonLabel(LESSONS[i], i)} · ${LESSONS[i].title.split(' — ')[0]}</button>`).join('')}
+        title="${LESSONS[i].title.replace(/"/g, '&quot;')}" onclick="pickLesson(${i})">${state.done[stateKey(dk, i)] ? '✓ ' : ''}${lessonLabel(LESSONS[i], i)} · ${LESSONS[i].title.split(' — ')[0]}</button>`).join('')}
     </div>` : '';
 
   document.getElementById('lessonCard').innerHTML = `
@@ -694,7 +694,6 @@ function renderLesson() {
     <div class="section">
       <div class="sec-label">학습 팁</div>
       <div class="tip-box">
-        <div class="tip-icon">💡</div>
         <div>${tipHTML}</div>
       </div>
     </div>
@@ -718,7 +717,7 @@ function renderLesson() {
           `).join('')}
         </div>
         <div class="quiz-explain ${qDone !== undefined ? 'show' : ''}" id="quizExplain">
-          ${qDone === lesson.quiz.ans ? '✅ 정답입니다! ' : '❌ 오답입니다. '}${lesson.quiz.explain}
+          ${qDone === lesson.quiz.ans ? '✓ 정답입니다. ' : '✗ 오답입니다. '}${lesson.quiz.explain}
         </div>
       </div>
     </div>
@@ -727,7 +726,7 @@ function renderLesson() {
       <button class="done-btn ${isDone ? 'done-state' : 'undone'}"
         onclick="${isDone ? '' : 'markDone()'}"
         ${isDone ? 'disabled' : ''}>
-        ${isDone ? '✅ 학습 완료!' : '학습 완료 체크하기'}
+        ${isDone ? '✓ 학습 완료' : '학습 완료 체크하기'}
       </button>
       ${isDone && nextInDay !== undefined ? `<button class="next-lesson-btn" onclick="pickLesson(${nextInDay})">
         이 날의 다음 강의: ${lessonLabel(LESSONS[nextInDay], nextInDay)} →</button>` : ''}
@@ -802,7 +801,7 @@ function renderStats() {
   document.getElementById('statStreak').textContent = streak;
   document.getElementById('statTotal').textContent = total;
   document.getElementById('statQuiz').textContent = accuracy + '%';
-  document.getElementById('streakBadge').textContent = `🔥 ${streak}일 연속`;
+  document.getElementById('streakBadge').textContent = `${streak}일 연속`;
 }
 
 // ─── CALENDAR ─────────────────────────────────────────────────────────────────
@@ -921,7 +920,7 @@ function _runSearch(kw) {
         <span class="sp-meta-txt"><strong>"${kw}"</strong> 검색 결과 · 0개</span>
         <button class="sp-back" onclick="clearSearch()">← 강의로 돌아가기</button>
       </div>
-      <div class="sp-empty">🔎 <strong style="color:var(--accent)">${kw}</strong>에 해당하는 강의가 없어요<br>
+      <div class="sp-empty"><strong style="color:var(--accent)">${kw}</strong>에 해당하는 강의가 없어요<br>
       <span style="font-size:0.75rem;opacity:.65">다른 키워드로 검색해 보세요</span></div>`;
   } else {
     const cards = hits.map(({ idx, lesson, flat, date }) => {
@@ -975,7 +974,7 @@ function toggleTheme() {
   // C-2: localStorage에 테마 저장
   localStorage.setItem('buridge-theme', next);
   const btn = document.querySelector('.theme-btn');
-  if (btn) btn.textContent = next === 'dark' ? '☀️ 라이트' : '🌙 다크';
+  if (btn) btn.textContent = next === 'dark' ? '라이트' : '다크';
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
@@ -984,7 +983,7 @@ function toggleTheme() {
   const saved = localStorage.getItem('buridge-theme');
   if (saved) document.documentElement.setAttribute('data-theme', saved);
   const btn = document.querySelector('.theme-btn');
-  if (btn) btn.textContent = saved === 'dark' ? '☀️ 라이트' : '🌙 다크';
+  if (btn) btn.textContent = saved === 'dark' ? '라이트' : '다크';
 })();
 // 키보드 단축키: ←/→ 날짜 이동, / 검색, Esc 검색 닫기
 document.addEventListener('keydown', e => {
@@ -1013,6 +1012,7 @@ renderLesson();
   if (date) gotoLesson(date, idx);
 })();
 </script>
+<script src="city-art.js"></script>
 <script src="news-popup.js" defer></script>
 </body>
 </html>

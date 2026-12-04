@@ -63,7 +63,7 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);heigh
 .lg-sep{color:#1A3050;margin:0 4px;}
 
 /* 레이아웃 */
-.layout{display:flex;height:calc(100vh - 100px);min-height:500px;}
+.layout{display:flex;height:calc(100vh - 204px);min-height:500px;}
 .map-wrap{flex:1;min-width:0;position:relative;overflow:hidden;background:#0D1B2E;}
 .panel{width:320px;flex-shrink:0;background:var(--sf);border-left:1px solid var(--rule);overflow-y:auto;display:flex;flex-direction:column;}
 @media(max-width:860px){.layout{flex-direction:column;height:auto;}.panel{width:100%;border-left:none;border-top:1px solid var(--rule);}  .map-wrap{height:55vw;min-height:320px;}}
@@ -150,12 +150,13 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);heigh
 <body>
 
 <div class="hd">
-  <a class="hd-back" href="./index.html">🌉 부릿지</a>
+  <a class="hd-back" href="./index.html">부릿지</a>
   <span class="hd-sep">/</span>
   <span class="hd-title">지역별 부동산 지도 분석</span>
   <span class="hd-badge">가격 10.14 · 방향 11월 3주 기준</span>
 </div>
 
+<div style="padding:12px 16px 0;background:var(--paper)"><div class="city-band" data-city="observatory" style="margin-bottom:12px;height:80px"></div></div>
 <div class="tab-bar">
   <div class="tab active" onclick="switchMap('seoul')">서울 25개 구</div>
   <div class="tab" onclick="switchMap('metro')">수도권 광역</div>
@@ -918,5 +919,6 @@ buildSeoulSVG();
 buildMetroSVG();
 switchMap('seoul');
 </script>
+<script src="city-art.js"></script>
 </body>
 </html>

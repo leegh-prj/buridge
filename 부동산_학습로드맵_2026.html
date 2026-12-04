@@ -82,7 +82,7 @@ a{color:inherit;}
 
 /* ─ 이어서 학습 ─ */
 .resume{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:22px;box-shadow:0 2px 10px rgba(12,32,64,.05);}
-.resume-ic{width:44px;height:44px;border-radius:10px;background:var(--lit-lt);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.resume-ic{width:44px;height:44px;border-radius:10px;background:var(--lit-lt);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:900;letter-spacing:-.02em;flex-shrink:0;}
 .resume-t{flex:1;min-width:0;}
 .resume-l{font-size:.75rem;color:var(--ink3);font-weight:700;}
 .resume-n{font-size:.92rem;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -228,7 +228,7 @@ a{color:inherit;}
 .feedback b{display:block;font-size:.92rem;margin-bottom:2px;}
 .feedback.ok b{color:var(--ok);}.feedback.no b{color:var(--dn);}
 .done-screen{text-align:center;padding:40px 10px 10px;}
-.done-key{font-size:3rem;margin-bottom:6px;}
+.done-key{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--lit-lt);color:var(--ink);font-size:1.05rem;font-weight:900;margin-bottom:10px;}
 .done-screen h2{font-size:1.35rem;font-weight:900;letter-spacing:-.03em;margin-bottom:6px;}
 .done-screen p{font-size:.86rem;color:var(--ink2);line-height:1.7;}
 .done-pts{display:inline-flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;}
@@ -242,7 +242,7 @@ a{color:inherit;}
 <body>
 
 <div class="hd">
-  <a class="hd-back" href="./index.html">🌉 부릿지</a>
+  <a class="hd-back" href="./index.html">부릿지</a>
   <span class="hd-sep">/</span>
   <span class="hd-title">학습 로드맵</span>
   <div class="hd-right"><a class="hd-link" href="./부동산_일일학습_2026.html">오늘의 강의 →</a></div>
@@ -251,7 +251,7 @@ a{color:inherit;}
 <div class="hero">
   <div class="hero-in">
     <div>
-      <div class="hero-eyebrow">Learning Roadmap · 15층 빌딩 올리기</div>
+      <div class="hero-eyebrow">학습 로드맵 · 15층 빌딩 올리기</div>
       <h1>1층 기초부터 15층 펜트하우스까지,<br>한 층씩 지어 올리는 부동산 공부</h1>
       <p class="hero-sub">강의 한 개는 호실 하나입니다. 퀴즈를 맞히면 창문에 불이 켜지고, 한 층을 다 채운 뒤 <b style="color:#E8F0FA">준공검사</b>를 통과하면 다음 층 공사가 시작됩니다.</p>
     </div>
@@ -260,6 +260,7 @@ a{color:inherit;}
 </div>
 
 <div class="main">
+  <div class="city-band" data-city="crane"></div>
   <div class="resume" id="resume"><div class="loading" style="padding:4px;width:100%">강의를 불러오는 중…</div></div>
 
   <div class="site">
@@ -277,9 +278,9 @@ a{color:inherit;}
   </div>
 
   <div class="intro">
-    <div><h3>🏗️ 순서대로 쌓기</h3><p>아래층에서 배운 개념이 위층에서 쓰입니다. 대출(3층)을 알아야 세금(4층)과 청약(6층) 계산이 쉬워지는 식입니다.</p></div>
-    <div><h3>📋 준공검사</h3><p>한 층의 강의를 마치면 그 층 퀴즈 중 5문제가 나옵니다. 4문제 이상 맞히면 준공, 다음 층이 열립니다. 이미 아는 층은 강의 없이 바로 검사를 봐도 됩니다.</p></div>
-    <div><h3>📐 연면적 쌓기</h3><p>퀴즈를 한 번에 맞히면 10㎡, 다시 풀어 맞히면 5㎡, 층 준공은 30㎡가 쌓입니다. 하루에 한 호실 이상 공부하면 연속 학습일이 늘어납니다.</p></div>
+    <div><h3>순서대로 쌓기</h3><p>아래층에서 배운 개념이 위층에서 쓰입니다. 대출(3층)을 알아야 세금(4층)과 청약(6층) 계산이 쉬워지는 식입니다.</p></div>
+    <div><h3>준공검사</h3><p>한 층의 강의를 마치면 그 층 퀴즈 중 5문제가 나옵니다. 4문제 이상 맞히면 준공, 다음 층이 열립니다. 이미 아는 층은 강의 없이 바로 검사를 봐도 됩니다.</p></div>
+    <div><h3>연면적 쌓기</h3><p>퀴즈를 한 번에 맞히면 10㎡, 다시 풀어 맞히면 5㎡, 층 준공은 30㎡가 쌓입니다. 하루에 한 호실 이상 공부하면 연속 학습일이 늘어납니다.</p></div>
   </div>
 
   <div class="disc">
@@ -291,7 +292,7 @@ a{color:inherit;}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="m-top">
-    <button class="m-close" onclick="closeModal()" aria-label="닫기">✕</button>
+    <button class="m-close" onclick="closeModal()" aria-label="닫기">×</button>
     <div class="m-bar"><i id="mBar"></i></div>
     <div class="m-pct" id="mPct"></div>
   </div>
@@ -386,17 +387,17 @@ function render() {
     <div class="stat"><div class="stat-v">${doneCount()}/${total()}</div><div class="stat-l">완료한 호실</div></div>
     <div class="stat"><div class="stat-v">${st.area.toLocaleString()}㎡</div><div class="stat-l">쌓은 연면적</div></div>
     <div class="stat"><div class="stat-v">${liveStreak()}일</div><div class="stat-l">연속 학습</div></div>`;
-  document.getElementById('roof').textContent = passed === CURRICULUM.length ? '🎉 준공 완료 — 15층 빌딩 완성' : `공정률 ${pct}% · ${passed}개 층 준공`;
+  document.getElementById('roof').textContent = passed === CURRICULUM.length ? '준공 완료 — 15층 빌딩 완성' : `공정률 ${pct}% · ${passed}개 층 준공`;
 
   const nx = nextLesson();
   const rs = document.getElementById('resume');
   if (!nx) {
-    rs.innerHTML = `<div class="resume-ic">🏙️</div><div class="resume-t"><div class="resume-l">모든 층 준공</div><div class="resume-n">빌딩이 완성됐습니다. 복습하고 싶은 호실을 골라 보세요.</div></div>`;
+    rs.innerHTML = `<div class="resume-ic">완공</div><div class="resume-t"><div class="resume-l">모든 층 준공</div><div class="resume-n">빌딩이 완성됐습니다. 복습하고 싶은 호실을 골라 보세요.</div></div>`;
   } else if (nx.i < 0) {
-    rs.innerHTML = `<div class="resume-ic">📋</div><div class="resume-t"><div class="resume-l">${nx.fl.f}층 · ${nx.fl.name}</div><div class="resume-n">준공검사를 볼 차례입니다</div></div><button class="btn btn-lit" onclick="startExam(${nx.fl.f})">준공검사 시작</button>`;
+    rs.innerHTML = `<div class="resume-ic">검사</div><div class="resume-t"><div class="resume-l">${nx.fl.f}층 · ${nx.fl.name}</div><div class="resume-n">준공검사를 볼 차례입니다</div></div><button class="btn btn-lit" onclick="startExam(${nx.fl.f})">준공검사 시작</button>`;
   } else {
     const l = lessonOf(nx.fl.refs[nx.i]);
-    rs.innerHTML = `<div class="resume-ic">${doneCount() ? '🔑' : '🏗️'}</div><div class="resume-t"><div class="resume-l">${doneCount() ? '이어서 학습' : '첫 강의부터 시작'} · ${roomNo(nx.fl.f, nx.i)}</div><div class="resume-n">${l.title.split(' — ')[0]}</div></div><button class="btn btn-main" onclick="startLesson(${nx.fl.f},${nx.i})">${doneCount() ? '계속하기' : '시작하기'}</button>`;
+    rs.innerHTML = `<div class="resume-ic">${nx.fl.f}F</div><div class="resume-t"><div class="resume-l">${doneCount() ? '이어서 학습' : '첫 강의부터 시작'} · ${roomNo(nx.fl.f, nx.i)}</div><div class="resume-n">${l.title.split(' — ')[0]}</div></div><button class="btn btn-main" onclick="startLesson(${nx.fl.f},${nx.i})">${doneCount() ? '계속하기' : '시작하기'}</button>`;
   }
 
   const cur = nx ? nx.fl.f : null;
@@ -407,7 +408,7 @@ function render() {
     const open = floorOpen(fl.f), passedF = floorPassed(fl.f);
     const n = fl.refs.filter(r => st.done[r]).length;
     const wins = fl.refs.map((r, i) => `<i class="${st.done[r] ? 'on' : nx && nx.fl.f === fl.f && nx.i === i ? 'nx' : ''}"></i>`).join('');
-    const stt = passedF ? '✓ 준공' : fl.f === cur ? '🔨 공사 중' : !open ? '🚧' : `${n}/${fl.refs.length}`;
+    const stt = passedF ? '✓ 준공' : fl.f === cur ? '공사 중' : !open ? '예정' : `${n}/${fl.refs.length}`;
     const cls = [passedF ? 'passed' : '', fl.f === cur ? 'cur' : '', !open ? 'locked' : '', fl.f === selFloor ? 'sel' : ''].join(' ');
     return `<button class="t-fl ${cls}" onclick="selectFloor(${fl.f})" aria-pressed="${fl.f === selFloor}" title="${fl.f}층 ${fl.name}"><span class="t-no">${fl.f}F</span><span class="t-wins">${wins}</span><span class="t-st">${stt}</span></button>`;
   }).join('');
@@ -416,7 +417,7 @@ function render() {
   const floorHTML = (() => {
     const open = floorOpen(fl.f), passedF = floorPassed(fl.f);
     const n = fl.refs.filter(r => st.done[r]).length;
-    const badge = passedF ? '<span class="f-badge fb-done">✓ 준공</span>' : fl.f === cur ? '<span class="f-badge fb-now">공사 중</span>' : !open ? '<span class="f-badge fb-lock">🚧 공사 예정</span>' : '';
+    const badge = passedF ? '<span class="f-badge fb-done">✓ 준공</span>' : fl.f === cur ? '<span class="f-badge fb-now">공사 중</span>' : !open ? '<span class="f-badge fb-lock">공사 예정</span>' : '';
     if (!open) {
       return `<div class="floor locked" id="fl${fl.f}"><div class="f-row"><div class="f-no"><b>${fl.f}F</b><span>${fl.refs.length}호실</span></div><div class="f-body">
         <div class="f-top"><span class="f-name">${fl.name}</span>${badge}</div>
@@ -431,11 +432,11 @@ function render() {
       return `<button class="win ${d ? 'done' : ''} ${isNext(i) ? 'next' : ''}" ${ok ? '' : 'disabled'} onclick="startLesson(${fl.f},${i})" title="${roomNo(fl.f, i)} ${l.title.replace(/"/g, '&quot;')}">${fl.f}${String(i + 1).padStart(2, '0')}</button>`;
     }).join('');
     const allDone = fl.refs.every(r => st.done[r]);
-    const exam = `<button class="win exam ${passedF ? 'passed' : ''} ${nx && nx.fl.f === fl.f && nx.i < 0 ? 'next' : ''}" onclick="startExam(${fl.f})" title="${fl.f}층 준공검사">${passedF ? '✓ 준공' : '📋 검사'}</button>`;
+    const exam = `<button class="win exam ${passedF ? 'passed' : ''} ${nx && nx.fl.f === fl.f && nx.i < 0 ? 'next' : ''}" onclick="startExam(${fl.f})" title="${fl.f}층 준공검사">${passedF ? '✓ 준공' : '검사'}</button>`;
     const rooms = fl.refs.map((r, i) => {
       const ok = lessonOpen(fl, i), d = !!st.done[r], l = lessonOf(r);
-      return `<button class="room" ${ok ? '' : 'disabled'} onclick="startLesson(${fl.f},${i})"><span class="room-no">${roomNo(fl.f, i)}</span><span class="room-t">${l.title}</span><span class="room-st">${d ? '💡' : ok ? '▶' : '🔒'}</span></button>`;
-    }).join('') + `<button class="room" onclick="startExam(${fl.f})"><span class="room-no">검사</span><span class="room-t">${fl.f}층 준공검사 — ${EXAM_N}문제 중 ${EXAM_PASS}문제 이상${allDone || passedF ? '' : ' (강의를 건너뛰고 바로 볼 수도 있습니다)'}</span><span class="room-st">${passedF ? '✅' : '📋'}</span></button>`;
+      return `<button class="room" ${ok ? '' : 'disabled'} onclick="startLesson(${fl.f},${i})"><span class="room-no">${roomNo(fl.f, i)}</span><span class="room-t">${l.title}</span><span class="room-st">${d ? '✓' : ok ? '▶' : '잠김'}</span></button>`;
+    }).join('') + `<button class="room" onclick="startExam(${fl.f})"><span class="room-no">검사</span><span class="room-t">${fl.f}층 준공검사 — ${EXAM_N}문제 중 ${EXAM_PASS}문제 이상${allDone || passedF ? '' : ' (강의를 건너뛰고 바로 볼 수도 있습니다)'}</span><span class="room-st">${passedF ? '✓' : '▶'}</span></button>`;
     return `<div class="floor open" id="fl${fl.f}"><div class="f-row"><div class="f-no"><b>${fl.f}F</b><span>${n}/${fl.refs.length}</span></div><div class="f-body">
       <div class="f-top"><span class="f-name">${fl.name}</span>${badge}</div>
       <div class="f-desc">${fl.desc}</div>
@@ -446,7 +447,7 @@ function render() {
   })();
   const up = CURRICULUM[selFloor], down = CURRICULUM[selFloor - 2];
   document.getElementById('floors').innerHTML =
-    `<div class="d-hint">${selFloor}층 ${CURRICULUM[selFloor - 1].name}${selFloor === cur ? ' · 🔨 지금 공사 중' : ''} — 빌딩에서 다른 층을 누르면 바로 열립니다</div>` + floorHTML +
+    `<div class="d-hint">${selFloor}층 ${CURRICULUM[selFloor - 1].name}${selFloor === cur ? ' · 지금 공사 중' : ''} — 빌딩에서 다른 층을 누르면 바로 열립니다</div>` + floorHTML +
     `<div class="f-nav">${down ? `<button class="btn btn-ghost" onclick="selectFloor(${down.f})">▼ ${down.f}층 ${down.name}</button>` : ''}${up ? `<button class="btn btn-ghost" onclick="selectFloor(${up.f})">▲ ${up.f}층 ${up.name}</button>` : ''}</div>`;
 }
 function selectFloor(f) {
@@ -487,14 +488,14 @@ function stepHTML(l, k) {
   if (k === 2) {
     const e = l.example;
     const h = (e && typeof e === 'object' && e.steps)
-      ? `<div class="example-title">${e.title || ''}</div>${e.steps.map((s, n) => `<div class="step"><div class="step-num">${n + 1}</div><div>${s}</div></div>`).join('')}<div class="result-box">📌 ${e.result || ''}</div>`
+      ? `<div class="example-title">${e.title || ''}</div>${e.steps.map((s, n) => `<div class="step"><div class="step-num">${n + 1}</div><div>${s}</div></div>`).join('')}<div class="result-box">${e.result || ''}</div>`
       : `<div style="white-space:pre-wrap">${mdRender(e || '', true)}</div>`;
     return `<div class="m-card">${h}</div>`;
   }
   if (k === 3) {
     const tip = typeof l.tip === 'string' ? mdRender(l.tip) : '';
-    const chk = l.checklist ? `<div class="chk"><div style="font-weight:800;color:var(--ink)">실전 체크리스트</div>${l.checklist.trim().split('\n').filter(x => x.trim()).map(x => `<div>☐ ${x.replace(/^□\s*/, '')}</div>`).join('')}</div>` : '';
-    return `<div class="m-card tip">💡 ${tip}${chk}</div>`;
+    const chk = l.checklist ? `<div class="chk"><div style="font-weight:800;color:var(--ink)">실전 체크리스트</div>${l.checklist.trim().split('\n').filter(x => x.trim()).map(x => `<div>□ ${x.replace(/^□\s*/, '')}</div>`).join('')}</div>` : '';
+    return `<div class="m-card tip">${tip}${chk}</div>`;
   }
   return '';
 }
@@ -544,7 +545,7 @@ function checkAnswer() {
     const fl = S.fl, nextI = S.i + 1 < fl.refs.length ? S.i + 1 : -1;
     $('mFoot').innerHTML = `<button class="btn btn-ghost" onclick="closeModal()">빌딩으로</button><span class="grow"></span>` +
       (nextI >= 0 ? `<button class="btn btn-main" onclick="startLesson(${fl.f},${nextI})">다음 호실 ${roomNo(fl.f, nextI)} →</button>` :
-        floorPassed(fl.f) ? '' : `<button class="btn btn-lit" onclick="startExam(${fl.f})">📋 ${fl.f}층 준공검사</button>`);
+        floorPassed(fl.f) ? '' : `<button class="btn btn-lit" onclick="startExam(${fl.f})">${fl.f}층 준공검사</button>`);
   } else {
     fb.className = 'feedback no on';
     fb.innerHTML = `<b>아쉬워요, 다시 생각해 보세요</b>힌트: 개념·예시 단계로 돌아가 다시 읽어 봐도 됩니다.`;
@@ -572,7 +573,7 @@ function drawExam() {
   $('mBar').style.width = pct + '%'; $('mPct').textContent = `${k}/${qs.length}`;
   if (k >= qs.length) return examResult();
   const q = qs[k].quiz;
-  $('mBody').innerHTML = `<div class="m-in"><div class="m-room">📋 ${fl.f}층 준공검사${S.skip ? ' · 건너뛰기' : ''}</div><div class="m-title" id="mTitle">${fl.name}</div><div class="m-sub">${qs.length}문제 중 ${EXAM_PASS}문제 이상 맞히면 준공입니다. 지금 ${S.score}문제 정답.</div>
+  $('mBody').innerHTML = `<div class="m-in"><div class="m-room">${fl.f}층 준공검사${S.skip ? ' · 건너뛰기' : ''}</div><div class="m-title" id="mTitle">${fl.name}</div><div class="m-sub">${qs.length}문제 중 ${EXAM_PASS}문제 이상 맞히면 준공입니다. 지금 ${S.score}문제 정답.</div>
     <div class="m-step">문제 ${k + 1} · ${qs[k].title.split(' — ')[0]}</div><div class="quiz-q">${q.q}</div>
     <div class="opts">${q.opts.map((o, n) => `<button class="opt" onclick="examPick(${n})">${String.fromCharCode(9312 + n)} ${o}</button>`).join('')}</div></div>`;
   $('mFoot').innerHTML = `<span class="grow"></span><button class="btn btn-main" id="chkBtn" disabled onclick="examCheck()">확인</button>`;
@@ -599,7 +600,7 @@ function examResult() {
   $('mBar').style.width = '100%'; $('mPct').textContent = `${score}/${qs.length}`;
   const nextF = fl.f < CURRICULUM.length ? fl.f + 1 : null;
   $('mBody').innerHTML = `<div class="m-in"><div class="done-screen">
-    <div class="done-key">${pass ? '🏢' : '🔧'}</div>
+    <div class="done-key">${pass ? '준공' : '보수'}</div>
     <h2>${pass ? `${fl.f}층 준공 완료!` : '보수 공사가 필요해요'}</h2>
     <p>${qs.length}문제 중 <b>${score}문제</b> 정답${pass ? (nextF ? ` — ${nextF}층 공사가 시작됩니다.` : ' — 10층 빌딩이 완성됐습니다!') : `. ${EXAM_PASS}문제 이상 맞혀야 준공입니다. 틀린 문제의 강의를 다시 보고 재검사해 보세요.`}</p>
     ${pass ? `<div class="done-pts"><span>+30㎡ 준공 보너스</span><span>공정률 ${progressPct()}%</span></div>` : ''}
@@ -617,5 +618,6 @@ if (typeof LESSONS === 'undefined') {
   render();
 }
 </script>
+<script src="city-art.js"></script>
 </body>
 </html>

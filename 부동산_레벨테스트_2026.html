@@ -57,7 +57,7 @@ a{color:inherit;}
 .hd-link{color:#7AA0C8;font-size:.75rem;text-decoration:none;border:1px solid #1E3A60;border-radius:6px;padding:5px 10px;}
 .main{max-width:720px;margin:0 auto;padding:22px 16px 80px;}
 .hero{text-align:center;padding:10px 0 4px;}
-.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.14em;color:var(--accent);}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.04em;color:var(--accent);}
 .hero h1{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;letter-spacing:-.03em;line-height:1.3;margin:.4rem 0 .5rem;}
 .hero p{color:var(--ink2);font-size:.92rem;max-width:520px;margin:0 auto;word-break:keep-all;}
 .hero-art{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;}
@@ -104,7 +104,6 @@ a{color:inherit;}
 .rec{display:grid;gap:10px;margin-top:8px;}
 .rec a{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:13px 15px;text-decoration:none;}
 .rec a:hover{border-color:var(--accent);}
-.rec .ic{font-size:1.4rem;flex:none;}
 .rec b{display:block;font-size:.92rem;}
 .rec span{font-size:.78rem;color:var(--ink2);}
 .flmap{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin-top:8px;}
@@ -125,7 +124,7 @@ a{color:inherit;}
 <body>
 
 <div class="hd">
-  <a class="hd-back" href="./index.html">🌉 부릿지</a>
+  <a class="hd-back" href="./index.html">부릿지</a>
   <span class="hd-sep">/</span>
   <span class="hd-title">레벨테스트</span>
   <div class="hd-right"><a class="hd-link" href="./부동산_학습로드맵_2026.html">학습 로드맵 →</a></div>
@@ -155,12 +154,12 @@ function intro() {
   let last = null; try { last = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   $app.innerHTML = `
   <div class="hero">
-    <div class="eyebrow">BuRIDGE LEVEL TEST</div>
+    <div class="eyebrow">부릿지 레벨테스트</div>
     <h1>나의 부동산 레벨은?</h1>
     <p>빈 땅에서 시작해 집, 아파트, 도시까지. 15문제로 내 부동산 지식이 <b>Lv.0~10</b> 중 어디쯤인지 확인하고, 결과 카드를 친구와 비교해 보세요.</p>
     <div class="hero-art"><div>${BuridgeCard.art(0, 96)}</div><div>${BuridgeCard.art(5, 96)}</div><div>${BuridgeCard.art(10, 96)}</div></div>
   </div>
-  <div class="meta"><span>📝 15문제</span><span>⏱ 약 5분</span><span>🏗 1층~15층 골고루</span><span>🔁 할 때마다 다른 문제</span></div>
+  <div class="meta"><span>15문제</span><span>약 5분</span><span>1층~15층 골고루</span><span>할 때마다 다른 문제</span></div>
   <button class="btn btn-main start" onclick="start()">${last ? '다시 테스트하기' : '테스트 시작'}</button>
   ${last ? `<p style="text-align:center;font-size:.82rem;color:var(--ink2);margin-top:10px">지난 결과: <b>Lv.${last.lv} ${esc(T[last.lv].name)}</b> (${last.correct}/${last.total}) · <a href="#" onclick="showLast();return false">결과 카드 다시 보기</a></p>` : ''}
   <div class="sh">레벨 11단계 — 빈 땅에서 도시까지</div>
@@ -219,17 +218,17 @@ function result() {
 
 function showResult(rec, qs) {
   const t = T[rec.lv];
-  $app.innerHTML = `<div class="hero" style="padding-bottom:12px"><div class="eyebrow">RESULT</div><h1 style="font-size:1.4rem">테스트 완료! 결과 카드를 친구에게 보내 보세요</h1></div><div id="card"></div>
+  $app.innerHTML = `<div class="hero" style="padding-bottom:12px"><div class="eyebrow">결과</div><h1 style="font-size:1.4rem">테스트 완료! 결과 카드를 친구에게 보내 보세요</h1></div><div id="card"></div>
   <div class="sh">층별 결과 — 불 켜진 층이 맞힌 문제</div>
   <div class="flmap">${rec.map.map((m, i) => `<i class="${m ? 'ok' : 'ng'}">${i + 1}</i>`).join('')}</div>
   <div class="flcap"><span>1층 기초</span><span>15층 펜트하우스</span></div>
   <div class="sh">다음 단계</div>
   <div class="rec">
-    ${rec.startF ? `<a href="./부동산_학습로드맵_2026.html?floor=${rec.startF}"><span class="ic">🏗️</span><div><b>학습 로드맵 ${rec.startF}층부터 시작</b><span>처음 틀린 문제가 나온 층입니다. 그 아래층은 준공검사로 빠르게 넘어갈 수 있어요.</span></div></a>` : `<a href="./부동산_학습로드맵_2026.html?floor=15"><span class="ic">🏙️</span><div><b>펜트하우스까지 전부 정답!</b><span>로드맵에서 준공검사로 층을 빠르게 올려 보세요.</span></div></a>`}
-    <a href="./부동산_일일학습_2026.html"><span class="ic">📰</span><div><b>오늘의 강의</b><span>매일 뉴스에 맞춘 새 강의 2개 — 레벨을 꾸준히 올리는 가장 쉬운 방법</span></div></a>
-    <a href="./부동산_시험_2026.html"><span class="ic">📝</span><div><b>10단계 모의고사</b><span>분야별로 더 깊게 확인하고 싶다면</span></div></a>
+    ${rec.startF ? `<a href="./부동산_학습로드맵_2026.html?floor=${rec.startF}"><div><b>학습 로드맵 ${rec.startF}층부터 시작</b><span>처음 틀린 문제가 나온 층입니다. 그 아래층은 준공검사로 빠르게 넘어갈 수 있어요.</span></div></a>` : `<a href="./부동산_학습로드맵_2026.html?floor=15"><div><b>펜트하우스까지 전부 정답!</b><span>로드맵에서 준공검사로 층을 빠르게 올려 보세요.</span></div></a>`}
+    <a href="./부동산_일일학습_2026.html"><div><b>오늘의 강의</b><span>매일 뉴스에 맞춘 새 강의 2개 — 레벨을 꾸준히 올리는 가장 쉬운 방법</span></div></a>
+    <a href="./부동산_시험_2026.html"><div><b>10단계 모의고사</b><span>분야별로 더 깊게 확인하고 싶다면</span></div></a>
   </div>
-  ${qs ? `<div class="sh">틀린 문제 다시 보기</div><div class="wrong">${qs.filter(q => q.picked !== q.ans).map(q => `<details><summary>${q.fl.f}층 · ${esc(q.l.quiz.q)}</summary><p><b>정답: ${esc(q.l.quiz.opts[q.l.quiz.ans])}</b><br>${esc(q.l.quiz.explain || '')}<br><a href="./부동산_일일학습_2026.html?lesson=${q.ref}">관련 강의 보기 →</a></p></details>`).join('') || '<p style="font-size:.85rem;color:var(--ink2)">틀린 문제가 없어요 👏</p>'}</div>` : ''}
+  ${qs ? `<div class="sh">틀린 문제 다시 보기</div><div class="wrong">${qs.filter(q => q.picked !== q.ans).map(q => `<details><summary>${q.fl.f}층 · ${esc(q.l.quiz.q)}</summary><p><b>정답: ${esc(q.l.quiz.opts[q.l.quiz.ans])}</b><br>${esc(q.l.quiz.explain || '')}<br><a href="./부동산_일일학습_2026.html?lesson=${q.ref}">관련 강의 보기 →</a></p></details>`).join('') || '<p style="font-size:.85rem;color:var(--ink2)">틀린 문제가 없어요.</p>'}</div>` : ''}
   <div class="again"><button class="btn btn-ghost" onclick="start()">다시 테스트 (새 문제)</button><a class="btn btn-main" style="text-decoration:none" href="./부동산_학습로드맵_2026.html${rec.startF ? '?floor=' + rec.startF : ''}">로드맵으로 →</a></div>`;
   BuridgeCard.render(document.getElementById('card'), rec);
   scrollTo(0, 0);

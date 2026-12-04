@@ -111,6 +111,7 @@ select:focus{border-color:var(--accent);}
 .cb-row input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--green);}
 .cb-row span{font-size:0.8125rem;font-weight:600;color:var(--green);flex:1;}
 .cb-row small{font-size:0.75rem;color:var(--t3);}
+@media(max-width:600px){.cb-row{flex-wrap:wrap;}.cb-row span{flex:1 1 calc(100% - 30px);}.cb-row small{flex-basis:100%;padding-left:24px;}}
 
 /* BIG RESULT */
 .big-res{background:var(--accent-lt);border:2px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:14px;}
@@ -251,12 +252,13 @@ footer{text-align:center;padding:20px;font-size:0.75rem;color:var(--t3);border-t
 footer a{color:var(--accent);text-decoration:none;}
 </style>
 <script src="font-size.js"></script>
+<script src="city-art.js"></script>
 </head>
 <body>
 
 <nav>
   <a class="nav-logo" href="index.html" style="display:flex;flex-direction:column;gap:1px;line-height:1.15;">
-    <span>🌉 부릿지</span>
+    <span>부릿지</span>
     <span style="font-size:0.75rem;font-weight:700;letter-spacing:.12em;color:var(--t3);">Bu<b style="color:var(--accent);">RIDGE</b></span>
   </a>
   <div class="nav-links">
@@ -270,7 +272,7 @@ footer a{color:var(--accent);text-decoration:none;}
 </nav>
 
 <div class="page-hd">
-  <div class="eyebrow">My Home Purchase Planner</div>
+  <div class="eyebrow">내 집 마련 계획</div>
   <h1>내 집 마련 플래너 2026</h1>
   <p class="sub">소득·저축 입력 → 대출한도·구매가능 가격·달성 플랜 즉시 계산<br>2026년 LTV/DSR/스트레스DSR·취득세·정부 대출 완전 반영</p>
   <div class="badges">
@@ -281,11 +283,13 @@ footer a{color:var(--accent);text-decoration:none;}
   </div>
 </div>
 
+<div class="city-band" data-city="house"></div>
+
 <div class="wrap">
 
 <!-- ══ STEP 1: 내 재무 현황 ══ -->
 <div class="card">
-  <div class="sec-title"><span class="step-chip">STEP 1</span> 내 재무 현황 입력</div>
+  <div class="sec-title"><span class="step-chip">1단계</span> 내 재무 현황 입력</div>
 
   <div class="ig" style="margin-bottom:14px;">
     <div class="field">
@@ -350,14 +354,14 @@ footer a{color:var(--accent);text-decoration:none;}
 
   <label class="cb-row" onclick="">
     <input type="checkbox" id="first-home" onchange="calc()">
-    <span>🎁 생애최초 주택구입자입니다 (취득세 최대 200만원 감면 · LTV 70%)</span>
+    <span>생애최초 주택구입자입니다 (취득세 최대 200만원 감면 · LTV 70%)</span>
     <small>본인·배우자·세대원 전원 무주택 + 주택가 12억 이하</small>
   </label>
 </div>
 
 <!-- ══ STEP 2: 지금 살 수 있는 집 ══ -->
 <div class="card">
-  <div class="sec-title"><span class="step-chip" style="background:var(--green);">STEP 2</span> 지금 당장 살 수 있는 집</div>
+  <div class="sec-title"><span class="step-chip" style="background:var(--green);">2단계</span> 지금 당장 살 수 있는 집</div>
 
   <div class="big-res">
     <div class="br-label">현재 구매 가능 최대가</div>
@@ -417,7 +421,7 @@ footer a{color:var(--accent);text-decoration:none;}
   </div>
 
   <div style="background:var(--surface2);border-radius:8px;padding:12px 14px;margin-bottom:10px;">
-    <div style="font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:6px;">📍 이 예산으로 갈 수 있는 곳</div>
+    <div style="font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:6px;">이 예산으로 갈 수 있는 곳</div>
     <div id="r-area-guide" style="font-size:0.8125rem;color:var(--t1);line-height:1.7;">—</div>
   </div>
 
@@ -426,16 +430,16 @@ footer a{color:var(--accent);text-decoration:none;}
 
 <!-- ══ STEP 3: 정부 대출 자격 진단 ══ -->
 <div class="card">
-  <div class="sec-title"><span class="step-chip" style="background:var(--green);">STEP 3</span> 정부 대출 자격 진단</div>
+  <div class="sec-title"><span class="step-chip" style="background:var(--green);">3단계</span> 정부 대출 자격 진단</div>
   <div class="info-box"><b>정부 정책 대출</b> — 디딤돌은 시중은행보다 금리가 낮고, 보금자리론은 만기까지 금리가 고정됩니다(11월 인상으로 지금은 은행 하단보다 높을 수 있음). 요건을 충족하면 먼저 비교해 보세요. 아래는 목표 주택가 기준으로 자동 진단됩니다.</div>
   <div id="gov-result">
-    <div style="text-align:center;padding:20px;color:var(--t3);font-size:0.8125rem;">STEP 4에서 목표 주택 가격을 입력하면 자격 여부를 자동 진단합니다</div>
+    <div style="text-align:center;padding:20px;color:var(--t3);font-size:0.8125rem;">4단계에서 목표 주택 가격을 입력하면 자격 여부를 자동 진단합니다</div>
   </div>
 </div>
 
 <!-- ══ STEP 4: 목표 주택 설정 ══ -->
 <div class="card">
-  <div class="sec-title"><span class="step-chip" style="background:var(--purple);">STEP 4</span> 목표 주택 설정 &amp; 갭 분석</div>
+  <div class="sec-title"><span class="step-chip" style="background:var(--purple);">4단계</span> 목표 주택 설정 &amp; 갭 분석</div>
 
   <div class="ig" style="margin-bottom:16px;">
     <div class="field">
@@ -462,7 +466,7 @@ footer a{color:var(--accent);text-decoration:none;}
 
 <!-- ══ STEP 5: 집값 상승 리스크 ══ -->
 <div class="card" id="appr-section" style="display:none;">
-  <div class="sec-title"><span class="step-chip" style="background:var(--orange);">STEP 5</span> 집값 상승 vs 저축 속도 — 현실 체크</div>
+  <div class="sec-title"><span class="step-chip" style="background:var(--orange);">5단계</span> 집값 상승 vs 저축 속도 — 현실 체크</div>
   <div class="warn-box">내가 돈을 모으는 동안 집값도 오릅니다. 저축 속도가 집값 상승 속도를 따라잡지 못하면 <b>영원히 살 수 없게 될 수도 있습니다.</b> 아래 시나리오로 현실을 점검하세요.</div>
   <p style="font-size:0.75rem;color:var(--t2);margin-bottom:4px;" id="appr-months-note"></p>
   <div class="appr-grid" id="appr-grid"></div>
@@ -471,7 +475,7 @@ footer a{color:var(--accent);text-decoration:none;}
 
 <!-- ══ STEP 6: 달성 시나리오 ══ -->
 <div class="card" id="tl-section" style="display:none;">
-  <div class="sec-title"><span class="step-chip" style="background:var(--purple);">STEP 6</span> 저축 시나리오별 달성 기간</div>
+  <div class="sec-title"><span class="step-chip" style="background:var(--purple);">6단계</span> 저축 시나리오별 달성 기간</div>
   <p style="font-size:0.75rem;color:var(--t2);margin-bottom:2px;">부족 자금 <b id="tl-gap"></b> 기준. 연 이자수익 미포함 (보수적 계산)</p>
   <div class="tl-grid" id="tl-grid"></div>
   <div class="prog" style="margin-top:16px;">
@@ -489,7 +493,7 @@ footer a{color:var(--accent);text-decoration:none;}
 
 <!-- ══ STEP 7: 대안 전략 ══ -->
 <div class="card" id="alt-section" style="display:none;">
-  <div class="sec-title"><span class="step-chip" style="background:var(--teal);">STEP 7</span> 대안 전략 제안</div>
+  <div class="sec-title"><span class="step-chip" style="background:var(--teal);">7단계</span> 대안 전략 제안</div>
   <p style="font-size:0.75rem;color:var(--t2);margin-bottom:14px;">목표 달성이 쉽지 않다면 아래 전략을 함께 검토하세요.</p>
   <div class="alt-grid" id="alt-grid"></div>
 </div>
@@ -498,7 +502,7 @@ footer a{color:var(--accent);text-decoration:none;}
 
 <!-- ══ 지역별 시세 가이드 ══ -->
 <div class="card">
-  <div class="sec-title" style="margin-bottom:4px;"><span class="step-chip" style="background:var(--t3);">📍</span> 예산별 구매 가능 지역 가이드 (2026 기준)</div>
+  <div class="sec-title" style="margin-bottom:4px;"><span class="step-chip" style="background:var(--t3);">지역</span> 예산별 구매 가능 지역 가이드 (2026 기준)</div>
   <p style="font-size:0.75rem;color:var(--t3);margin-bottom:8px;">30평형(전용 84㎡) 아파트 기준 참고가. 단지·연식·층수에 따라 편차 큼.</p>
   <div class="tbl-scroll">
     <table class="pt">
@@ -520,7 +524,7 @@ footer a{color:var(--accent);text-decoration:none;}
 
 <!-- ══ 체크리스트 ══ -->
 <div class="card">
-  <div class="sec-title"><span class="step-chip" style="background:var(--t3);">✔</span> 내 집 마련 단계별 체크리스트</div>
+  <div class="sec-title"><span class="step-chip" style="background:var(--t3);">점검</span> 내 집 마련 단계별 체크리스트</div>
   <div class="check-steps">
     <div class="cs"><div class="cs-no">1</div><div><div class="cs-title">재무 현황 정리 & 신용점수 관리</div><div class="cs-desc">연소득·보유자산·부채를 정리하고 신용점수(NICE/KCB)를 확인합니다. 신용점수 900점 이상이면 주담대 우대금리 적용 가능. 불필요한 카드론·신용대출은 상환해 DSR 여유를 확보하세요.</div><span class="cs-tag tag-now">지금 바로</span></div></div>
     <div class="cs"><div class="cs-no">2</div><div><div class="cs-title">청약통장 납입 & 청약 가점 계산</div><div class="cs-desc">주택청약종합저축의 가입 기간, 납입 횟수·금액을 확인합니다. 무주택 기간(만점 32점), 부양가족 수(만점 35점), 청약통장 가입기간(만점 17점) 합산 가점을 계산해 두세요. 가점이 낮으면 추첨제 물량을 노리거나 SH·LH 공공분양을 검토합니다.</div><span class="cs-tag tag-now">지금 바로</span></div></div>
@@ -715,14 +719,12 @@ function altStrategies(gap, maxPrice, targetPrice, monthsToGoal, income, owned){
   const alts=[];
   if(gap>0){
     alts.push({
-      icon:'🗳️',
       title:'청약 전략',
       desc:'분양가 상한제 단지는 시세보다 10~30% 저렴. 청약가점(최대 84점)을 계산하고, 가점이 낮으면 추첨제 비율이 높은 중소형 단지를 노리세요. SH·LH 공공분양도 검토.',
       cta:'청약홈 바로가기'
     });
     if(targetPrice>maxPrice*1.2){
       alts.push({
-        icon:'🪜',
         title:'주거 사다리 전략',
         desc:`지금 살 수 있는 ${fmt(maxPrice)} 이하 소형 아파트를 먼저 매수하고, 자산을 키워 목표 집으로 갈아타세요. 서울 전역·경기 12곳은 토지거래허가구역이라 전세를 끼고 사는 갭투자가 막혀 있습니다(2026.12.31 만료, 연장 여부 12월 발표).`,
         cta:'일일학습: 갭투자 리스크 확인'
@@ -730,7 +732,6 @@ function altStrategies(gap, maxPrice, targetPrice, monthsToGoal, income, owned){
     }
     if(monthsToGoal>60){
       alts.push({
-        icon:'💰',
         title:'저축 확대 & 부업',
         desc:'월 저축액을 100만원 늘리면 달성 기간이 크게 단축됩니다. 프리랜서·부업 소득, 연말정산 환급금, 상여금을 별도 주택 목적 통장에 적립하세요.',
         cta:'목표 저축액 시뮬레이션 확인'
@@ -738,7 +739,6 @@ function altStrategies(gap, maxPrice, targetPrice, monthsToGoal, income, owned){
     }
     if(owned===0){
       alts.push({
-        icon:'🏛️',
         title:'생애최초 & 정부 지원 총정리',
         desc:'생애최초 취득세 최대 200만원 감면, 규제지역에서도 생애최초는 LTV 70%가 적용됩니다. 디딤돌·보금자리론 요건도 함께 확인하세요. (40세 미만 감면 한도 300만원 확대는 지방세 개편안으로 입법 진행 중)',
         cta:'주택도시기금 포털 확인'
@@ -812,7 +812,7 @@ function calc(){
       const savedTot = Math.round(g.totalSave/1e6);
       const cheaper = savedMo>0;
       html+=`<div class="gov-eligible">
-        <span class="ge-badge">✅ 자격 해당</span>
+        <span class="ge-badge">✓ 자격 해당</span>
         <div class="ge-name">${g.name}</div>
         <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
           <div><div style="font-size:0.75rem;color:var(--green);font-weight:700;">적용 금리</div><div class="ge-rate">${g.rate}</div></div>
@@ -834,7 +834,7 @@ function calc(){
     if(owned>=1)reasons.push('현재 주택 보유 (무주택 조건 미충족)');
     if(reasons.length===0)reasons.push('현재 입력 조건에서 해당 정부 대출 없음');
     set('gov-result',`<div class="gov-not">
-      <div class="gn-title">⚪ 정부 우대 대출 자격 미해당</div>
+      <div class="gn-title">정부 우대 대출 자격 미해당</div>
       <div class="gn-why">${reasons.map(r=>'• '+r).join('<br>')}<br><br>
       시중 금리 대출로 진행 시 DSR 40% 한도로는 최대 ${fmt(dsrL)}까지 가능합니다(LTV·금액 한도는 별도).</div>
     </div>`);
@@ -857,13 +857,13 @@ function calc(){
     const dsrOK   = tgtDSR<=DSR_CAP;
 
     let boxCls='hard', status='';
-    if(canBuy&&dsrOK){ boxCls='feasible'; status='✅ 지금 바로 구매 가능한 범위입니다'; }
-    else if(gap<avail*0.3||(monthlyAdd>0&&gap/monthlyAdd<24)){ boxCls='stretch'; status='🔶 조금만 더 저축하면 가능합니다'; }
-    else { boxCls='hard'; status='🔴 현재 조건으로는 장기 계획이 필요합니다'; }
+    if(canBuy&&dsrOK){ boxCls='feasible'; status='지금 바로 구매 가능한 범위입니다'; }
+    else if(gap<avail*0.3||(monthlyAdd>0&&gap/monthlyAdd<24)){ boxCls='stretch'; status='조금만 더 저축하면 가능합니다'; }
+    else { boxCls='hard'; status='현재 조건으로는 장기 계획이 필요합니다'; }
 
     const html=`
       <div class="gap-box ${boxCls}">
-        <div class="gb-tag">${status}${!dsrOK?' ⚠️ DSR 초과 — 대출 한도 부족':''}</div>
+        <div class="gb-tag">${status}${!dsrOK?' · 주의: DSR 초과 — 대출 한도 부족':''}</div>
         <div class="gb-main">부족 자금 ${fmt(gap)}</div>
         <div class="gb-sub">목표가 ${fmt(targetP)} · 필요 자기자금 <b>${fmt(tgtSelf)}</b> (대출 ${fmt(tgtL)} + 잔금자기자금 + 취득비용 ${fmt(tgtSide)})<br>현재 보유 가용자금 ${fmt(avail)} → 부족분 <b>${fmt(gap)}</b></div>
       </div>
@@ -904,8 +904,8 @@ function calc(){
       });
       set('appr-grid',apprHtml);
       set('appr-conclusion', hasRace
-        ? `⚠️ <b>집값 상승 속도가 저축 속도보다 빠릅니다.</b> 저축액을 늘리거나 목표 주택 가격을 낮추거나, 청약·사다리 전략을 검토하세요.`
-        : `✅ 현재 저축 페이스로 집값 상승을 따라잡을 수 있는 범위입니다. 목표대로 꾸준히 저축하세요.`
+        ? `<b>주의:</b> <b>집값 상승 속도가 저축 속도보다 빠릅니다.</b> 저축액을 늘리거나 목표 주택 가격을 낮추거나, 청약·사다리 전략을 검토하세요.`
+        : `현재 저축 페이스로 집값 상승을 따라잡을 수 있는 범위입니다. 목표대로 꾸준히 저축하세요.`
       );
     }
 
@@ -916,7 +916,7 @@ function calc(){
       const saves=[{l:'월 100만원',v:1000000},{l:'월 150만원',v:1500000},{l:'월 200만원',v:2000000},{l:'월 300만원',v:3000000},{l:'월 500만원',v:5000000},{l:'월 1,000만원',v:10000000}];
       const tlHtml=saves.map(s=>{
         const m=Math.ceil(gap/s.v);
-        const note=m<=24?'✅ 단기':m<=60?'🔶 중기':m<=120?'📋 장기':'⚠️ 어려움';
+        const note=m<=24?'단기':m<=60?'중기':m<=120?'장기':'어려움';
         return `<div class="tl-card"><div class="tc-save">${s.l}</div><div class="tc-time">${fmtM(m)}</div><div class="tc-note">${note}</div></div>`;
       }).join('');
       set('tl-grid',tlHtml);
@@ -928,7 +928,7 @@ function calc(){
       const curM=monthlyAdd>0?Math.ceil(gap/monthlyAdd):0;
       set('tl-pace', monthlyAdd>0&&gap>0
         ?`현재 월 ${fmt(monthlyAdd)} 저축 기준 → 약 ${fmtM(curM)} 후 달성 (집값 상승 미포함)`
-        :gap<=0?'✅ 이미 충분한 자금을 보유하고 있습니다!':'월 저축액을 입력하면 기간을 자동 계산합니다');
+        :gap<=0?'이미 충분한 자금을 보유하고 있습니다!':'월 저축액을 입력하면 기간을 자동 계산합니다');
     }
 
     // ── 비용 상세
@@ -948,12 +948,12 @@ function calc(){
     const alts=altStrategies(gap,maxP,targetP,gap>0&&monthlyAdd>0?Math.ceil(gap/monthlyAdd):0,income,owned);
     if(alts.length>0){
       show('alt-section',true);
-      set('alt-grid',alts.map(a=>`<div class="alt-card"><div class="alt-icon">${a.icon}</div><div class="alt-title">${a.title}</div><div class="alt-desc">${a.desc}</div><span class="alt-cta">${a.cta} →</span></div>`).join(''));
+      set('alt-grid',alts.map(a=>`<div class="alt-card"><div class="alt-title">${a.title}</div><div class="alt-desc">${a.desc}</div><span class="alt-cta">${a.cta} →</span></div>`).join(''));
     }
 
   } else {
     set('target-result','<div style="text-align:center;padding:24px;color:var(--t3);font-size:0.8125rem;">목표 주택 가격을 입력하면 갭 분석과 달성 플랜이 나타납니다</div>');
-    set('gov-result','<div style="text-align:center;padding:20px;color:var(--t3);font-size:0.8125rem;">STEP 4에서 목표 주택 가격을 입력하면 자격 여부를 자동 진단합니다</div>');
+    set('gov-result','<div style="text-align:center;padding:20px;color:var(--t3);font-size:0.8125rem;">4단계에서 목표 주택 가격을 입력하면 자격 여부를 자동 진단합니다</div>');
   }
 }
 

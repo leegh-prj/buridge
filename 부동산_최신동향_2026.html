@@ -231,19 +231,19 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 <body>
 
 <div class="hd">
-  <a class="hd-back" href="./index.html">🌉 부릿지</a>
+  <a class="hd-back" href="./index.html">부릿지</a>
   <span class="hd-sep">/</span>
   <span class="hd-title">최신 동향</span>
   <div class="hd-right">
     <div class="live-dot"></div>
     <span class="date-badge">2026.12.04 기준</span>
-    <button class="theme-btn" onclick="toggleTheme()">🌙 테마</button>
-    <button class="theme-btn" type="button" data-news-open aria-label="오늘의 뉴스 TOP 7">📰<span class="nb-txt"> TOP 7</span></button>
+    <button class="theme-btn" onclick="toggleTheme()">다크</button>
+    <button class="theme-btn" type="button" data-news-open aria-label="오늘의 뉴스 TOP 7">뉴스<span class="nb-txt"> TOP 7</span></button>
   </div>
 </div>
 
 <div class="hero">
-  <div class="hero-ttl">Market Brief · 서울 아파트 -0.01% 하락 전환(94주 연속 상승 끝) · 송파 -0.57% · 강남3구 13주 동반 하락 · 서울 전세 +0.09% · 국토부 예산 69.4조·공적주택 21.8만 가구 · 코스피 5,518.27 · 환율 1,321.3원 · 222~223강 신규</div>
+  <div class="hero-ttl">시장 브리핑 · 서울 아파트 -0.01% 하락 전환(94주 연속 상승 끝) · 송파 -0.57% · 강남3구 13주 동반 하락 · 서울 전세 +0.09% · 국토부 예산 69.4조·공적주택 21.8만 가구 · 코스피 5,518.27 · 환율 1,321.3원 · 222~223강 신규</div>
   <h1>서울 아파트값 -0.01% 하락 전환 — 94주 연속 상승이 끝났다<br><span style="color:#90B0D0;font-size:1rem;">송파 -0.57%·강남 -0.35%·서초 -0.28% · 마포 하락 전환 · 서울 전세 +0.09% · 국토부 예산 69.4조 역대 최대 · 코스피 +3.17% 5,518.27 · 환율 1,321.3원</span></h1>
   <p class="hero-sub">2026년 12월 4일(금). 한국부동산원이 3일 발표한 11월 다섯째 주(11.30 기준) 통계에서 서울 아파트 매매가격이 <b>-0.01%</b>(전주 +0.01%)로 내려갔습니다. 지난해 2월 첫째 주부터 이어진 <b>94주 연속 상승</b>이 끝났고, 언론은 "95주 만의 하락 전환"으로 전했습니다(세계일보·뉴스토마토 12.3). 송파 <b>-0.57%</b>·강남 -0.35%·서초 -0.28%로 강남3구는 13주 연속 함께 내렸고, 마포(-0.01%)도 하락 전환했습니다. 서울 전세는 <b>+0.09%</b>로 오름폭이 줄었지만 올해 누적 9.68%로 매매(8.91%)보다 높습니다. 국회가 확정한 2027년 국토부 예산은 <b>69조4,000억 원</b>으로 역대 최대이고, 공적주택에 30조5,000억 원(21만8,000가구)을 씁니다(뉴스1·서플 12.3). 3일 코스피는 <b>5,518.27</b>(+3.17%), 원/달러 환율은 <b>1,321.3원</b>(-4.9원)으로 2년 2개월 만에 가장 낮았습니다. 오늘 부릿지: <b>222강 서울 아파트값 "하락 전환" 읽는 법 · 223강 나라 예산으로 주택 공급 읽는 법</b>. ※ 수치는 언론 보도 기반이며 원문 재확인 권장.</p>
   <div class="kpi-row">
@@ -328,6 +328,8 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">↑</button>
 
 <div class="main" id="mainTop">
+
+  <div class="city-band" data-city="news"></div>
 
   <!-- 주요 지수 -->
   <div class="sh" id="sec-index"><span class="sh-label">주간 가격지수</span><span class="sh-date">2026.12.03 발표 (11월 5주 공식 · 조사기준 11.30)</span></div>
@@ -454,7 +456,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         <b>쟁점 사안:</b> 양도세 보유공제 폐지(2029년) 시점, 장특공제 상한 수준, 고가 주택 종부세 범위가 핵심 논의 대상. 12월 본회의 최종 의결이 목표.
       </div>
-      <span class="nc-stat ns-warn">★ 9.3 정기국회 제출 완료 · 12월 본회의 의결 목표</span>
+      <span class="nc-stat ns-warn">9.3 정기국회 제출 완료 · 12월 본회의 의결 목표</span>
       <div class="nc-src">출처: 기획재정부 / 뉴스핌 2026.09.03</div>
     </div>
   </div>
@@ -509,7 +511,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         수도권보다 지방의 공급 과잉이 심각하며, 지방 분양시장과 수도권의 양극화가 심화되고 있습니다.
       </div>
-      <span class="nc-stat ns-warn">⚠ 6만 초과 경고 구간 — 지방 중심 악화</span>
+      <span class="nc-stat ns-warn">6만 초과 경고 구간 — 지방 중심 악화</span>
       <div class="nc-src">출처: 파이낸셜뉴스 / 한국경제 2026.07.31 / 국토교통부 주택통계</div>
     </div>
     <div class="nc dn">
@@ -720,7 +722,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         <b>일정:</b> 국회 심의 → 12월 본회의 통과 목표 → 2027.1.1 시행 예정.
       </div>
-      <span class="nc-stat ns-warn">⚠ 12월 본회의까지 3개월 — 야당 수정안 변수 주시</span>
+      <span class="nc-stat ns-warn">12월 본회의까지 3개월 — 야당 수정안 변수 주시</span>
       <div class="nc-src">출처: BKL Legal / 신&김 법률사무소 / 기획재정부 2026.10.14</div>
     </div>
   </div>
@@ -759,7 +761,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         상생임대주택 특례도 올해 말 종료 후 1년 내 양도 시에만 제한적 적용.
       </div>
-      <span class="nc-stat ns-warn">⚠ 2027.12.31 매도 → 혜택 만료 전 출구전략 필수</span>
+      <span class="nc-stat ns-warn">2027.12.31 매도 → 혜택 만료 전 출구전략 필수</span>
       <div class="nc-src">출처: KB Think / 신&김 법률 / 기획재정부 세제개편안 2026</div>
     </div>
     <div class="nc neutral">
@@ -797,8 +799,8 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <b>발표 결과:</b> 강남구 <b>-0.13%</b>(전주 -0.41%에서 낙폭 0.28%p 축소, 5주 연속 하락), 서초구 <b>-0.10%</b>(전주 -0.23%에서 축소). 두 시나리오 중 <b>'낙폭 축소' 방향으로 진행</b>됐습니다.
         <br><br>
         <b>결과 요약:</b><br>
-        ① 강남구: -0.41% → <b>-0.13%</b> ✅ 낙폭 급축소<br>
-        ② 서초구: -0.23% → <b>-0.10%</b> ✅ 낙폭 축소<br>
+        ① 강남구: -0.41% → <b>-0.13%</b> 낙폭 급축소<br>
+        ② 서초구: -0.23% → <b>-0.10%</b> 낙폭 축소<br>
         ③ 송파구: 하락 전환 초읽기 단계<br>
         ④ 강북 14개구: <b>+0.36%</b> 강세 지속<br>
         ⑤ 강남 11개구 합산: <b>+0.09%</b>
@@ -953,7 +955,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         이후 추석 연휴(9.17~21)로 5일간 시장 휴식.
       </div>
-      <span class="nc-stat ns-warn">⚠ 9.17 연준 인상 + 부동산원 발표 동시 — 연휴 후 시장 변동성 주의</span>
+      <span class="nc-stat ns-warn">9.17 연준 인상 + 부동산원 발표 동시 — 연휴 후 시장 변동성 주의</span>
       <div class="nc-src">출처: CME 페드워치 / 베타뉴스 / 한국부동산원 발표 일정 2026.10.14</div>
     </div>
     <div class="nc dn">
@@ -993,7 +995,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         → 10월 기재위 조세소위 심사에서 여야 격돌 본격화 예상.
       </div>
-      <span class="nc-stat ns-warn">⚠ 3.4조 증세 vs 재건축 활성화 — 10월 조세소위가 핵심 전쟁터</span>
+      <span class="nc-stat ns-warn">3.4조 증세 vs 재건축 활성화 — 10월 조세소위가 핵심 전쟁터</span>
       <div class="nc-src">출처: 헤럴드경제 / 아시아경제 / 뉴스핌 2026.09</div>
     </div>
   </div>
@@ -1014,7 +1016,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         <b>한국 부동산 파급:</b> 인상 확정 시 → 국고채 금리 추가 상승 → 주담대 금리 고점 재경신 → 강남권 하락 압력 심화. 추석 연휴(9.17~21) 중 결과 공개 → 9.22(화) 시장 재개 시 변동성 주의.
       </div>
-      <span class="nc-stat ns-warn">⚠ 연휴 중 결과 공개 — 9.22 시장 재개 시 즉각 반응 예상</span>
+      <span class="nc-stat ns-warn">연휴 중 결과 공개 — 9.22 시장 재개 시 즉각 반응 예상</span>
       <div class="nc-src">출처: CME 페드워치 / 베타뉴스 / TokenPost 2026.10.14</div>
     </div>
     <div class="nc dn">
@@ -1055,7 +1057,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
     </div>
   </div>
 
-  <!-- ★ 9.17 9월 3주 공식 발표 결과 ★ -->
+  <!-- 9.17 9월 3주 공식 발표 결과 -->
   <div class="sh"><span class="sh-label">9월 17일 — 9월 3주 공식 발표 결과 (9.14 기준)</span><span class="sh-date">2026.10.14 발표 · 오늘 확정 수치</span></div>
   <div class="cards-3" style="margin-bottom:12px;">
     <div class="nc dn">
@@ -1141,7 +1143,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         • 4.1% 상향 → 10월·12월 추가 인상 신호<br><br>
         <b>한국 부동산 파급:</b> 인상 확정 → 국고채 추가 상승 → 주담대 금리 고점 재경신 → 강남 하락 압력 심화. 추석 연휴 중 결과 공개 → 9.22(화) 시장 재개 시 변동성 주의.
       </div>
-      <span class="nc-stat ns-warn">⚠ 9.18 새벽 3시 결과 — 추석 연휴 후 시장 반응 9.22부터</span>
+      <span class="nc-stat ns-warn">9.18 새벽 3시 결과 — 추석 연휴 후 시장 반응 9.22부터</span>
       <div class="nc-src">출처: 한국경제 2026.09.16 / CME 페드워치 / 베타뉴스 2026.09.14</div>
     </div>
   </div>
@@ -1179,7 +1181,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br>
         연초 50bp 인하 전망이 완전히 뒤집힘 → <b>"Higher for Longer" 2027년까지 지속</b>. 연준의 독립성 재확인 발언도 포함(트럼프와의 갈등 맥락).
       </div>
-      <span class="nc-stat ns-warn">⚠ 점도표 상향 — 연내 추가 1회, 고금리 내년까지</span>
+      <span class="nc-stat ns-warn">점도표 상향 — 연내 추가 1회, 고금리 내년까지</span>
       <div class="nc-src">출처: Federal Reserve FOMC Projections / BondSavvy 2026.09</div>
     </div>
     <div class="nc dn">
@@ -1218,7 +1220,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         전문가 다수는 "추세적 급락보다는 이연 조정 후 안정"을 전망하고 있으나, 점도표가 연내 추가 1회 인상을 시사하는 만큼 불확실성은 지속됩니다.
       </div>
-      <span class="nc-stat ns-warn">⚠ 9.22 개장 — 연준 충격 이연 반영 · 환율 1,380원 여부 주시</span>
+      <span class="nc-stat ns-warn">9.22 개장 — 연준 충격 이연 반영 · 환율 1,380원 여부 주시</span>
       <div class="nc-src">출처: CNBC / 파이낸셜뉴스 / KB의 생각 2026.09.18~19</div>
     </div>
     <div class="nc dn">
@@ -4533,7 +4535,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <b>상승 주요인:</b> 9월 에너지 가격 급등(휘발유 +5%대). 근원(Core) CPI는 전년비 <b>2.5%</b>로 예상(2.4%)을 소폭 상회 — "troubling core CPI"(UOB 그룹 표현).<br><br>
         <b>연준 영향:</b> 10월 28일 FOMC 인상 확률 약 22%, 동결 약 78%. 전반적으로 큰 충격 없이 소화. 11월·12월 경계심은 유지. 한국 금통위(10.22)도 동결 유력.
       </div>
-      <span class="nc-stat ns-up">★ CPI 3.6% 예상 부합 — 시장 충격 없이 소화, 동결 유력 확인</span>
+      <span class="nc-stat ns-up">CPI 3.6% 예상 부합 — 시장 충격 없이 소화, 동결 유력 확인</span>
       <div class="nc-src">출처: Investing.com · Cleveland Fed · FXStreet · 뉴스핌 2026.10.14</div>
     </div>
     <div class="nc dn">
@@ -4563,7 +4565,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         · 매물: 서초 +19%, 송파 +18.6%, 강남 +16.7% 급증 — 하방 압력 지속<br><br>
         원달러 <b>1,341원</b>대 (10.12 1,335원 → 10.14 1,341원 소폭 상승). 코스피 급락 여파로 외자이탈 영향.
       </div>
-      <span class="nc-stat ns-warn">★ 10.15 발표 — 88주 신기록 & 강남 낙폭 방향이 핵심 확인 포인트</span>
+      <span class="nc-stat ns-warn">10.15 발표 — 88주 신기록 & 강남 낙폭 방향이 핵심 확인 포인트</span>
       <div class="nc-src">출처: 머니투데이·아시아경제·파이낸셜뉴스 2026.10.14</div>
     </div>
   </div>
@@ -4614,7 +4616,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         · CPI 하회(3.4% 이하) → 시장 안도 랠리 → 금리 부담 완화<br><br>
         <b>한국 직결:</b> 10.14 CPI 결과 → 10.22 한은 금통위 결정에 연쇄 영향.
       </div>
-      <span class="nc-stat ns-warn">★ CPI 3.7% 예상 — 14일 발표 결과가 10.22 금통위 방향을 결정</span>
+      <span class="nc-stat ns-warn">CPI 3.7% 예상 — 14일 발표 결과가 10.22 금통위 방향을 결정</span>
       <div class="nc-src">출처: 뉴스웨이·아시아경제·블록미디어 2026.10.14</div>
     </div>
   </div>
@@ -4645,7 +4647,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         <b>부동산 연계:</b> 삼성·SK하이닉스 임직원 성과급 증가 → 강남 수요 모멘텀. 그러나 현재 강남은 9주 연속 하락 중 — 금리·세제 부담이 실적 호재를 압도하는 상황. 반등 계기보단 <b>"하락 속도 조절"</b> 역할 기대.
       </div>
-      <span class="nc-stat ns-warn">★ 삼성 사상 최대 실적 — 강남 하락 속도 조절 기대</span>
+      <span class="nc-stat ns-warn">삼성 사상 최대 실적 — 강남 하락 속도 조절 기대</span>
       <div class="nc-src">출처: 삼성전자 IR · 머니투데이 2026.10.14</div>
     </div>
     <div class="nc info">
@@ -4702,7 +4704,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         <b>부동산 연계:</b> 반도체 슈퍼사이클 → 삼성·SK 실적 기대 → 강남 전문직 소득 상승 모멘텀. 단, 미 국채 금리 급등이 기술주 상승 효과를 상쇄 중.
       </div>
-      <span class="nc-stat ns-info">★ 마이크론 사상 최대 — HBM 완판, FY27 수급 타이트</span>
+      <span class="nc-stat ns-info">마이크론 사상 최대 — HBM 완판, FY27 수급 타이트</span>
       <div class="nc-src">출처: 머니투데이·뉴데일리 2026.10.14 보도</div>
     </div>
   </div>
@@ -4838,7 +4840,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <br><br>
         당장의 매도 촉진 효과는 제한적이나, 2029년 양도세 보유공제 폐지·거주공제 전환이 장기 다주택자 전략에 영향을 미칠 수 있습니다.
       </div>
-      <span class="nc-stat ns-warn">⚠ 양도세 중과 2028년 유예 — 매물 잠김 지속</span>
+      <span class="nc-stat ns-warn">양도세 중과 2028년 유예 — 매물 잠김 지속</span>
     </div>
   </div>
 
@@ -4919,7 +4921,7 @@ function toggleTheme(){
   const next = curr === 'dark' ? 'light' : (curr === 'light' ? 'dark' : 'dark');
   root.setAttribute('data-theme', next);
   localStorage.setItem('buridge-theme', next);
-  document.querySelector('.theme-btn').textContent = next === 'dark' ? '☀️ 테마' : '🌙 테마';
+  document.querySelector('.theme-btn').textContent = next === 'dark' ? '라이트' : '다크';
 }
 // H-4: 맨 위로 버튼 스크롤 이벤트
 window.addEventListener('scroll', function() {
@@ -4997,9 +4999,10 @@ window.addEventListener('scroll', function() {
 (function() {
   const saved = localStorage.getItem('buridge-theme');
   const btn = document.querySelector('.theme-btn');
-  if (btn && saved === 'dark') btn.textContent = '☀️ 테마';
+  if (btn && saved === 'dark') btn.textContent = '라이트';
 })();
 </script>
+<script src="city-art.js"></script>
 <script src="news-popup.js" defer></script>
 </body>
 </html>

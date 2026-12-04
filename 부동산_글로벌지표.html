@@ -152,6 +152,7 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 </div>
 
 <div class="main">
+<div class="city-band" data-city="tower"></div>
   <div class="section">
     <div class="sec-hd">실시간 시장 지표<span class="sec-sub">Yahoo Finance (쿠키+크럼) → 실패 시 FRED 일간 데이터 자동 폴백 · 매일 09:00 KST 자동 갱신</span></div>
     <div class="g7" id="g-market">
@@ -188,49 +189,49 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
    key: API 응답 data 객체의 키
    ══════════════════════════════════════ */
 var MARKET = [
-  { key:'KOSPI',  label:'KOSPI',       unit:'pt',      fmt:'comma0', icon:'📈', bg:'#EBF4FF', src:'Yahoo / ECOS(월간)',
+  { key:'KOSPI',  label:'KOSPI',       unit:'pt',      fmt:'comma0', bg:'#EBF4FF', src:'Yahoo / ECOS(월간)',
     s:2, dir:'up', short:'자산시장 동반 지표',
     iu:'상승 → 투자심리 개선 → 부동산 동반 상승 압력',
     id_:'급락 → 위험자산 회피 → 부동산 약세 동조',
     why:'한국 주식시장 전체 심리를 나타냅니다. 코스피 강세 시 투자 심리가 개선되며 부동산 시장도 동반 상승하는 경향이 있습니다.',
     mech:[{fr:'KOSPI ↑',via:'투자심리 개선',to:'부동산 매수 심리 상승',d:'up'},{fr:'KOSPI ↓',via:'위험자산 회피',to:'부동산 관망 증가',d:'dn'}],
     watch:'장기적으로 코스피와 서울 아파트 가격은 정(+) 상관관계. 단기 역방향도 빈번합니다.' },
-  { key:'SP500',  label:'S&P 500',     unit:'pt',      fmt:'comma0', icon:'🇺🇸', bg:'#F3F6FB', src:'FRED / Yahoo',
+  { key:'SP500',  label:'S&P 500',     unit:'pt',      fmt:'comma0', bg:'#F3F6FB', src:'FRED / Yahoo',
     s:2, dir:'up', short:'글로벌 위험자산 심리',
     iu:'글로벌 위험자산 선호 → 신흥국 자금 유입 → 원화 강세',
     id_:'급락 → 신흥국 자금 이탈 → 한국 부동산 하방 압력',
     why:'미국 500대 기업 지수로 글로벌 위험자산 심리의 기준점입니다. S&P 급락 시 외국인 자금이 한국을 떠나고 한국은행의 금리 방어 압력이 커집니다.',
     mech:[{fr:'S&P ↓',via:'달러 강세',to:'KRW 약세 → 인플레 압력',d:'mix'},{fr:'S&P ↓',via:'외국인 이탈',to:'한국 금리 방어 필요',d:'dn'}],
     watch:'S&P 500이 20% 이상 하락하는 약세장에서 한국 부동산도 12~18개월 내 조정받는 패턴이 있습니다.' },
-  { key:'NASDAQ', label:'NASDAQ',      unit:'pt',      fmt:'comma0', icon:'💻', bg:'#F3F6FB', src:'FRED / Yahoo',
+  { key:'NASDAQ', label:'NASDAQ',      unit:'pt',      fmt:'comma0', bg:'#F3F6FB', src:'FRED / Yahoo',
     s:1, dir:'up', short:'기술주·성장주 심리',
     iu:'성장 기대 → 전반적 자산 강세',
     id_:'기술주 버블 붕괴 → 금리 인상 시그널 → 광범위 자산 하락',
     why:'기술주 중심 지수로 성장주 투자 심리를 반영합니다. 나스닥 급락은 금리 인상 환경을 시사하며 부동산에도 하방 압력으로 작용합니다.',
     mech:[{fr:'NASDAQ ↓',via:'금리 인상 시그널',to:'주담대 금리↑ → 부동산↓',d:'dn'}],
     watch:'나스닥 100은 S&P보다 변동성이 높아 과도한 반응에 주의하세요.' },
-  { key:'USDKRW', label:'USD/KRW',     unit:'원',      fmt:'comma0', icon:'💱', bg:'#FFF8E1', src:'FRED / Yahoo',
+  { key:'USDKRW', label:'USD/KRW',     unit:'원',      fmt:'comma0', bg:'#FFF8E1', src:'FRED / Yahoo',
     s:3, dir:'mix', short:'원화 강도 핵심 지표',
     iu:'복합 — 명목 자산↑ vs 인플레·금리 인상 압력',
     id_:'원화 강세 → 수입물가↓ → 인플레 완화 → 금리 안정 → 부동산 우호',
     why:'환율 상승(원화 약세)은 수입물가를 올려 인플레이션을 자극하고 한국은행의 금리 인상 압력을 높입니다. 단기적으로 명목 가격을 끌어올리지만 금리 인상이 뒤따르면 수요가 위축됩니다.',
     mech:[{fr:'환율↑(원화약세)',via:'수입물가 상승',to:'CPI↑ → 금리 인상 압력',d:'dn'},{fr:'환율↑',via:'명목 자산가격',to:'단기 부동산 호가↑',d:'up'},{fr:'환율↓(원화강세)',via:'인플레 완화',to:'금리 안정 → 부동산 우호',d:'up'}],
     watch:'1,300원 이상에서는 한국은행의 환율 방어 의무가 생기며 금리 동결·인상 압력이 발생합니다.' },
-  { key:'GOLD',   label:'금 (Gold)',   unit:'USD/oz',  fmt:'comma0', icon:'🥇', bg:'#FFFDE7', src:'FRED / Yahoo',
+  { key:'GOLD',   label:'금 (Gold)',   unit:'USD/oz',  fmt:'comma0', bg:'#FFFDE7', src:'FRED / Yahoo',
     s:2, dir:'up', short:'인플레·불확실성 헤지',
     iu:'인플레 우려 or 불확실성 → 실물자산 선호 동조 → 부동산↑',
     id_:'금 하락 = 안전자산 수요 감소 → 위험자산 선호 회복',
     why:'금은 인플레이션 헤지 및 불확실성 지표입니다. 인플레이션 국면의 금 상승은 실물자산 선호도를 높여 부동산에도 상승 압력으로 작용합니다.',
     mech:[{fr:'금↑(인플레 국면)',via:'실물자산 선호',to:'부동산 상승 동조',d:'up'},{fr:'금↑(위기 국면)',via:'투자심리 위축',to:'부동산 거래 위축',d:'mix'}],
     watch:'금과 부동산의 동조화는 인플레이션 국면에서 특히 강하게 나타납니다.' },
-  { key:'OIL',    label:'WTI 원유',    unit:'USD/bbl', fmt:'fixed1', icon:'🛢️', bg:'#FBE9E7', src:'FRED / Yahoo',
+  { key:'OIL',    label:'WTI 원유',    unit:'USD/bbl', fmt:'fixed1', bg:'#FBE9E7', src:'FRED / Yahoo',
     s:2, dir:'dn', short:'건설비·인플레 선행지표',
     iu:'건설비↑·분양가↑, 인플레 → 금리 인상 압력 → 부동산 부담',
     id_:'물가 안정 → 금리 완화 → 부동산 부담 감소',
     why:'국제 원유 가격은 건설자재 운반비와 에너지 비용에 직결되어 분양가를 끌어올립니다. 전반적 인플레이션을 자극해 금리 인상을 유발, 대출 부담을 높여 부동산 수요를 냉각시킵니다.',
     mech:[{fr:'유가↑',via:'건설비·에너지비 상승',to:'분양가 상승',d:'up'},{fr:'유가↑',via:'CPI 상승',to:'금리 인상 → 주담대↑',d:'dn'}],
     watch:'WTI $80 이상은 글로벌 인플레이션 재가속 경보 수준으로 간주됩니다.' },
-  { key:'UST10Y', label:'미 10년 국채', unit:'%',      fmt:'fixed2', icon:'📊', bg:'#EDE7F6', src:'FRED / Yahoo',
+  { key:'UST10Y', label:'미 10년 국채', unit:'%',      fmt:'fixed2', bg:'#EDE7F6', src:'FRED / Yahoo',
     s:3, dir:'dn', short:'글로벌 장기금리 기준점',
     iu:'한국 장기금리 동반↑ → 주담대 금리↑ → 부동산 하락',
     id_:'글로벌 완화 시그널 → 주담대 금리 하락 여지 → 부동산 회복',
@@ -240,28 +241,28 @@ var MARKET = [
 ];
 
 var FRED = [
-  { key:'M2SL',     label:'미국 M2',       unit:'조 달러',       div:1000, fmt:'fixed1', icon:'💰', bg:'#E8F5E9', src:'FRED',
+  { key:'M2SL',     label:'미국 M2',       unit:'조 달러',       div:1000, fmt:'fixed1', bg:'#E8F5E9', src:'FRED',
     s:3, dir:'up', short:'핵심 유동성 지표',
     iu:'M2 팽창 → 과잉 유동성 → 자산가격 상승 압력',
     id_:'M2 수축 → 긴축 시그널 → 자산가격 하락 압력',
     why:'M2(광의통화)는 현금·요구불예금·저축성 예금을 포함한 경제 전체 유동성 지표입니다. M2가 급증하면 부동산·주식 등 자산 가격을 끌어올리는 중장기 압력이 됩니다.',
     mech:[{fr:'M2↑↑',via:'과잉 유동성',to:'인플레이션 → 실물자산↑',d:'up'},{fr:'M2 수축',via:'긴축 시그널',to:'자산가격 하방 압력',d:'dn'}],
     watch:'M2 전년대비 증가율 5~6% 이상 → 인플레이션 경보, 10% 이상 → 자산 버블 위험 신호.' },
-  { key:'M1SL',     label:'미국 M1',       unit:'조 달러',       div:1000, fmt:'fixed1', icon:'💵', bg:'#E3F2FD', src:'FRED',
+  { key:'M1SL',     label:'미국 M1',       unit:'조 달러',       div:1000, fmt:'fixed1', bg:'#E3F2FD', src:'FRED',
     s:2, dir:'up', short:'단기 유동성 지표',
     iu:'M1 급증 → 즉각 사용 가능 자금↑ → 투기성 자금↑',
     id_:'M1 감소 → 단기 자금 경색 → 부동산 거래 위축',
     why:'M1은 즉각 사용 가능한 현금과 요구불예금입니다. M2보다 단기 심리를 반영하며, M1이 급증하면 투기성 단기 자금이 부동산 시장으로 유입될 수 있습니다.',
     mech:[{fr:'M1↑',via:'단기 자금 과잉',to:'투기성 부동산 거래↑',d:'up'}],
     watch:'M1/M2 비율(유동성 선호도)이 높아지면 단기 불확실성이 증가한 것으로 해석합니다.' },
-  { key:'FEDFUNDS', label:'미 연준 기준금리', unit:'%',           div:1,    fmt:'fixed2', icon:'🏦', bg:'#FDE8E8', src:'FRED',
+  { key:'FEDFUNDS', label:'미 연준 기준금리', unit:'%',           div:1,    fmt:'fixed2', bg:'#FDE8E8', src:'FRED',
     s:3, dir:'dn', short:'글로벌 유동성 조절판',
     iu:'금리↑ → 글로벌 자금 이탈 → 한국 금리 인상 압력',
     id_:'금리↓ → 글로벌 완화 → 한국 금리 인하 여건',
     why:'미 연방준비제도 기준금리는 글로벌 유동성의 조절판입니다. 연준이 금리를 올리면 달러 강세 → 원화 약세 → 한국은행도 금리 인상 압력을 받아 주담대 금리가 오릅니다.',
     mech:[{fr:'Fed 금리↑',via:'달러 강세·원화 약세',to:'한국은행 금리 인상 압력',d:'dn'},{fr:'Fed 금리↑',via:'미국 채권 매력↑',to:'신흥국 자금 이탈',d:'dn'},{fr:'Fed 금리↓',via:'글로벌 완화',to:'한국 금리 인하 여건',d:'up'}],
     watch:'연준 FOMC는 연 8회. 금리 결정 외에 "점도표(dot plot)"와 의장 발언에 주목하세요.' },
-  { key:'CPIAUCSL', label:'미국 CPI',       unit:'(1982-84=100)', div:1,   fmt:'fixed1', icon:'📉', bg:'#FFF3E0', src:'FRED',
+  { key:'CPIAUCSL', label:'미국 CPI',       unit:'(1982-84=100)', div:1,   fmt:'fixed1', bg:'#FFF3E0', src:'FRED',
     s:3, dir:'dn', short:'글로벌 인플레이션 지표',
     iu:'CPI↑ → 연준 긴축 → 글로벌 금리↑ → 부동산↓',
     id_:'CPI 안정 → 연준 완화 전환 → 부동산 회복 여건',
@@ -271,28 +272,28 @@ var FRED = [
 ];
 
 var KOREA = [
-  { key:'KR_RATE', label:'한국 기준금리',  unit:'%',       div:1, fmt:'fixed2', icon:'🇰🇷', bg:'#E8EAF6', src:'ECOS(한국은행)',
+  { key:'KR_RATE', label:'한국 기준금리',  unit:'%',       div:1, fmt:'fixed2', bg:'#E8EAF6', src:'ECOS(한국은행)',
     s:3, dir:'dn', short:'주담대 금리 직결 지표',
     iu:'금리↑ → 주담대 금리↑ → 이자 부담↑ → 수요 감소 → 부동산↓',
     id_:'금리↓ → 주담대 금리↓ → 매수 여력↑ → 수요 증가 → 부동산↑',
     why:'한국은행 금융통화위원회가 결정하는 기준금리는 모든 부동산 대출 금리의 출발점입니다. 기준금리 0.25%p 변화 시 10억 원 대출 기준 월 이자가 약 10~17만 원 변동됩니다.',
     mech:[{fr:'기준금리↑ 0.25%p',via:'시중은행 주담대 금리 연동',to:'월 이자 약 10~17만원↑(10억 기준)',d:'dn'},{fr:'기준금리↓ 0.25%p',via:'대출 비용 감소',to:'매수 심리 개선·가격 상승 압력',d:'up'}],
     watch:'한국은행 금통위는 연 8회. 결정 후 총재 발표문의 방향성 문구가 다음 스텝을 시사합니다.' },
-  { key:'KR_M2',   label:'한국 M2',       unit:'십억 원',  div:1, fmt:'comma0', icon:'💴', bg:'#E8F5E9', src:'ECOS(한국은행)',
+  { key:'KR_M2',   label:'한국 M2',       unit:'십억 원',  div:1, fmt:'comma0', bg:'#E8F5E9', src:'ECOS(한국은행)',
     s:3, dir:'up', short:'국내 유동성 핵심 지표',
     iu:'한국 M2↑ → 국내 유동성 증가 → 부동산 투자 자금↑',
     id_:'M2 감소 → 국내 유동성 축소 → 부동산 투자 여력↓',
     why:'한국의 M2(광의통화)는 국내 전체 통화 공급 규모입니다. M2가 급증할수록 부동산 등 실물자산으로 자금이 유입되는 경향이 있습니다.',
     mech:[{fr:'한국 M2↑',via:'국내 유동성 과잉',to:'부동산 투자 자금 증가',d:'up'},{fr:'한국 M2↓',via:'유동성 긴축',to:'부동산 투자 위축',d:'dn'}],
     watch:'한국 M2 증가율이 명목 GDP 성장률을 크게 상회하면 자산 버블 위험 신호입니다.' },
-  { key:'KR_M1',   label:'한국 M1',       unit:'십억 원',  div:1, fmt:'comma0', icon:'🪙', bg:'#E3F2FD', src:'ECOS(한국은행)',
+  { key:'KR_M1',   label:'한국 M1',       unit:'십억 원',  div:1, fmt:'comma0', bg:'#E3F2FD', src:'ECOS(한국은행)',
     s:2, dir:'up', short:'국내 단기 유동성',
     iu:'M1 급증 → 즉각 사용 가능 자금↑ → 투기성 부동산 거래↑',
     id_:'M1 감소 → 단기 자금 경색 → 부동산 거래 위축',
     why:'한국 M1은 즉각 사용 가능한 현금과 요구불예금입니다. M2보다 단기 심리를 반영하며, M1이 급증하면 투기성 단기 자금이 부동산 시장으로 유입될 수 있습니다.',
     mech:[{fr:'한국 M1↑',via:'단기 자금 과잉',to:'투기성 부동산 거래↑',d:'up'}],
     watch:'M1/M2 비율이 높아지면 단기 불확실성이 증가한 것으로 해석합니다.' },
-  { key:'KR_CPI',  label:'한국 CPI',      unit:'(2020=100)', div:1, fmt:'fixed1', icon:'🛒', bg:'#FFF3E0', src:'ECOS(한국은행)',
+  { key:'KR_CPI',  label:'한국 CPI',      unit:'(2020=100)', div:1, fmt:'fixed1', bg:'#FFF3E0', src:'ECOS(한국은행)',
     s:2, dir:'dn', short:'국내 인플레이션 지표',
     iu:'한국 CPI↑ → 한국은행 긴축 유지 → 금리 인하 어려움',
     id_:'CPI 안정 → 금리 인하 여건 → 주담대↓ → 부동산 회복',
@@ -359,7 +360,6 @@ function mechH(rows) {
 function buildAcc(m) {
   return '<div class="acc" id="ac-'+m.key+'">'
     +'<div class="ac-hd" onclick="togAcc(\''+m.key+'\')">'
-    +'<div class="ac-ico" style="background:'+m.bg+'">'+m.icon+'</div>'
     +'<div class="ac-ttl">'+m.label+' — '+m.short+'</div>'
     +'<div class="ac-str">영향 '+'●'.repeat(m.s)+'○'.repeat(3-m.s)+'</div>'
     +'<div class="ac-ar">▼</div></div>'
@@ -433,5 +433,6 @@ async function loadAll() {
   setInterval(loadAll, 30*60*1000);
 })();
 </script>
+<script src="city-art.js"></script>
 </body>
 </html>
