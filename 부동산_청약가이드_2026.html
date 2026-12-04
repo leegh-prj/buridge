@@ -58,55 +58,55 @@
 :root[data-theme="dark"]{--bg:#0C1A2E;--surface:#152136;--surface2:#1A2C45;--surface3:#162845;--border:#243655;--border2:#324E70;--t1:#DDE8F8;--t2:#7A9ABF;--t3:#4D6A88;--accent:#5B9EFF;--accent-lt:#112040;--accent-dk:#7DBCFF;--green:#34D87A;--green-lt:#082418;--green-bd:#145030;--orange:#FBBF24;--orange-lt:#1E1000;--orange-bd:#5C3800;--red:#F87171;--red-lt:#1C0808;--red-bd:#5C1414;--gold:#F6D97A;--gold-lt:#1A1400;--gold-bd:#5C4400;--purple:#A78BFA;--purple-lt:#170E30;--purple-bd:#3E2478;}
 
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif;background:var(--bg);color:var(--t1);font-size:15px;line-height:1.65;}
+body{font-family:Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif;background:var(--bg);color:var(--t1);font-size:0.9375rem;line-height:1.65;}
 
 nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;height:50px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow);}
-.nav-logo{font-weight:800;font-size:14px;color:var(--accent);text-decoration:none;margin-right:16px;white-space:nowrap;}
+.nav-logo{font-weight:800;font-size:0.875rem;color:var(--accent);text-decoration:none;margin-right:16px;white-space:nowrap;}
 .nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;}
 .nav-links::-webkit-scrollbar{display:none;}
-.nav-links a{font-size:12px;color:var(--t2);text-decoration:none;padding:5px 9px;border-radius:6px;white-space:nowrap;transition:all .15s;}
+.nav-links a{font-size:0.75rem;color:var(--t2);text-decoration:none;padding:5px 9px;border-radius:6px;white-space:nowrap;transition:all .15s;}
 .nav-links a:hover{background:var(--accent-lt);color:var(--accent);}
 .nav-links a.active{background:var(--accent);color:#fff;}
 
 /* HEADER */
 .hd{background:linear-gradient(140deg,#0D2D6B 0%,#1A4FA8 50%,#1565C0 100%);color:#fff;padding:36px 20px 28px;text-align:center;}
-.hd .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:8px;}
+.hd .eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:8px;}
 .hd h1{font-size:clamp(20px,4vw,30px);font-weight:900;margin-bottom:8px;line-height:1.2;}
-.hd .sub{font-size:13px;opacity:.85;max-width:500px;margin:0 auto 14px;line-height:1.6;}
+.hd .sub{font-size:0.8125rem;opacity:.85;max-width:500px;margin:0 auto 14px;line-height:1.6;}
 .hd .badge-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
-.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;font-size:12px;padding:3px 12px;}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;font-size:0.75rem;padding:3px 12px;}
 
 .wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px;}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px;}
-.sec-title{font-size:16px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
-.chip{color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;}
+.sec-title{font-size:1rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.chip{color:#fff;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:12px;}
 .dv{height:1px;background:var(--border);margin:20px 0;}
 
 /* CALCULATOR */
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
 @media(max-width:560px){.calc-grid{grid-template-columns:1fr;}}
 .field{display:flex;flex-direction:column;gap:6px;}
-.field label{font-size:12px;font-weight:700;color:var(--t2);}
-.field input[type=date],.field select{width:100%;background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:14px;color:var(--t1);outline:none;cursor:pointer;transition:border-color .15s;}
+.field label{font-size:0.75rem;font-weight:700;color:var(--t2);}
+.field input[type=date],.field select{width:100%;background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:0.875rem;color:var(--t1);outline:none;cursor:pointer;transition:border-color .15s;}
 .field input[type=date]:focus,.field select:focus{border-color:var(--accent);}
-.field .fhint{font-size:12px;color:var(--t3);line-height:1.4;}
+.field .fhint{font-size:0.75rem;color:var(--t3);line-height:1.4;}
 
 /* STEPPER */
 .stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--border2);border-radius:8px;overflow:hidden;background:var(--surface2);}
-.stepper button{width:40px;height:42px;border:none;background:none;font-size:18px;font-weight:700;color:var(--accent);cursor:pointer;transition:background .15s;}
+.stepper button{width:40px;height:42px;border:none;background:none;font-size:1.125rem;font-weight:700;color:var(--accent);cursor:pointer;transition:background .15s;}
 .stepper button:hover{background:var(--accent-lt);}
-.stepper .sv{flex:1;text-align:center;font-size:17px;font-weight:800;color:var(--t1);border-left:1px solid var(--border2);border-right:1px solid var(--border2);}
+.stepper .sv{flex:1;text-align:center;font-size:1.0625rem;font-weight:800;color:var(--t1);border-left:1px solid var(--border2);border-right:1px solid var(--border2);}
 
 /* SCORE DISPLAY */
 .score-display{background:linear-gradient(135deg,var(--accent-lt),var(--surface2));border:2px solid var(--accent);border-radius:var(--r-lg);padding:20px;margin-bottom:16px;}
 .score-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 .score-big{text-align:center;min-width:120px;}
-.score-big .sb-num{font-size:60px;font-weight:900;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;}
-.score-big .sb-max{font-size:14px;color:var(--t3);font-weight:600;}
-.score-big .sb-grade{font-size:13px;font-weight:700;margin-top:4px;}
+.score-big .sb-num{font-size:3.75rem;font-weight:900;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;}
+.score-big .sb-max{font-size:0.875rem;color:var(--t3);font-weight:600;}
+.score-big .sb-grade{font-size:0.8125rem;font-weight:700;margin-top:4px;}
 .score-bars{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px;}
 .sbar{display:flex;flex-direction:column;gap:3px;}
-.sbar-hd{display:flex;justify-content:space-between;font-size:12px;font-weight:600;}
+.sbar-hd{display:flex;justify-content:space-between;font-size:0.75rem;font-weight:600;}
 .sbar-hd .sl{color:var(--t2);}
 .sbar-hd .sv{color:var(--accent);font-weight:800;}
 .sbar-track{height:8px;background:var(--surface3);border-radius:4px;overflow:hidden;}
@@ -119,9 +119,9 @@ nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20
 .win-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
 @media(max-width:500px){.win-grid{grid-template-columns:repeat(2,1fr);}}
 .win-card{border-radius:8px;padding:10px;text-align:center;}
-.win-card .wc-area{font-size:12px;font-weight:700;margin-bottom:4px;}
-.win-card .wc-score{font-size:12px;color:var(--t3);margin-bottom:6px;}
-.win-card .wc-status{font-size:12px;font-weight:800;}
+.win-card .wc-area{font-size:0.75rem;font-weight:700;margin-bottom:4px;}
+.win-card .wc-score{font-size:0.75rem;color:var(--t3);margin-bottom:6px;}
+.win-card .wc-status{font-size:0.75rem;font-weight:800;}
 .win-possible{background:var(--green-lt);border:1px solid var(--green-bd);}
 .win-possible .wc-area,.win-possible .wc-status{color:var(--green);}
 .win-stretch{background:var(--orange-lt);border:1px solid var(--orange-bd);}
@@ -133,9 +133,9 @@ nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20
 .future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
 @media(max-width:480px){.future-grid{grid-template-columns:1fr 1fr;}}
 .fc{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;}
-.fc .fy{font-size:12px;font-weight:700;color:var(--t3);margin-bottom:4px;}
-.fc .fs{font-size:22px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;}
-.fc .fd{font-size:12px;color:var(--green);margin-top:2px;font-weight:600;}
+.fc .fy{font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:4px;}
+.fc .fs{font-size:1.375rem;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;}
+.fc .fd{font-size:0.75rem;color:var(--green);margin-top:2px;font-weight:600;}
 
 /* STRATEGY BOX */
 .strategy-box{border-radius:var(--r-lg);padding:16px 18px;margin-top:12px;}
@@ -143,31 +143,31 @@ nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20
 .strategy-box.mid{background:var(--gold-lt);border:1.5px solid var(--gold-bd);}
 .strategy-box.low{background:var(--orange-lt);border:1.5px solid var(--orange-bd);}
 .strategy-box.vlow{background:var(--red-lt);border:1.5px solid var(--red-bd);}
-.sb-stag{font-size:12px;font-weight:700;margin-bottom:6px;}
+.sb-stag{font-size:0.75rem;font-weight:700;margin-bottom:6px;}
 .strategy-box.high .sb-stag{color:var(--green);}
 .strategy-box.mid .sb-stag{color:var(--gold);}
 .strategy-box.low .sb-stag{color:var(--orange);}
 .strategy-box.vlow .sb-stag{color:var(--red);}
-.sb-content{font-size:13px;color:var(--t1);line-height:1.6;}
+.sb-content{font-size:0.8125rem;color:var(--t1);line-height:1.6;}
 
 /* TYPE GRID */
 .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
 @media(max-width:480px){.type-grid{grid-template-columns:1fr;}}
 .type-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;}
-.type-card .tc-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:8px;}
-.type-card .tc-title{font-size:14px;font-weight:800;margin-bottom:5px;}
-.type-card .tc-desc{font-size:12px;color:var(--t2);line-height:1.5;}
-.type-card .tc-key{font-size:12px;font-weight:700;color:var(--accent);margin-top:8px;}
+.type-card .tc-badge{display:inline-block;font-size:0.75rem;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:8px;}
+.type-card .tc-title{font-size:0.875rem;font-weight:800;margin-bottom:5px;}
+.type-card .tc-desc{font-size:0.75rem;color:var(--t2);line-height:1.5;}
+.type-card .tc-key{font-size:0.75rem;font-weight:700;color:var(--accent);margin-top:8px;}
 
 /* SPECIAL SUPPLY */
 .sp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px;}
 @media(max-width:580px){.sp-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:380px){.sp-grid{grid-template-columns:1fr;}}
 .sp-card{border-radius:var(--r);padding:14px;border:1.5px solid;}
-.sp-card .sp-icon{font-size:22px;margin-bottom:8px;}
-.sp-card .sp-name{font-size:13px;font-weight:800;margin-bottom:6px;}
-.sp-card .sp-cond{font-size:12px;line-height:1.6;}
-.sp-card .sp-pct{font-size:12px;font-weight:700;margin-top:8px;padding:3px 8px;border-radius:4px;display:inline-block;}
+.sp-card .sp-icon{font-size:1.375rem;margin-bottom:8px;}
+.sp-card .sp-name{font-size:0.8125rem;font-weight:800;margin-bottom:6px;}
+.sp-card .sp-cond{font-size:0.75rem;line-height:1.6;}
+.sp-card .sp-pct{font-size:0.75rem;font-weight:700;margin-top:8px;padding:3px 8px;border-radius:4px;display:inline-block;}
 
 .sp-first{background:var(--green-lt);border-color:var(--green-bd);}
 .sp-first .sp-name,.sp-first .sp-pct{color:var(--green);}
@@ -191,83 +191,83 @@ nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20
 /* NOTICE GUIDE */
 .notice-sections{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
 .ns-item{display:flex;gap:12px;padding:14px;background:var(--surface2);border-radius:var(--r);border:1px solid var(--border);}
-.ns-no{background:var(--accent);color:#fff;min-width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:1px;}
-.ns-title{font-size:13px;font-weight:800;margin-bottom:4px;color:var(--t1);}
-.ns-desc{font-size:12px;color:var(--t2);line-height:1.5;}
-.ns-key{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;margin-top:5px;background:var(--red-lt);color:var(--red);}
+.ns-no{background:var(--accent);color:#fff;min-width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;flex-shrink:0;margin-top:1px;}
+.ns-title{font-size:0.8125rem;font-weight:800;margin-bottom:4px;color:var(--t1);}
+.ns-desc{font-size:0.75rem;color:var(--t2);line-height:1.5;}
+.ns-key{display:inline-block;font-size:0.75rem;font-weight:700;padding:2px 7px;border-radius:3px;margin-top:5px;background:var(--red-lt);color:var(--red);}
 
 /* CHECKLIST */
 .ck-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
 @media(max-width:480px){.ck-grid{grid-template-columns:1fr;}}
 .ck-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);}
-.ck-no{background:var(--red);color:#fff;min-width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;}
-.ck-body .ck-title{font-size:12px;font-weight:700;margin-bottom:2px;}
-.ck-body .ck-desc{font-size:12px;color:var(--t2);line-height:1.4;}
+.ck-no{background:var(--red);color:#fff;min-width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;margin-top:1px;}
+.ck-body .ck-title{font-size:0.75rem;font-weight:700;margin-bottom:2px;}
+.ck-body .ck-desc{font-size:0.75rem;color:var(--t2);line-height:1.4;}
 
 /* TIMELINE */
 .tl-steps{display:flex;flex-direction:column;gap:0;margin-top:12px;}
 .tl-step{display:flex;gap:14px;position:relative;padding-bottom:16px;}
 .tl-step:last-child{padding-bottom:0;}
 .tl-left{display:flex;flex-direction:column;align-items:center;gap:0;}
-.tl-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--accent);flex-shrink:0;z-index:1;}
+.tl-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;color:var(--accent);flex-shrink:0;z-index:1;}
 .tl-line{width:2px;flex:1;background:var(--border2);margin:0 auto;}
 .tl-step:last-child .tl-line{display:none;}
 .tl-right{padding-top:4px;padding-bottom:16px;}
-.tl-right .tl-title{font-size:13px;font-weight:800;margin-bottom:3px;}
-.tl-right .tl-sub{font-size:12px;color:var(--t2);line-height:1.5;}
-.tl-right .tl-period{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-lt);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:4px;}
+.tl-right .tl-title{font-size:0.8125rem;font-weight:800;margin-bottom:3px;}
+.tl-right .tl-sub{font-size:0.75rem;color:var(--t2);line-height:1.5;}
+.tl-right .tl-period{font-size:0.75rem;font-weight:700;color:var(--accent);background:var(--accent-lt);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:4px;}
 
 /* STRATEGY CARDS */
 .strat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
 @media(max-width:480px){.strat-grid{grid-template-columns:1fr;}}
 .strat-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px;}
-.strat-card .sc-title{font-size:13px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
-.strat-card .sc-badge{font-size:12px;font-weight:700;padding:2px 6px;border-radius:4px;}
-.strat-card .sc-list{font-size:12px;color:var(--t2);line-height:1.7;}
+.strat-card .sc-title{font-size:0.8125rem;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.strat-card .sc-badge{font-size:0.75rem;font-weight:700;padding:2px 6px;border-radius:4px;}
+.strat-card .sc-list{font-size:0.75rem;color:var(--t2);line-height:1.7;}
 .strat-card .sc-list li{margin-left:14px;margin-bottom:2px;}
 
 /* SCORE UPGRADE */
 .upgrade-box{background:var(--gold-lt);border:1.5px solid var(--gold-bd);border-radius:var(--r-lg);padding:16px 18px;margin-top:12px;}
-.upgrade-box .ub-title{font-size:14px;font-weight:800;color:var(--gold);margin-bottom:10px;}
-.upgrade-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--gold-bd);font-size:13px;}
+.upgrade-box .ub-title{font-size:0.875rem;font-weight:800;color:var(--gold);margin-bottom:10px;}
+.upgrade-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--gold-bd);font-size:0.8125rem;}
 .upgrade-row:last-child{border-bottom:none;}
 .upgrade-row .ur-act{color:var(--t2);}
 .upgrade-row .ur-score{font-weight:800;color:var(--gold);}
 
 /* INFO */
-.info-box{background:var(--accent-lt);border:1px solid #A0C0F0;border-radius:8px;padding:11px 14px;font-size:12px;color:var(--t1);line-height:1.6;margin-bottom:14px;}
+.info-box{background:var(--accent-lt);border:1px solid #A0C0F0;border-radius:8px;padding:11px 14px;font-size:0.75rem;color:var(--t1);line-height:1.6;margin-bottom:14px;}
 .info-box b{color:var(--accent);}
-.warn-box{background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:8px;padding:11px 14px;font-size:12px;line-height:1.6;margin-bottom:14px;}
+.warn-box{background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:8px;padding:11px 14px;font-size:0.75rem;line-height:1.6;margin-bottom:14px;}
 .warn-box b{color:var(--orange);}
-.regnote{font-size:12px;color:var(--t3);margin-top:10px;line-height:1.6;}
+.regnote{font-size:0.75rem;color:var(--t3);margin-top:10px;line-height:1.6;}
 
-footer{text-align:center;padding:20px;font-size:12px;color:var(--t3);border-top:1px solid var(--border);}
+footer{text-align:center;padding:20px;font-size:0.75rem;color:var(--t3);border-top:1px solid var(--border);}
 footer a{color:var(--accent);text-decoration:none;}
 
 /* REGION TABS */
-.rtab{background:var(--surface2);border:1.5px solid var(--border2);border-radius:6px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;transition:all .15s;}
+.rtab{background:var(--surface2);border:1.5px solid var(--border2);border-radius:6px;padding:7px 14px;font-size:0.75rem;font-weight:600;color:var(--t2);cursor:pointer;transition:all .15s;}
 .rtab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
 .rtab:hover:not(.active){background:var(--accent-lt);border-color:var(--accent);color:var(--accent);}
 
 /* FUND TIMELINE */
 .ft-step{display:flex;gap:12px;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;align-items:flex-start;}
-.ft-step .ft-tag{min-width:80px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px;text-align:center;flex-shrink:0;margin-top:1px;}
-.ft-step .ft-body .ft-title{font-size:13px;font-weight:800;margin-bottom:2px;}
-.ft-step .ft-body .ft-desc{font-size:12px;color:var(--t2);line-height:1.5;}
-.ft-step .ft-amt{font-size:14px;font-weight:900;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.ft-step .ft-tag{min-width:80px;font-size:0.75rem;font-weight:700;padding:3px 8px;border-radius:4px;text-align:center;flex-shrink:0;margin-top:1px;}
+.ft-step .ft-body .ft-title{font-size:0.8125rem;font-weight:800;margin-bottom:2px;}
+.ft-step .ft-body .ft-desc{font-size:0.75rem;color:var(--t2);line-height:1.5;}
+.ft-step .ft-amt{font-size:0.875rem;font-weight:900;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;}
 
 /* FUND SUMMARY CARD */
 .fs-card{background:var(--surface);border-radius:8px;padding:10px 12px;text-align:center;border:1px solid var(--border);}
-.fs-card .fsc-label{font-size:12px;font-weight:700;color:var(--t3);margin-bottom:3px;}
-.fs-card .fsc-amt{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;}
+.fs-card .fsc-label{font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:3px;}
+.fs-card .fsc-amt{font-size:1rem;font-weight:900;font-variant-numeric:tabular-nums;}
 
 /* TERM GRID */
 .term-item{background:var(--surface2);border-radius:8px;padding:10px 12px;border:1px solid var(--border);margin-bottom:8px;}
-.term-item .ti-word{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:3px;}
-.term-item .ti-def{font-size:12px;color:var(--t2);line-height:1.5;}
+.term-item .ti-word{font-size:0.75rem;font-weight:800;color:var(--accent);margin-bottom:3px;}
+.term-item .ti-def{font-size:0.75rem;color:var(--t2);line-height:1.5;}
 
 /* WARNING BOX */
-.warn-score{background:var(--gold-lt);border:1.5px solid var(--gold-bd);border-radius:8px;padding:10px 14px;font-size:12px;line-height:1.6;margin-top:10px;display:flex;gap:8px;align-items:flex-start;}
+.warn-score{background:var(--gold-lt);border:1.5px solid var(--gold-bd);border-radius:8px;padding:10px 14px;font-size:0.75rem;line-height:1.6;margin-top:10px;display:flex;gap:8px;align-items:flex-start;}
 .warn-score b{color:var(--gold);}
 
 /* REC RECOMMENDATION */
@@ -278,23 +278,24 @@ footer a{color:var(--accent);text-decoration:none;}
 .rec-prob-detail{flex:1;min-width:160px;}
 .rec-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px;}
 @media(max-width:560px){.rec-input-grid{grid-template-columns:1fr;}}
-.rec-field-input{background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:14px;color:var(--t1);width:100%;outline:none;transition:border-color .15s;}
+.rec-field-input{background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:0.875rem;color:var(--t1);width:100%;outline:none;transition:border-color .15s;}
 .rec-field-input:focus{border-color:var(--accent);}
 .rec-card{border-radius:var(--r);padding:14px;margin-bottom:10px;}
 .rec-card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
-.rec-badge{font-size:12px;font-weight:800;padding:2px 8px;border-radius:4px;color:#fff;}
-.rec-badge-type{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;color:#fff;margin-left:auto;white-space:nowrap;}
-.rec-card-desc{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:8px;}
-.rec-card-action{font-size:12px;font-weight:700;background:rgba(0,0,0,.04);padding:7px 10px;border-radius:6px;}
+.rec-badge{font-size:0.75rem;font-weight:800;padding:2px 8px;border-radius:4px;color:#fff;}
+.rec-badge-type{font-size:0.75rem;font-weight:700;padding:1px 6px;border-radius:3px;color:#fff;margin-left:auto;white-space:nowrap;}
+.rec-card-desc{font-size:0.75rem;color:var(--t2);line-height:1.6;margin-bottom:8px;}
+.rec-card-action{font-size:0.75rem;font-weight:700;background:rgba(0,0,0,.04);padding:7px 10px;border-radius:6px;}
 
 </style>
+<script src="font-size.js"></script>
 </head>
 <body>
 
 <nav>
   <a class="nav-logo" href="index.html" style="display:flex;flex-direction:column;gap:1px;line-height:1.15;text-decoration:none;">
     <span>🌉 부릿지</span>
-    <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--t3);">Bu<b style="color:var(--accent);">RIDGE</b></span>
+    <span style="font-size:0.75rem;font-weight:700;letter-spacing:.12em;color:var(--t3);">Bu<b style="color:var(--accent);">RIDGE</b></span>
   </a>
   <div class="nav-links">
     <a href="부동산_일일학습_2026.html">일일학습</a>
@@ -377,11 +378,11 @@ footer a{color:var(--accent);text-decoration:none;}
   </div>
 
   <!-- 지역별 당첨 가능성 -->
-  <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px;">📍 지역별 당첨 가능 여부</div>
+  <div style="font-size:0.75rem;font-weight:700;color:var(--t2);margin-bottom:8px;">📍 지역별 당첨 가능 여부</div>
   <div class="win-grid" id="win-grid"></div>
 
   <!-- 미래 점수 -->
-  <div style="font-size:12px;font-weight:700;color:var(--t2);margin:14px 0 4px;">⏱ 향후 점수 변화 (무주택·통장 기간 증가 기준)</div>
+  <div style="font-size:0.75rem;font-weight:700;color:var(--t2);margin:14px 0 4px;">⏱ 향후 점수 변화 (무주택·통장 기간 증가 기준)</div>
   <div class="future-grid" id="future-grid"></div>
 
   <!-- 전략 제안 -->
@@ -398,7 +399,7 @@ footer a{color:var(--accent);text-decoration:none;}
   </div>
 
   <div class="warn-score">
-    <span style="font-size:16px;flex-shrink:0;">⚠️</span>
+    <span style="font-size:1rem;flex-shrink:0;">⚠️</span>
     <div><b>이 계산기는 참고용입니다.</b> 실제 청약 가점은 공고문 자격 요건·세대 구성·무주택 인정 기준에 따라 달라질 수 있으며, 본 계산 결과와 차이가 날 수 있습니다. 공식 가점은 반드시 <b>청약홈(applyhome.co.kr) → 청약가점 계산</b>에서 확인하세요. 잘못된 가점으로 청약 신청 시 당첨 취소 및 불이익이 발생할 수 있습니다.</div>
   </div>
 </div>
@@ -480,7 +481,7 @@ footer a{color:var(--accent);text-decoration:none;}
 
   <!-- 결과 영역 -->
   <div id="rec-result">
-    <div style="text-align:center;padding:28px;color:var(--t3);font-size:13px;background:var(--surface2);border-radius:var(--r);border:1.5px dashed var(--border2);">위 조건을 입력하면 맞춤 추천 결과가 나타납니다</div>
+    <div style="text-align:center;padding:28px;color:var(--t3);font-size:0.8125rem;background:var(--surface2);border-radius:var(--r);border:1.5px dashed var(--border2);">위 조건을 입력하면 맞춤 추천 결과가 나타납니다</div>
   </div>
 </div>
 
@@ -676,7 +677,7 @@ footer a{color:var(--accent);text-decoration:none;}
   <div class="dv"></div>
 
   <!-- 공고문 체크리스트 -->
-  <div style="font-size:13px;font-weight:800;margin-bottom:8px;">✅ 청약 신청 전 10대 체크리스트</div>
+  <div style="font-size:0.8125rem;font-weight:800;margin-bottom:8px;">✅ 청약 신청 전 10대 체크리스트</div>
   <div class="ck-grid">
     <div class="ck-item">
       <div class="ck-no">1</div>
@@ -824,23 +825,23 @@ footer a{color:var(--accent);text-decoration:none;}
 
   <div class="dv"></div>
 
-  <div style="font-size:13px;font-weight:800;margin-bottom:10px;">💡 청약 성공 확률 높이는 꿀팁</div>
+  <div style="font-size:0.8125rem;font-weight:800;margin-bottom:10px;">💡 청약 성공 확률 높이는 꿀팁</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
     <div style="background:var(--surface2);border-radius:8px;padding:12px 14px;border:1px solid var(--border);">
-      <div style="font-size:12px;font-weight:800;margin-bottom:5px;color:var(--accent);">경쟁률이 낮은 타입 노리기</div>
-      <div style="font-size:12px;color:var(--t2);line-height:1.5;">같은 단지라도 59㎡ 타입보다 84㎡ 타입이, 저층보다 고층이 경쟁률이 낮을 수 있습니다. 청약 접수 현황을 실시간으로 보고 경쟁률 낮은 타입으로 전환하는 전략이 유효합니다.</div>
+      <div style="font-size:0.75rem;font-weight:800;margin-bottom:5px;color:var(--accent);">경쟁률이 낮은 타입 노리기</div>
+      <div style="font-size:0.75rem;color:var(--t2);line-height:1.5;">같은 단지라도 59㎡ 타입보다 84㎡ 타입이, 저층보다 고층이 경쟁률이 낮을 수 있습니다. 청약 접수 현황을 실시간으로 보고 경쟁률 낮은 타입으로 전환하는 전략이 유효합니다.</div>
     </div>
     <div style="background:var(--surface2);border-radius:8px;padding:12px 14px;border:1px solid var(--border);">
-      <div style="font-size:12px;font-weight:800;margin-bottom:5px;color:var(--green);">미계약분·예비입주자 활용</div>
-      <div style="font-size:12px;color:var(--t2);line-height:1.5;">당첨 후 계약을 포기하는 경우 미계약분이 발생합니다. 예비 당첨자 순번을 받거나, 미계약분 추가 분양 공고를 모니터링하면 자격 제한 없이 청약 기회가 생깁니다.</div>
+      <div style="font-size:0.75rem;font-weight:800;margin-bottom:5px;color:var(--green);">미계약분·예비입주자 활용</div>
+      <div style="font-size:0.75rem;color:var(--t2);line-height:1.5;">당첨 후 계약을 포기하는 경우 미계약분이 발생합니다. 예비 당첨자 순번을 받거나, 미계약분 추가 분양 공고를 모니터링하면 자격 제한 없이 청약 기회가 생깁니다.</div>
     </div>
     <div style="background:var(--surface2);border-radius:8px;padding:12px 14px;border:1px solid var(--border);">
-      <div style="font-size:12px;font-weight:800;margin-bottom:5px;color:var(--purple);">청약 정보 소스 관리</div>
-      <div style="font-size:12px;color:var(--t2);line-height:1.5;">청약홈 앱 알림 설정, 분양정보 사이트(아파트투유 등) 구독, 관심 지역 공인중개사무소 전화 등으로 신규 공고를 빠르게 파악합니다. 첫날 신청하는 것이 중요한 경우가 있습니다.</div>
+      <div style="font-size:0.75rem;font-weight:800;margin-bottom:5px;color:var(--purple);">청약 정보 소스 관리</div>
+      <div style="font-size:0.75rem;color:var(--t2);line-height:1.5;">청약홈 앱 알림 설정, 분양정보 사이트(아파트투유 등) 구독, 관심 지역 공인중개사무소 전화 등으로 신규 공고를 빠르게 파악합니다. 첫날 신청하는 것이 중요한 경우가 있습니다.</div>
     </div>
     <div style="background:var(--surface2);border-radius:8px;padding:12px 14px;border:1px solid var(--border);">
-      <div style="font-size:12px;font-weight:800;margin-bottom:5px;color:var(--orange);">청약 통장 관리</div>
-      <div style="font-size:12px;color:var(--t2);line-height:1.5;">주택청약종합저축은 월 납입금이 2만~50만원 사이. 민영주택 청약 시 납입 금액(지역별 예치금)도 중요합니다. 서울 85㎡ 초과는 300만원 이상 예치 필요. 통장 해지는 절대 금물.</div>
+      <div style="font-size:0.75rem;font-weight:800;margin-bottom:5px;color:var(--orange);">청약 통장 관리</div>
+      <div style="font-size:0.75rem;color:var(--t2);line-height:1.5;">주택청약종합저축은 월 납입금이 2만~50만원 사이. 민영주택 청약 시 납입 금액(지역별 예치금)도 중요합니다. 서울 85㎡ 초과는 300만원 이상 예치 필요. 통장 해지는 절대 금물.</div>
     </div>
   </div>
 </div>
@@ -851,7 +852,7 @@ footer a{color:var(--accent);text-decoration:none;}
   <div class="info-box">가점이 아무리 높아도 <b>1순위 자격 미달이면 접수 자체가 불가</b>합니다. 청약 신청 전 반드시 확인하세요.</div>
 
   <div style="margin-bottom:14px;">
-    <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px;">거주 지역 선택</div>
+    <div style="font-size:0.75rem;font-weight:700;color:var(--t2);margin-bottom:8px;">거주 지역 선택</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;" id="region-tabs">
       <button class="rtab active" onclick="showRegion('metro')">수도권 (서울·경기·인천)</button>
       <button class="rtab" onclick="showRegion('local')">지방 광역시</button>
@@ -862,8 +863,8 @@ footer a{color:var(--accent);text-decoration:none;}
   <div id="region-metro">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div style="background:var(--surface2);border:1.5px solid var(--accent);border-radius:var(--r);padding:14px;">
-        <div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:8px;">✅ 1순위 요건 (수도권)</div>
-        <div style="font-size:12px;color:var(--t1);line-height:1.8;">
+        <div style="font-size:0.75rem;font-weight:800;color:var(--accent);margin-bottom:8px;">✅ 1순위 요건 (수도권)</div>
+        <div style="font-size:0.75rem;color:var(--t1);line-height:1.8;">
           ① 청약통장 가입 <b>12개월 이상</b><br>
           ② 납입 횟수 <b>12회 이상</b><br>
           ③ 면적별 예치금 <b>이상 납입</b><br>
@@ -871,8 +872,8 @@ footer a{color:var(--accent);text-decoration:none;}
         </div>
       </div>
       <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px;">
-        <div style="font-size:12px;font-weight:800;color:var(--t2);margin-bottom:8px;">💰 면적별 예치금 기준</div>
-        <div style="font-size:12px;line-height:1.8;">
+        <div style="font-size:0.75rem;font-weight:800;color:var(--t2);margin-bottom:8px;">💰 면적별 예치금 기준</div>
+        <div style="font-size:0.75rem;line-height:1.8;">
           <span style="color:var(--t3);">85㎡ 이하</span> <b>300만원</b><br>
           <span style="color:var(--t3);">102㎡ 이하</span> <b>600만원</b><br>
           <span style="color:var(--t3);">135㎡ 이하</span> <b>1,000만원</b><br>
@@ -880,7 +881,7 @@ footer a{color:var(--accent);text-decoration:none;}
         </div>
       </div>
     </div>
-    <div style="background:var(--red-lt);border:1px solid var(--red-bd);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:12px;line-height:1.6;">
+    <div style="background:var(--red-lt);border:1px solid var(--red-bd);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:0.75rem;line-height:1.6;">
       <b style="color:var(--red);">규제지역은 더 엄격:</b> 서울 25개 구 전체와 경기 15곳(과천·광명·분당·수지·하남·동탄구·기흥구·구리 등)은 규제지역입니다(2025.10.16 지정, 2026.7.1 추가). 이곳 단지는 <b>통장 가입 2년</b>이 지나야 1순위이고, <b>세대주만</b> 1순위·일부 특별공급을 신청할 수 있습니다. 가점제 비율이 높고, 당첨되면 <b>재당첨 제한이 최대 10년</b>입니다. 5년 안에 다른 단지에 당첨된 적이 있으면 1순위가 될 수 없습니다.
     </div>
   </div>
@@ -888,8 +889,8 @@ footer a{color:var(--accent);text-decoration:none;}
   <div id="region-local" style="display:none;">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div style="background:var(--surface2);border:1.5px solid var(--accent);border-radius:var(--r);padding:14px;">
-        <div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:8px;">✅ 1순위 요건 (지방 광역시)</div>
-        <div style="font-size:12px;color:var(--t1);line-height:1.8;">
+        <div style="font-size:0.75rem;font-weight:800;color:var(--accent);margin-bottom:8px;">✅ 1순위 요건 (지방 광역시)</div>
+        <div style="font-size:0.75rem;color:var(--t1);line-height:1.8;">
           ① 청약통장 가입 <b>6개월 이상</b><br>
           ② 납입 횟수 <b>6회 이상</b><br>
           ③ 면적별 예치금 <b>이상 납입</b><br>
@@ -897,8 +898,8 @@ footer a{color:var(--accent);text-decoration:none;}
         </div>
       </div>
       <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px;">
-        <div style="font-size:12px;font-weight:800;color:var(--t2);margin-bottom:8px;">💰 면적별 예치금 (광역시)</div>
-        <div style="font-size:12px;line-height:1.8;">
+        <div style="font-size:0.75rem;font-weight:800;color:var(--t2);margin-bottom:8px;">💰 면적별 예치금 (광역시)</div>
+        <div style="font-size:0.75rem;line-height:1.8;">
           <span style="color:var(--t3);">85㎡ 이하</span> <b>250만원</b><br>
           <span style="color:var(--t3);">102㎡ 이하</span> <b>400만원</b><br>
           <span style="color:var(--t3);">135㎡ 이하</span> <b>700만원</b><br>
@@ -911,8 +912,8 @@ footer a{color:var(--accent);text-decoration:none;}
   <div id="region-other" style="display:none;">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div style="background:var(--surface2);border:1.5px solid var(--accent);border-radius:var(--r);padding:14px;">
-        <div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:8px;">✅ 1순위 요건 (기타 지방)</div>
-        <div style="font-size:12px;color:var(--t1);line-height:1.8;">
+        <div style="font-size:0.75rem;font-weight:800;color:var(--accent);margin-bottom:8px;">✅ 1순위 요건 (기타 지방)</div>
+        <div style="font-size:0.75rem;color:var(--t1);line-height:1.8;">
           ① 청약통장 가입 <b>6개월 이상</b><br>
           ② 납입 횟수 <b>6회 이상</b><br>
           ③ 면적별 예치금 <b>이상 납입</b><br>
@@ -920,8 +921,8 @@ footer a{color:var(--accent);text-decoration:none;}
         </div>
       </div>
       <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px;">
-        <div style="font-size:12px;font-weight:800;color:var(--t2);margin-bottom:8px;">💰 면적별 예치금 (기타 지방)</div>
-        <div style="font-size:12px;line-height:1.8;">
+        <div style="font-size:0.75rem;font-weight:800;color:var(--t2);margin-bottom:8px;">💰 면적별 예치금 (기타 지방)</div>
+        <div style="font-size:0.75rem;line-height:1.8;">
           <span style="color:var(--t3);">85㎡ 이하</span> <b>200만원</b><br>
           <span style="color:var(--t3);">102㎡ 이하</span> <b>300만원</b><br>
           <span style="color:var(--t3);">135㎡ 이하</span> <b>400만원</b><br>
@@ -940,22 +941,22 @@ footer a{color:var(--accent);text-decoration:none;}
   <div class="calc-grid" style="margin-bottom:14px;">
     <div class="field">
       <label>분양가 (만원)</label>
-      <input type="number" id="sale-price" placeholder="예: 60000 (6억)" oninput="calcFund()" style="background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:14px;color:var(--t1);width:100%;outline:none;">
+      <input type="number" id="sale-price" placeholder="예: 60000 (6억)" oninput="calcFund()" style="background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:0.875rem;color:var(--t1);width:100%;outline:none;">
       <div class="fhint">공고문 분양가액 기준 (만원 단위)</div>
     </div>
     <div class="field">
       <label>옵션 비용 (만원)</label>
-      <input type="number" id="option-cost" placeholder="예: 3000 (발코니+에어컨)" oninput="calcFund()" style="background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:14px;color:var(--t1);width:100%;outline:none;">
+      <input type="number" id="option-cost" placeholder="예: 3000 (발코니+에어컨)" oninput="calcFund()" style="background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:0.875rem;color:var(--t1);width:100%;outline:none;">
       <div class="fhint">발코니 확장·에어컨·시스템가구 합산<br>없으면 0 입력</div>
     </div>
   </div>
 
   <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
-    <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+    <label style="display:flex;align-items:center;gap:6px;font-size:0.8125rem;cursor:pointer;">
       <input type="checkbox" id="fund-first" onchange="calcFund()" style="width:16px;height:16px;accent-color:var(--green);">
       생애최초 (취득세 50% 감면, 주택가 12억 이하)
     </label>
-    <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+    <label style="display:flex;align-items:center;gap:6px;font-size:0.8125rem;cursor:pointer;">
       <input type="checkbox" id="fund-midloan" onchange="calcFund()" checked style="width:16px;height:16px;accent-color:var(--accent);">
       중도금 대출 이용 (60% 대출, 이자만 납부)
     </label>
@@ -964,21 +965,21 @@ footer a{color:var(--accent);text-decoration:none;}
   <div id="fund-result" style="display:none;">
     <!-- 총 필요 자금 요약 -->
     <div style="background:linear-gradient(135deg,var(--green-lt),var(--surface2));border:2px solid var(--green-bd);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:14px;">
-      <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:10px;">💰 총 필요 자금 요약</div>
+      <div style="font-size:0.75rem;font-weight:700;color:var(--green);margin-bottom:10px;">💰 총 필요 자금 요약</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;" id="fund-summary"></div>
     </div>
 
     <!-- 단계별 납부 일정 -->
-    <div style="font-size:13px;font-weight:800;margin-bottom:10px;">📅 단계별 납부 일정</div>
+    <div style="font-size:0.8125rem;font-weight:800;margin-bottom:10px;">📅 단계별 납부 일정</div>
     <div id="fund-timeline"></div>
 
     <!-- 중도금 이자 안내 -->
-    <div id="midloan-note" style="background:var(--accent-lt);border:1px solid #A0C0F0;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:12px;line-height:1.6;"></div>
+    <div id="midloan-note" style="background:var(--accent-lt);border:1px solid #A0C0F0;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:0.75rem;line-height:1.6;"></div>
 
     <div class="regnote" style="margin-top:10px;">* 중도금 분납 횟수, 잔금 비율은 공고문마다 다를 수 있습니다 (보통 계약금 10%·중도금 60%·잔금 30%). 취득세는 생애최초 감면 전 기준으로 계산 후 적용합니다. 실제 납부 전 공고문 확인 필수.</div>
   </div>
 
-  <div id="fund-empty" style="text-align:center;padding:30px;color:var(--t3);font-size:13px;">분양가를 입력하면 자금 계획이 나타납니다</div>
+  <div id="fund-empty" style="text-align:center;padding:30px;color:var(--t3);font-size:0.8125rem;">분양가를 입력하면 자금 계획이 나타납니다</div>
 </div>
 
 <!-- ══ 공고문 핵심 카드 예시 ══ -->
@@ -987,23 +988,23 @@ footer a{color:var(--accent);text-decoration:none;}
   <div class="info-box">두꺼운 공고문(30~100p)에서 <b>이 5가지 카드</b>만 찾아내면 충분합니다. 실제 공고문에서 뽑아낸 예시입니다.</div>
 
   <div style="background:var(--surface2);border:2px dashed var(--border2);border-radius:var(--r-lg);padding:16px;margin-bottom:12px;">
-    <div style="font-size:12px;font-weight:700;color:var(--t3);margin-bottom:10px;letter-spacing:.05em;">[ 예시 단지: OO지구 A블록 84㎡A형 ]</div>
+    <div style="font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:10px;letter-spacing:.05em;">[ 예시 단지: OO지구 A블록 84㎡A형 ]</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div style="background:var(--surface);border-radius:8px;padding:12px;border:1px solid var(--border);">
-        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:5px;">💵 분양가 · 피 분석</div>
-        <div style="font-size:13px;font-weight:800;margin-bottom:2px;">분양가 6억 2,000만원</div>
-        <div style="font-size:12px;color:var(--t2);">인근 시세 약 7억 5,000만원</div>
-        <div style="font-size:12px;font-weight:700;color:var(--green);margin-top:4px;">예상 피 약 1억 3,000만원</div>
+        <div style="font-size:0.75rem;font-weight:700;color:var(--accent);margin-bottom:5px;">💵 분양가 · 피 분석</div>
+        <div style="font-size:0.8125rem;font-weight:800;margin-bottom:2px;">분양가 6억 2,000만원</div>
+        <div style="font-size:0.75rem;color:var(--t2);">인근 시세 약 7억 5,000만원</div>
+        <div style="font-size:0.75rem;font-weight:700;color:var(--green);margin-top:4px;">예상 피 약 1억 3,000만원</div>
       </div>
       <div style="background:var(--surface);border-radius:8px;padding:12px;border:1px solid var(--border);">
-        <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:5px;">🔒 전매·거주 제한</div>
-        <div style="font-size:13px;font-weight:800;margin-bottom:2px;">전매제한 5년</div>
-        <div style="font-size:12px;color:var(--t2);">거주의무기간 3년</div>
-        <div style="font-size:12px;font-weight:700;color:var(--red);margin-top:4px;">입주 후 3년간 실거주 필수</div>
+        <div style="font-size:0.75rem;font-weight:700;color:var(--red);margin-bottom:5px;">🔒 전매·거주 제한</div>
+        <div style="font-size:0.8125rem;font-weight:800;margin-bottom:2px;">전매제한 5년</div>
+        <div style="font-size:0.75rem;color:var(--t2);">거주의무기간 3년</div>
+        <div style="font-size:0.75rem;font-weight:700;color:var(--red);margin-top:4px;">입주 후 3년간 실거주 필수</div>
       </div>
       <div style="background:var(--surface);border-radius:8px;padding:12px;border:1px solid var(--border);">
-        <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:5px;">📋 청약 일정</div>
-        <div style="font-size:12px;line-height:1.8;">
+        <div style="font-size:0.75rem;font-weight:700;color:var(--orange);margin-bottom:5px;">📋 청약 일정</div>
+        <div style="font-size:0.75rem;line-height:1.8;">
           1순위 마감: <b>8월 20일 (이날이 D-Day)</b><br>
           당첨 발표: 8월 28일<br>
           계약: 9월 5~7일<br>
@@ -1011,26 +1012,26 @@ footer a{color:var(--accent);text-decoration:none;}
         </div>
       </div>
       <div style="background:var(--surface);border-radius:8px;padding:12px;border:1px solid var(--border);">
-        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:5px;">🏢 커뮤니티 시설</div>
-        <div style="font-size:12px;line-height:1.7;">
+        <div style="font-size:0.75rem;font-weight:700;color:var(--green);margin-bottom:5px;">🏢 커뮤니티 시설</div>
+        <div style="font-size:0.75rem;line-height:1.7;">
           헬스장 ✓ · 독서실 ✓<br>
           스크린골프 ✓ · 수영장 ✗<br>
           주차 1.3대/세대
         </div>
       </div>
       <div style="background:var(--surface);border-radius:8px;padding:12px;border:1px solid var(--border);grid-column:1/-1;">
-        <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:5px;">🔧 주요 옵션 (선택 가능)</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px;">
+        <div style="font-size:0.75rem;font-weight:700;color:var(--purple);margin-bottom:5px;">🔧 주요 옵션 (선택 가능)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:0.75rem;">
           <span style="background:var(--purple-lt);color:var(--purple);padding:2px 8px;border-radius:4px;font-weight:600;">발코니 확장 1,200만원</span>
           <span style="background:var(--purple-lt);color:var(--purple);padding:2px 8px;border-radius:4px;font-weight:600;">시스템에어컨 삼성 800만원</span>
           <span style="background:var(--purple-lt);color:var(--purple);padding:2px 8px;border-radius:4px;font-weight:600;">인덕션 (가스배관 없음)</span>
           <span style="background:var(--surface2);color:var(--t3);padding:2px 8px;border-radius:4px;">시스템가구 별도</span>
         </div>
-        <div style="font-size:12px;color:var(--orange);margin-top:6px;font-weight:600;">⚠ 인덕션만 제공 → 가스 직화 원하면 옵션 포기 후 개인 시공 필요</div>
+        <div style="font-size:0.75rem;color:var(--orange);margin-top:6px;font-weight:600;">⚠ 인덕션만 제공 → 가스 직화 원하면 옵션 포기 후 개인 시공 필요</div>
       </div>
     </div>
   </div>
-  <div style="font-size:12px;color:var(--t2);line-height:1.6;padding:10px 14px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);">
+  <div style="font-size:0.75rem;color:var(--t2);line-height:1.6;padding:10px 14px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);">
     <b style="color:var(--t1);">읽는 순서:</b> ① 분양가·시세 비교 → ② 전매·거주제한 → ③ 1순위 마감일 (당첨 발표일이 아님!) → ④ 커뮤니티·옵션 → ⑤ 자금 납부 일정 순으로 확인하면 30분 안에 판단 가능합니다.
   </div>
 </div>
@@ -1203,9 +1204,9 @@ function calcFund(){
   const finalTotal = finalPay + acqTax + regFee + legalFee;
 
   document.getElementById('fund-summary').innerHTML = `
-    <div class="fs-card"><div class="fsc-label">계약일 현금 (필수)</div><div class="fsc-amt" style="color:var(--red);">${fmtW(dayOne)}</div><div style="font-size:12px;color:var(--t3);margin-top:2px;">대출 불가 — 반드시 현금</div></div>
-    <div class="fs-card"><div class="fsc-label">입주일 총액</div><div class="fsc-amt" style="color:var(--orange);">${fmtW(finalTotal)}</div><div style="font-size:12px;color:var(--t3);margin-top:2px;">잔금+취득세+등기</div></div>
-    <div class="fs-card"><div class="fsc-label">총 필요 자금</div><div class="fsc-amt" style="color:var(--accent);">${fmtW(dayOne+midCash+optMid+finalTotal)}</div><div style="font-size:12px;color:var(--t3);margin-top:2px;">${midLoan?'중도금 대출 이용':'전액 현금'} 기준</div></div>`;
+    <div class="fs-card"><div class="fsc-label">계약일 현금 (필수)</div><div class="fsc-amt" style="color:var(--red);">${fmtW(dayOne)}</div><div style="font-size:0.75rem;color:var(--t3);margin-top:2px;">대출 불가 — 반드시 현금</div></div>
+    <div class="fs-card"><div class="fsc-label">입주일 총액</div><div class="fsc-amt" style="color:var(--orange);">${fmtW(finalTotal)}</div><div style="font-size:0.75rem;color:var(--t3);margin-top:2px;">잔금+취득세+등기</div></div>
+    <div class="fs-card"><div class="fsc-label">총 필요 자금</div><div class="fsc-amt" style="color:var(--accent);">${fmtW(dayOne+midCash+optMid+finalTotal)}</div><div style="font-size:0.75rem;color:var(--t3);margin-top:2px;">${midLoan?'중도금 대출 이용':'전액 현금'} 기준</div></div>`;
 
   let tl = '';
   tl += ftRow('red','계약일','계약금 (분양가 10%)',`<b>${fmtW(earnest)}</b> 현금 납부 · 대출 불가, 당일 지참`,earnest);
@@ -1345,9 +1346,9 @@ function calcRec() {
 
   var spHtml = spList.map(function(s) {
     return '<div class="win-card '+(s.ok?'win-possible':'win-hard')+'" style="height:auto;padding:12px 10px;text-align:left;">'
-      +'<div style="font-size:20px;margin-bottom:5px;">'+s.icon+'</div>'
-      +'<div style="font-size:12px;font-weight:800;margin-bottom:4px;color:'+(s.ok?'var(--green)':'var(--red)')+';">'+(s.ok?'✅ ':'✗ ')+s.name+'</div>'
-      +'<div style="font-size:12px;color:var(--t3);line-height:1.4;">'+s.msg+'</div>'
+      +'<div style="font-size:1.25rem;margin-bottom:5px;">'+s.icon+'</div>'
+      +'<div style="font-size:0.75rem;font-weight:800;margin-bottom:4px;color:'+(s.ok?'var(--green)':'var(--red)')+';">'+(s.ok?'✅ ':'✗ ')+s.name+'</div>'
+      +'<div style="font-size:0.75rem;color:var(--t3);line-height:1.4;">'+s.msg+'</div>'
       +'</div>';
   }).join('');
 
@@ -1355,7 +1356,7 @@ function calcRec() {
     return '<div class="rec-card" style="background:'+LV[r.color]+';border:1.5px solid '+BV[r.color]+';">'
       +'<div class="rec-card-head">'
       +'<span class="rec-badge" style="background:'+CV[r.color]+';">추천 '+(i+1)+'순위</span>'
-      +'<span style="font-size:13px;font-weight:800;color:var(--t1);">'+r.type+'</span>'
+      +'<span style="font-size:0.8125rem;font-weight:800;color:var(--t1);">'+r.type+'</span>'
       +'<span class="rec-badge-type" style="background:'+CV[r.color]+';">'+r.btype+'</span>'
       +'</div>'
       +'<div class="rec-card-desc">'+r.desc+'</div>'
@@ -1366,29 +1367,29 @@ function calcRec() {
   var gw = Math.min(100, score/84*100).toFixed(1);
 
   el('rec-result').innerHTML =
-    '<div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px;">🔍 특별공급 자격 진단</div>'
+    '<div style="font-size:0.75rem;font-weight:700;color:var(--t2);margin-bottom:8px;">🔍 특별공급 자격 진단</div>'
     +'<div class="rec-sp-grid">'+spHtml+'</div>'
     +'<div style="background:linear-gradient(135deg,var(--surface2),var(--surface3));border:1.5px solid var(--border2);border-radius:var(--r-lg);padding:16px;margin-bottom:16px;">'
-    +'<div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:12px;">📊 '+cl.label+' 가점제 당첨 가능성</div>'
+    +'<div style="font-size:0.75rem;font-weight:700;color:var(--t2);margin-bottom:12px;">📊 '+cl.label+' 가점제 당첨 가능성</div>'
     +'<div class="rec-prob-row">'
     +'<div class="rec-prob-big">'
-    +'<div style="font-size:52px;font-weight:900;color:'+gc+';line-height:1;font-variant-numeric:tabular-nums;">'+prob+'%</div>'
-    +'<div style="font-size:13px;font-weight:700;color:'+gc+';margin-top:4px;">'+winLabel+'</div>'
+    +'<div style="font-size:3.25rem;font-weight:900;color:'+gc+';line-height:1;font-variant-numeric:tabular-nums;">'+prob+'%</div>'
+    +'<div style="font-size:0.8125rem;font-weight:700;color:'+gc+';margin-top:4px;">'+winLabel+'</div>'
     +'</div>'
     +'<div class="rec-prob-detail">'
-    +'<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--t3);">내 점수</span><span style="font-weight:800;color:'+gc+';">'+score+'점 / 84점</span></div>'
+    +'<div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:4px;"><span style="color:var(--t3);">내 점수</span><span style="font-weight:800;color:'+gc+';">'+score+'점 / 84점</span></div>'
     +'<div style="height:10px;background:var(--surface3);border-radius:5px;overflow:hidden;margin-bottom:10px;">'
     +'<div style="height:100%;width:'+gw+'%;background:'+gc+';border-radius:5px;transition:width .4s;"></div></div>'
-    +'<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;">'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.75rem;">'
     +'<span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 10px;"><span style="color:var(--t3);">최저</span> <b style="color:var(--t1);">'+cl.min+'점</b></span>'
     +'<span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 10px;"><span style="color:var(--t3);">평균</span> <b style="color:var(--t1);">'+cl.avg+'점</b></span>'
     +'<span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 10px;"><span style="color:var(--t3);">최고</span> <b style="color:var(--t1);">'+cl.max+'점</b></span>'
     +'</div>'
-    +'<div style="font-size:12px;color:var(--t3);margin-top:8px;line-height:1.5;">📌 실제 사례: '+cl.note+'</div>'
+    +'<div style="font-size:0.75rem;color:var(--t3);margin-top:8px;line-height:1.5;">📌 실제 사례: '+cl.note+'</div>'
     +'</div></div></div>'
-    +'<div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:10px;">🏆 맞춤 청약 전략 — '+recs.length+'가지 추천</div>'
+    +'<div style="font-size:0.75rem;font-weight:700;color:var(--t2);margin-bottom:10px;">🏆 맞춤 청약 전략 — '+recs.length+'가지 추천</div>'
     +recHtml
-    +'<div class="warn-score" style="margin-top:4px;"><span style="font-size:16px;flex-shrink:0;">⚠️</span>'
+    +'<div class="warn-score" style="margin-top:4px;"><span style="font-size:1rem;flex-shrink:0;">⚠️</span>'
     +'<div>추천 결과는 <b>2024~2026년 실제 당첨 사례</b>를 기반으로 한 참고치입니다. 단지별 경쟁률·공급량·규제 변화에 따라 실제와 다를 수 있습니다. 실제 신청 전 반드시 청약홈 공고문을 확인하세요.</div></div>';
 }
 

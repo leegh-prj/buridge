@@ -57,75 +57,75 @@
 :root[data-theme="dark"]{--bg:#0D1B2A;--surface:#17263A;--surface2:#1C3050;--surface3:#1A2B40;--border:#2A3F58;--border2:#3A5270;--t1:#E8F0FC;--t2:#8BA4C0;--t3:#55728F;--accent:#5B9EFF;--accent-lt:#152040;--accent-dk:#7BB8FF;--green:#3DD68C;--green-lt:#0A2418;--green-bd:#1A5432;--orange:#FBBF24;--orange-lt:#1E1000;--orange-bd:#6B4A00;--red:#F87171;--red-lt:#1A0808;--red-bd:#6B1414;--purple:#A78BFA;--purple-lt:#170E30;--purple-bd:#4C2E8A;--teal:#67E8F9;--teal-lt:#041820;--teal-bd:#0C5060;}
 
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif;background:var(--bg);color:var(--t1);font-size:15px;line-height:1.65;}
+body{font-family:Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif;background:var(--bg);color:var(--t1);font-size:0.9375rem;line-height:1.65;}
 
 /* NAV */
 nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;height:50px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow);}
-.nav-logo{font-weight:800;font-size:14px;color:var(--accent);text-decoration:none;margin-right:16px;white-space:nowrap;}
+.nav-logo{font-weight:800;font-size:0.875rem;color:var(--accent);text-decoration:none;margin-right:16px;white-space:nowrap;}
 .nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;}
 .nav-links::-webkit-scrollbar{display:none;}
-.nav-links a{font-size:12px;color:var(--t2);text-decoration:none;padding:5px 9px;border-radius:6px;white-space:nowrap;transition:all .15s;}
+.nav-links a{font-size:0.75rem;color:var(--t2);text-decoration:none;padding:5px 9px;border-radius:6px;white-space:nowrap;transition:all .15s;}
 .nav-links a:hover,.nav-links a.active{background:var(--accent);color:#fff;}
 
 /* HEADER */
 .page-hd{background:linear-gradient(140deg,#0F3580 0%,#1A56DB 55%,#0891B2 100%);color:#fff;padding:36px 20px 28px;text-align:center;}
-.page-hd .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:8px;}
+.page-hd .eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:8px;}
 .page-hd h1{font-size:clamp(20px,4vw,30px);font-weight:900;margin-bottom:8px;line-height:1.2;}
-.page-hd .sub{font-size:13px;opacity:.85;max-width:480px;margin:0 auto 14px;}
+.page-hd .sub{font-size:0.8125rem;opacity:.85;max-width:480px;margin:0 auto 14px;}
 .page-hd .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
-.page-hd .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;font-size:12px;padding:3px 12px;}
+.page-hd .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;font-size:0.75rem;padding:3px 12px;}
 
 /* LAYOUT */
 .wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px;}
 
 /* CARDS */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px;}
-.sec-title{font-size:16px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
-.step-chip{background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;}
+.sec-title{font-size:1rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.step-chip{background:var(--accent);color:#fff;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:12px;}
 
 /* INPUT GRID */
 .ig{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 @media(max-width:580px){.ig{grid-template-columns:1fr;}}
 .field{display:flex;flex-direction:column;gap:5px;}
-.field label{font-size:12px;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:4px;}
+.field label{font-size:0.75rem;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:4px;}
 .fw{position:relative;display:flex;align-items:center;}
-.fw input[type=number]{width:100%;background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 44px 9px 12px;font-size:15px;font-weight:700;color:var(--t1);outline:none;-moz-appearance:textfield;transition:border-color .15s;}
+.fw input[type=number]{width:100%;background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 44px 9px 12px;font-size:0.9375rem;font-weight:700;color:var(--t1);outline:none;-moz-appearance:textfield;transition:border-color .15s;}
 .fw input[type=number]::-webkit-inner-spin-button{display:none;}
 .fw input[type=number]:focus{border-color:var(--accent);}
-.fw .u{position:absolute;right:10px;font-size:12px;color:var(--t3);font-weight:600;}
-.fprev{font-size:12px;color:var(--accent);font-weight:700;min-height:15px;}
-.fhint{font-size:12px;color:var(--t3);line-height:1.4;}
+.fw .u{position:absolute;right:10px;font-size:0.75rem;color:var(--t3);font-weight:600;}
+.fprev{font-size:0.75rem;color:var(--accent);font-weight:700;min-height:15px;}
+.fhint{font-size:0.75rem;color:var(--t3);line-height:1.4;}
 
 /* RADIO */
 .rg{display:flex;gap:6px;flex-wrap:wrap;}
 .rg input[type=radio]{display:none;}
-.rc{display:inline-block;padding:6px 13px;border:1.5px solid var(--border2);border-radius:20px;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;transition:all .15s;}
+.rc{display:inline-block;padding:6px 13px;border:1.5px solid var(--border2);border-radius:20px;font-size:0.75rem;font-weight:600;color:var(--t2);cursor:pointer;transition:all .15s;}
 .rg input:checked+.rc{background:var(--accent);border-color:var(--accent);color:#fff;}
 
 /* SELECT */
-select{width:100%;background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--t1);outline:none;cursor:pointer;transition:border-color .15s;}
+select{width:100%;background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:0.8125rem;color:var(--t1);outline:none;cursor:pointer;transition:border-color .15s;}
 select:focus{border-color:var(--accent);}
 
 /* CHECKBOX */
 .cb-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--green-lt);border:1px solid var(--green-bd);border-radius:8px;cursor:pointer;}
 .cb-row input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--green);}
-.cb-row span{font-size:13px;font-weight:600;color:var(--green);flex:1;}
-.cb-row small{font-size:12px;color:var(--t3);}
+.cb-row span{font-size:0.8125rem;font-weight:600;color:var(--green);flex:1;}
+.cb-row small{font-size:0.75rem;color:var(--t3);}
 
 /* BIG RESULT */
 .big-res{background:var(--accent-lt);border:2px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:14px;}
-.big-res .br-label{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.big-res .br-label{font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
 .big-res .br-val{font-size:clamp(26px,5vw,38px);font-weight:900;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums;}
-.big-res .br-note{font-size:12px;color:var(--t2);margin-top:6px;line-height:1.5;}
+.big-res .br-note{font-size:0.75rem;color:var(--t2);margin-top:6px;line-height:1.5;}
 
 /* RESULT GRID */
 .rg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
 .rg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
 @media(max-width:500px){.rg3,.rg2{grid-template-columns:1fr 1fr;}}
 .ri{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
-.ri .rl{font-size:12px;font-weight:700;color:var(--t3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;}
-.ri .rv{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;}
-.ri .rs{font-size:12px;color:var(--t3);margin-top:3px;line-height:1.4;}
+.ri .rl{font-size:0.75rem;font-weight:700;color:var(--t3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;}
+.ri .rv{font-size:1.0625rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;}
+.ri .rs{font-size:0.75rem;color:var(--t3);margin-top:3px;line-height:1.4;}
 .rv.c-acc{color:var(--accent);}
 .rv.c-grn{color:var(--green);}
 .rv.c-org{color:var(--orange);}
@@ -136,38 +136,38 @@ select:focus{border-color:var(--accent);}
 .stage-bar{display:flex;gap:0;border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:14px;}
 .stage-item{flex:1;padding:10px 12px;text-align:center;background:var(--surface2);}
 .stage-item+.stage-item{border-left:1px solid var(--border2);}
-.stage-item .si-label{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
-.stage-item .si-val{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;}
-.stage-item .si-when{font-size:12px;color:var(--t3);margin-top:2px;}
+.stage-item .si-label{font-size:0.75rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.stage-item .si-val{font-size:0.875rem;font-weight:800;font-variant-numeric:tabular-nums;}
+.stage-item .si-when{font-size:0.75rem;color:var(--t3);margin-top:2px;}
 .stage-item.hi{background:var(--accent-lt);}
 .stage-item.hi .si-label{color:var(--accent);}
 .stage-item.hi .si-val{color:var(--accent);}
 
 /* GOV LOAN */
 .gov-eligible{background:var(--green-lt);border:1.5px solid var(--green-bd);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:12px;}
-.gov-eligible .ge-badge{display:inline-block;background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:8px;}
-.gov-eligible .ge-name{font-size:15px;font-weight:800;color:var(--green);margin-bottom:4px;}
-.gov-eligible .ge-rate{font-size:22px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;}
-.gov-eligible .ge-save{font-size:12px;color:var(--green);font-weight:600;margin-top:4px;}
-.gov-eligible .ge-cond{font-size:12px;color:var(--t2);margin-top:8px;line-height:1.6;border-top:1px solid var(--green-bd);padding-top:8px;}
+.gov-eligible .ge-badge{display:inline-block;background:var(--green);color:#fff;font-size:0.75rem;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:8px;}
+.gov-eligible .ge-name{font-size:0.9375rem;font-weight:800;color:var(--green);margin-bottom:4px;}
+.gov-eligible .ge-rate{font-size:1.375rem;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;}
+.gov-eligible .ge-save{font-size:0.75rem;color:var(--green);font-weight:600;margin-top:4px;}
+.gov-eligible .ge-cond{font-size:0.75rem;color:var(--t2);margin-top:8px;line-height:1.6;border-top:1px solid var(--green-bd);padding-top:8px;}
 .gov-not{background:var(--surface2);border:1px dashed var(--border2);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:12px;}
-.gov-not .gn-title{font-size:13px;font-weight:700;color:var(--t3);margin-bottom:6px;}
-.gov-not .gn-why{font-size:12px;color:var(--t3);line-height:1.6;}
+.gov-not .gn-title{font-size:0.8125rem;font-weight:700;color:var(--t3);margin-bottom:6px;}
+.gov-not .gn-why{font-size:0.75rem;color:var(--t3);line-height:1.6;}
 
 /* GAP BOX */
 .gap-box{border-radius:var(--r-lg);padding:16px 18px;margin-bottom:14px;}
 .gap-box.feasible{background:var(--green-lt);border:2px solid var(--green-bd);}
 .gap-box.stretch{background:var(--orange-lt);border:2px solid var(--orange-bd);}
 .gap-box.hard{background:var(--red-lt);border:2px solid var(--red-bd);}
-.gap-box .gb-tag{font-size:12px;font-weight:700;margin-bottom:6px;}
+.gap-box .gb-tag{font-size:0.75rem;font-weight:700;margin-bottom:6px;}
 .gap-box.feasible .gb-tag{color:var(--green);}
 .gap-box.stretch .gb-tag{color:var(--orange);}
 .gap-box.hard .gb-tag{color:var(--red);}
-.gap-box .gb-main{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2;margin-bottom:4px;}
+.gap-box .gb-main{font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2;margin-bottom:4px;}
 .gap-box.feasible .gb-main{color:var(--green);}
 .gap-box.stretch .gb-main{color:var(--orange);}
 .gap-box.hard .gb-main{color:var(--red);}
-.gap-box .gb-sub{font-size:12px;color:var(--t2);line-height:1.5;}
+.gap-box .gb-sub{font-size:0.75rem;color:var(--t2);line-height:1.5;}
 
 /* APPRECIATION */
 .appr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
@@ -176,13 +176,13 @@ select:focus{border-color:var(--accent);}
 .appr-card.safe{background:var(--green-lt);border-color:var(--green-bd);}
 .appr-card.warn{background:var(--orange-lt);border-color:var(--orange-bd);}
 .appr-card.danger{background:var(--red-lt);border-color:var(--red-bd);}
-.appr-card .ac-rate{font-size:12px;font-weight:700;margin-bottom:6px;}
+.appr-card .ac-rate{font-size:0.75rem;font-weight:700;margin-bottom:6px;}
 .appr-card.safe .ac-rate{color:var(--green);}
 .appr-card.warn .ac-rate{color:var(--orange);}
 .appr-card.danger .ac-rate{color:var(--red);}
-.appr-card .ac-price{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;margin-bottom:2px;}
-.appr-card .ac-diff{font-size:12px;color:var(--t2);}
-.appr-card .ac-msg{font-size:12px;margin-top:6px;font-weight:600;}
+.appr-card .ac-price{font-size:1.125rem;font-weight:900;font-variant-numeric:tabular-nums;margin-bottom:2px;}
+.appr-card .ac-diff{font-size:0.75rem;color:var(--t2);}
+.appr-card .ac-msg{font-size:0.75rem;margin-top:6px;font-weight:600;}
 .appr-card.safe .ac-msg{color:var(--green);}
 .appr-card.warn .ac-msg{color:var(--orange);}
 .appr-card.danger .ac-msg{color:var(--red);}
@@ -191,19 +191,19 @@ select:focus{border-color:var(--accent);}
 .tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
 @media(max-width:480px){.tl-grid{grid-template-columns:1fr 1fr;}}
 .tl-card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;}
-.tl-card .tc-save{font-size:12px;font-weight:700;color:var(--t3);margin-bottom:4px;}
-.tl-card .tc-time{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--t1);}
-.tl-card .tc-note{font-size:12px;color:var(--t3);margin-top:3px;}
+.tl-card .tc-save{font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:4px;}
+.tl-card .tc-time{font-size:1rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--t1);}
+.tl-card .tc-note{font-size:0.75rem;color:var(--t3);margin-top:3px;}
 
 /* PROGRESS */
 .prog{margin:14px 0;}
-.prog-hd{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);font-weight:600;margin-bottom:5px;}
+.prog-hd{display:flex;justify-content:space-between;font-size:0.75rem;color:var(--t2);font-weight:600;margin-bottom:5px;}
 .prog-bar{height:8px;background:var(--surface3);border-radius:4px;overflow:hidden;}
 .prog-fill{height:100%;border-radius:4px;transition:width .5s;background:linear-gradient(90deg,var(--accent),#0891B2);}
 
 /* COST TABLE */
-.cost-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
-.cost-row:last-child{border-bottom:none;font-weight:800;font-size:14px;padding-top:10px;}
+.cost-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.8125rem;}
+.cost-row:last-child{border-bottom:none;font-weight:800;font-size:0.875rem;padding-top:10px;}
 .cost-row .cr-l{color:var(--t2);}
 .cost-row .cr-v{font-weight:600;font-variant-numeric:tabular-nums;}
 .cost-row.total .cr-l,.cost-row.total .cr-v{color:var(--accent);}
@@ -212,15 +212,15 @@ select:focus{border-color:var(--accent);}
 .alt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
 @media(max-width:500px){.alt-grid{grid-template-columns:1fr;}}
 .alt-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;}
-.alt-card .alt-icon{font-size:22px;margin-bottom:8px;}
-.alt-card .alt-title{font-size:13px;font-weight:800;margin-bottom:4px;color:var(--t1);}
-.alt-card .alt-desc{font-size:12px;color:var(--t2);line-height:1.5;}
-.alt-card .alt-cta{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-lt);padding:3px 8px;border-radius:4px;}
+.alt-card .alt-icon{font-size:1.375rem;margin-bottom:8px;}
+.alt-card .alt-title{font-size:0.8125rem;font-weight:800;margin-bottom:4px;color:var(--t1);}
+.alt-card .alt-desc{font-size:0.75rem;color:var(--t2);line-height:1.5;}
+.alt-card .alt-cta{display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:700;color:var(--accent);background:var(--accent-lt);padding:3px 8px;border-radius:4px;}
 
 /* PRICE TABLE */
 .tbl-scroll{overflow-x:auto;margin-top:12px;}
-table.pt{width:100%;border-collapse:collapse;font-size:12px;min-width:480px;}
-table.pt th{background:var(--surface2);font-size:12px;font-weight:700;color:var(--t2);padding:9px 11px;text-align:left;border-bottom:2px solid var(--border);}
+table.pt{width:100%;border-collapse:collapse;font-size:0.75rem;min-width:480px;}
+table.pt th{background:var(--surface2);font-size:0.75rem;font-weight:700;color:var(--t2);padding:9px 11px;text-align:left;border-bottom:2px solid var(--border);}
 table.pt td{padding:9px 11px;border-bottom:1px solid var(--border);color:var(--t1);vertical-align:top;line-height:1.5;}
 table.pt tr:hover td{background:var(--surface2);}
 table.pt .pr{font-weight:700;color:var(--accent);white-space:nowrap;}
@@ -228,35 +228,36 @@ table.pt .pr{font-weight:700;color:var(--accent);white-space:nowrap;}
 /* CHECKLIST */
 .check-steps{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
 .cs{display:flex;gap:12px;background:var(--surface2);border-radius:var(--r);border:1px solid var(--border);padding:12px 14px;}
-.cs-no{background:var(--accent);color:#fff;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:1px;}
-.cs-title{font-size:13px;font-weight:800;margin-bottom:3px;}
-.cs-desc{font-size:12px;color:var(--t2);line-height:1.5;}
-.cs-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;margin-top:5px;}
+.cs-no{background:var(--accent);color:#fff;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;flex-shrink:0;margin-top:1px;}
+.cs-title{font-size:0.8125rem;font-weight:800;margin-bottom:3px;}
+.cs-desc{font-size:0.75rem;color:var(--t2);line-height:1.5;}
+.cs-tag{display:inline-block;font-size:0.75rem;font-weight:700;padding:2px 7px;border-radius:3px;margin-top:5px;}
 .tag-now{background:var(--accent-lt);color:var(--accent);}
 .tag-key{background:var(--red-lt);color:var(--red);}
 .tag-later{background:var(--surface3);color:var(--t3);border:1px solid var(--border);}
 
 /* INFO BOX */
-.info-box{background:var(--teal-lt);border:1px solid var(--teal-bd);border-radius:8px;padding:11px 14px;font-size:12px;color:var(--t1);line-height:1.6;margin-bottom:14px;}
+.info-box{background:var(--teal-lt);border:1px solid var(--teal-bd);border-radius:8px;padding:11px 14px;font-size:0.75rem;color:var(--t1);line-height:1.6;margin-bottom:14px;}
 .info-box b{color:var(--teal);}
-.warn-box{background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:8px;padding:11px 14px;font-size:12px;color:var(--t1);line-height:1.6;margin-bottom:14px;}
+.warn-box{background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:8px;padding:11px 14px;font-size:0.75rem;color:var(--t1);line-height:1.6;margin-bottom:14px;}
 .warn-box b{color:var(--orange);}
 
 /* DIVIDER */
 .dv{height:1px;background:var(--border);margin:20px 0;}
-.regnote{font-size:12px;color:var(--t3);margin-top:10px;line-height:1.6;}
+.regnote{font-size:0.75rem;color:var(--t3);margin-top:10px;line-height:1.6;}
 
 /* FOOTER */
-footer{text-align:center;padding:20px;font-size:12px;color:var(--t3);border-top:1px solid var(--border);}
+footer{text-align:center;padding:20px;font-size:0.75rem;color:var(--t3);border-top:1px solid var(--border);}
 footer a{color:var(--accent);text-decoration:none;}
 </style>
+<script src="font-size.js"></script>
 </head>
 <body>
 
 <nav>
   <a class="nav-logo" href="index.html" style="display:flex;flex-direction:column;gap:1px;line-height:1.15;">
     <span>🌉 부릿지</span>
-    <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--t3);">Bu<b style="color:var(--accent);">RIDGE</b></span>
+    <span style="font-size:0.75rem;font-weight:700;letter-spacing:.12em;color:var(--t3);">Bu<b style="color:var(--accent);">RIDGE</b></span>
   </a>
   <div class="nav-links">
     <a href="부동산_일일학습_2026.html">일일학습</a>
@@ -416,8 +417,8 @@ footer a{color:var(--accent);text-decoration:none;}
   </div>
 
   <div style="background:var(--surface2);border-radius:8px;padding:12px 14px;margin-bottom:10px;">
-    <div style="font-size:12px;font-weight:700;color:var(--t3);margin-bottom:6px;">📍 이 예산으로 갈 수 있는 곳</div>
-    <div id="r-area-guide" style="font-size:13px;color:var(--t1);line-height:1.7;">—</div>
+    <div style="font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:6px;">📍 이 예산으로 갈 수 있는 곳</div>
+    <div id="r-area-guide" style="font-size:0.8125rem;color:var(--t1);line-height:1.7;">—</div>
   </div>
 
   <div class="regnote">* 2026.11 기준 대출 규칙: DSR 40%(은행권). 한도 계산 때 가산하는 스트레스 금리는 수도권·규제지역 3.0%p, 지방 0.75%p(변동금리 기준, 고정형은 덜 반영). 수도권·규제지역 주담대는 집값 15억 이하 최대 6억, 25억 이하 4억, 25억 초과 2억(10·15 대책). 규제지역 LTV 40%(생애최초 70%). 수도권·규제지역은 2주택 이상 구입 주담대 금지, 1주택자는 기존 집 처분 약정, 대출 후 6개월 안에 전입해야 합니다. 실제 한도는 금융기관·신용도·물건지에 따라 다를 수 있습니다.</div>
@@ -428,7 +429,7 @@ footer a{color:var(--accent);text-decoration:none;}
   <div class="sec-title"><span class="step-chip" style="background:var(--green);">STEP 3</span> 정부 대출 자격 진단</div>
   <div class="info-box"><b>정부 정책 대출</b> — 디딤돌은 시중은행보다 금리가 낮고, 보금자리론은 만기까지 금리가 고정됩니다(11월 인상으로 지금은 은행 하단보다 높을 수 있음). 요건을 충족하면 먼저 비교해 보세요. 아래는 목표 주택가 기준으로 자동 진단됩니다.</div>
   <div id="gov-result">
-    <div style="text-align:center;padding:20px;color:var(--t3);font-size:13px;">STEP 4에서 목표 주택 가격을 입력하면 자격 여부를 자동 진단합니다</div>
+    <div style="text-align:center;padding:20px;color:var(--t3);font-size:0.8125rem;">STEP 4에서 목표 주택 가격을 입력하면 자격 여부를 자동 진단합니다</div>
   </div>
 </div>
 
@@ -453,7 +454,7 @@ footer a{color:var(--accent);text-decoration:none;}
   </div>
 
   <div id="target-result">
-    <div style="text-align:center;padding:24px;color:var(--t3);font-size:13px;">
+    <div style="text-align:center;padding:24px;color:var(--t3);font-size:0.8125rem;">
       목표 주택 가격을 입력하면 갭 분석과 달성 플랜이 나타납니다
     </div>
   </div>
@@ -463,21 +464,21 @@ footer a{color:var(--accent);text-decoration:none;}
 <div class="card" id="appr-section" style="display:none;">
   <div class="sec-title"><span class="step-chip" style="background:var(--orange);">STEP 5</span> 집값 상승 vs 저축 속도 — 현실 체크</div>
   <div class="warn-box">내가 돈을 모으는 동안 집값도 오릅니다. 저축 속도가 집값 상승 속도를 따라잡지 못하면 <b>영원히 살 수 없게 될 수도 있습니다.</b> 아래 시나리오로 현실을 점검하세요.</div>
-  <p style="font-size:12px;color:var(--t2);margin-bottom:4px;" id="appr-months-note"></p>
+  <p style="font-size:0.75rem;color:var(--t2);margin-bottom:4px;" id="appr-months-note"></p>
   <div class="appr-grid" id="appr-grid"></div>
-  <div style="margin-top:12px;font-size:12px;color:var(--t2);line-height:1.6;" id="appr-conclusion"></div>
+  <div style="margin-top:12px;font-size:0.75rem;color:var(--t2);line-height:1.6;" id="appr-conclusion"></div>
 </div>
 
 <!-- ══ STEP 6: 달성 시나리오 ══ -->
 <div class="card" id="tl-section" style="display:none;">
   <div class="sec-title"><span class="step-chip" style="background:var(--purple);">STEP 6</span> 저축 시나리오별 달성 기간</div>
-  <p style="font-size:12px;color:var(--t2);margin-bottom:2px;">부족 자금 <b id="tl-gap"></b> 기준. 연 이자수익 미포함 (보수적 계산)</p>
+  <p style="font-size:0.75rem;color:var(--t2);margin-bottom:2px;">부족 자금 <b id="tl-gap"></b> 기준. 연 이자수익 미포함 (보수적 계산)</p>
   <div class="tl-grid" id="tl-grid"></div>
   <div class="prog" style="margin-top:16px;">
     <div class="prog-hd"><span id="prog-label">현재 달성률</span><span id="prog-pct">0%</span></div>
     <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
   </div>
-  <div style="font-size:12px;color:var(--t2);margin-top:4px;" id="tl-pace"></div>
+  <div style="font-size:0.75rem;color:var(--t2);margin-top:4px;" id="tl-pace"></div>
 </div>
 
 <!-- ══ 취득 비용 상세 ══ -->
@@ -489,7 +490,7 @@ footer a{color:var(--accent);text-decoration:none;}
 <!-- ══ STEP 7: 대안 전략 ══ -->
 <div class="card" id="alt-section" style="display:none;">
   <div class="sec-title"><span class="step-chip" style="background:var(--teal);">STEP 7</span> 대안 전략 제안</div>
-  <p style="font-size:12px;color:var(--t2);margin-bottom:14px;">목표 달성이 쉽지 않다면 아래 전략을 함께 검토하세요.</p>
+  <p style="font-size:0.75rem;color:var(--t2);margin-bottom:14px;">목표 달성이 쉽지 않다면 아래 전략을 함께 검토하세요.</p>
   <div class="alt-grid" id="alt-grid"></div>
 </div>
 
@@ -498,7 +499,7 @@ footer a{color:var(--accent);text-decoration:none;}
 <!-- ══ 지역별 시세 가이드 ══ -->
 <div class="card">
   <div class="sec-title" style="margin-bottom:4px;"><span class="step-chip" style="background:var(--t3);">📍</span> 예산별 구매 가능 지역 가이드 (2026 기준)</div>
-  <p style="font-size:12px;color:var(--t3);margin-bottom:8px;">30평형(전용 84㎡) 아파트 기준 참고가. 단지·연식·층수에 따라 편차 큼.</p>
+  <p style="font-size:0.75rem;color:var(--t3);margin-bottom:8px;">30평형(전용 84㎡) 아파트 기준 참고가. 단지·연식·층수에 따라 편차 큼.</p>
   <div class="tbl-scroll">
     <table class="pt">
       <thead><tr><th>예산</th><th>서울 (주요 지역)</th><th>수도권</th><th>지방</th></tr></thead>
@@ -814,10 +815,10 @@ function calc(){
         <span class="ge-badge">✅ 자격 해당</span>
         <div class="ge-name">${g.name}</div>
         <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
-          <div><div style="font-size:12px;color:var(--green);font-weight:700;">적용 금리</div><div class="ge-rate">${g.rate}</div></div>
-          ${cheaper?`<div><div style="font-size:12px;color:var(--green);font-weight:700;">월 절약 (선택한 금리 대비)</div><div class="ge-rate">월 ${savedMo}만원</div></div>
-          <div><div style="font-size:12px;color:var(--green);font-weight:700;">30년 총 절약</div><div class="ge-rate">약 ${savedTot}백만원</div></div>`
-          :`<div><div style="font-size:12px;color:var(--green);font-weight:700;">선택한 금리와 비교</div><div class="ge-rate" style="font-size:14px;">더 높거나 같음 — 고정금리 안정성이 장점</div></div>`}
+          <div><div style="font-size:0.75rem;color:var(--green);font-weight:700;">적용 금리</div><div class="ge-rate">${g.rate}</div></div>
+          ${cheaper?`<div><div style="font-size:0.75rem;color:var(--green);font-weight:700;">월 절약 (선택한 금리 대비)</div><div class="ge-rate">월 ${savedMo}만원</div></div>
+          <div><div style="font-size:0.75rem;color:var(--green);font-weight:700;">30년 총 절약</div><div class="ge-rate">약 ${savedTot}백만원</div></div>`
+          :`<div><div style="font-size:0.75rem;color:var(--green);font-weight:700;">선택한 금리와 비교</div><div class="ge-rate" style="font-size:0.875rem;">더 높거나 같음 — 고정금리 안정성이 장점</div></div>`}
         </div>
         <div class="ge-cond">
           <b>조건:</b> ${g.cond} · ${g.detail}<br>
@@ -940,7 +941,7 @@ function calc(){
       <div class="cost-row"><span class="cr-l">중개수수료</span><span class="cr-v">${fmt(tgtAf)}</span></div>
       <div class="cost-row"><span class="cr-l">등기비용 (법무사 + 등록면허세 등)</span><span class="cr-v">${fmt(tgtRc)}</span></div>
       <div class="cost-row total"><span class="cr-l">총 자기자금 필요액</span><span class="cr-v">${fmt(tgtSelf)}</span></div>
-      <div class="cost-row" style="font-size:12px;"><span class="cr-l" style="color:var(--t3);">계약 당일 필요 현금 (계약금 10%)</span><span class="cr-v" style="color:var(--t3);">${fmt(targetP*0.10)}</span></div>
+      <div class="cost-row" style="font-size:0.75rem;"><span class="cr-l" style="color:var(--t3);">계약 당일 필요 현금 (계약금 10%)</span><span class="cr-v" style="color:var(--t3);">${fmt(targetP*0.10)}</span></div>
     `);
 
     // ── STEP 7: 대안 전략
@@ -951,8 +952,8 @@ function calc(){
     }
 
   } else {
-    set('target-result','<div style="text-align:center;padding:24px;color:var(--t3);font-size:13px;">목표 주택 가격을 입력하면 갭 분석과 달성 플랜이 나타납니다</div>');
-    set('gov-result','<div style="text-align:center;padding:20px;color:var(--t3);font-size:13px;">STEP 4에서 목표 주택 가격을 입력하면 자격 여부를 자동 진단합니다</div>');
+    set('target-result','<div style="text-align:center;padding:24px;color:var(--t3);font-size:0.8125rem;">목표 주택 가격을 입력하면 갭 분석과 달성 플랜이 나타납니다</div>');
+    set('gov-result','<div style="text-align:center;padding:20px;color:var(--t3);font-size:0.8125rem;">STEP 4에서 목표 주택 가격을 입력하면 자격 여부를 자동 진단합니다</div>');
   }
 }
 
