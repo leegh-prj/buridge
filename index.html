@@ -76,17 +76,9 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 /* ══ 히어로 ══ */
 .hero{
   background:var(--navy);
-  background-image:radial-gradient(circle at 20% 50%, rgba(28,82,176,.18) 0%, transparent 60%),
-                   radial-gradient(circle at 80% 20%, rgba(20,60,140,.12) 0%, transparent 50%);
   padding:52px 24px 44px;
   border-bottom:1px solid rgba(255,255,255,.05);
   position:relative;overflow:hidden;
-}
-/* 미세 도트 그리드 */
-.hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:radial-gradient(circle, rgba(80,130,220,.12) 1px, transparent 1px);
-  background-size:28px 28px;pointer-events:none;
 }
 .hero-in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;}
 @media(max-width:820px){.hero-in{grid-template-columns:1fr;gap:28px;}}
@@ -94,8 +86,8 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 .hero-left{}
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:7px;
-  font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:#638DB4;margin-bottom:16px;
+  font-size:.8rem;font-weight:700;
+  color:#8FA9C6;margin-bottom:16px;
 }
 .hero-eyebrow::before{content:'';width:20px;height:1px;background:#2A5080;}
 .hero h1{
@@ -107,12 +99,10 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 .hero-sub{font-size:.8rem;color:#748CA5;line-height:1.75;max-width:420px;margin-bottom:28px;}
 .cert-row{display:flex;gap:7px;flex-wrap:wrap;}
 .cert-tag{
-  font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:12px;
-  border:1px solid;
+  font-size:.8rem;font-weight:700;padding:6px 13px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.2);color:#D6E3F2;text-decoration:none;
 }
-.ct-ga{background:#0A1E08;border-color:#1A4A18;color:#50C040;}
-.ct-gi{background:#08101A;border-color:#1A3050;color:#4A90D0;}
-.ct-in{background:#150820;border-color:#3A1560;color:#A060D0;}
+.cert-tag:hover{border-color:rgba(255,255,255,.5);color:#fff;}
 
 /* 히어로 오른쪽 — 라이브 수치 패널 */
 .hero-panel{
@@ -120,7 +110,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
   border-radius:8px;padding:20px 22px;min-width:220px;
   backdrop-filter:blur(4px);
 }
-.hp-ttl{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#728CAB;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.hp-ttl{font-size:.8rem;font-weight:700;color:#8FA9C6;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
 .hp-ttl::after{content:'';flex:1;height:1px;background:rgba(50,90,160,.3);}
 .hp-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(40,80,140,.15);gap:12px;}
 .hp-row:last-child{border-bottom:none;}
@@ -135,7 +125,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
   padding:0 24px;height:34px;display:flex;align-items:center;gap:14px;overflow:hidden;
 }
 .ticker-label{
-  font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:.75rem;font-weight:800;
   color:#5E8EC0;white-space:nowrap;flex-shrink:0;
   border-right:1px solid rgba(40,80,140,.3);padding-right:14px;
 }
@@ -163,7 +153,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 /* ══ 섹션 헤더 ══ */
 .sh{display:flex;align-items:center;gap:10px;margin-bottom:16px;margin-top:36px;}
 .sh:first-child{margin-top:0;}
-.sh-title{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);}
+.sh-title{font-size:1rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);}
 .sh-sub{font-size:.75rem;color:var(--ink3);font-weight:400;}
 .sh::after{content:'';flex:1;height:1px;background:var(--rule);}
 
@@ -171,12 +161,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 .path-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:32px;}
 @media(max-width:640px){.path-strip{grid-template-columns:1fr;}}
 .path-card{background:var(--sf);padding:16px 18px;position:relative;}
-.path-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
-.pc-begin::before{background:#2A66D9;}
-.pc-mid::before{background:#0A6535;}
-.pc-adv::before{background:#8B4500;}
-.pc-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
-.pc-label.begin{color:#2A66D9;} .pc-label.mid{color:#0A6535;} .pc-label.adv{color:#8B4500;}
+.pc-label{font-size:.75rem;font-weight:800;color:var(--blue);margin-bottom:4px;font-variant-numeric:tabular-nums;}
 .pc-ttl{font-size:.82rem;font-weight:800;color:var(--ink);margin-bottom:3px;}
 .pc-links{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
 .pc-link{font-size:.75rem;color:var(--ink3);background:var(--paper);border:1px solid var(--rule);padding:1px 7px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:background .12s,color .12s;}
@@ -192,57 +177,20 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 /* ══ 카드 ══ */
 .card{
   background:var(--sf);border:1px solid var(--rule);border-radius:7px;
-  padding:18px 18px 52px;text-decoration:none;color:inherit;
-  display:block;position:relative;overflow:hidden;
+  padding:18px 18px 0;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
   transition:transform .14s,border-color .14s,box-shadow .14s;
 }
 .card:hover{
   transform:translateY(-2px);border-color:#B8C8E0;
   box-shadow:0 6px 20px rgba(20,50,100,.08);
 }
-/* 카테고리별 상단 컬러 스트라이프 */
-.card::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;}
-.card-ref::before{background:var(--blue-mid);}
-.card-learn::before{background:var(--ok);}
-.card-exam::before{background:var(--warn);}
-.card-map::before{background:var(--purple);}
-.card-live::before{background:#0A7A6A;}
-.card-news::before{background:#0A6535;}
-.card-adv::before{background:var(--amber);}
-.card-daily::before{background:#0A6E6E;}
-.card-regional::before{background:var(--purple);}
-
-.card-icon{
-  width:32px;height:32px;border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.9rem;margin-bottom:11px;flex-shrink:0;
-}
-.ci-ref{background:var(--blue-lt);}
-.ci-learn{background:var(--ok-lt);}
-.ci-exam{background:var(--warn-lt);}
-.ci-map{background:#EBE4FF;}
-.ci-live{background:#E0F5F2;}
-.ci-news{background:var(--ok-lt);}
-.ci-adv{background:var(--amber-lt);}
-.ci-regional{background:#EBE4FF;}
-
-.c-badge{
-  position:absolute;top:14px;right:14px;
-  font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-  padding:2px 7px;border-radius:3px;
-}
-.cb-ref{background:var(--blue-lt);color:var(--blue);}
-.cb-learn{background:var(--ok-lt);color:var(--ok);}
-.cb-exam{background:var(--warn-lt);color:var(--warn);}
-.cb-map{background:#EBE4FF;color:var(--purple);}
-.cb-live{background:#E0F5F2;color:#0A7A6A);}
-.cb-news{background:var(--ok-lt);color:var(--ok);}
-.cb-adv{background:var(--amber-lt);color:var(--amber);}
-
+.card-icon{width:26px;height:26px;color:var(--blue);margin-bottom:12px;display:block;}
+.c-kind{position:absolute;top:18px;right:18px;font-size:.75rem;font-weight:700;color:var(--ink3);}
 .c-title{font-size:.95rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:5px;}
-.c-desc{font-size:.75rem;color:var(--ink3);line-height:1.7;}
+.c-desc{font-size:.75rem;color:var(--ink3);line-height:1.7;margin-bottom:14px;}
 .c-footer{
-  position:absolute;bottom:0;left:0;right:0;
+  margin:14px -18px 0;margin-top:auto;
   padding:10px 18px;border-top:1px solid #EEF2F8;
   display:flex;align-items:center;justify-content:space-between;
 }
@@ -254,19 +202,19 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 /* 뉴스 카드 특별 스타일 (가로형) */
 .card-featured{
   background:var(--sf);border:1px solid var(--rule);border-radius:7px;
-  padding:20px 22px 58px;text-decoration:none;color:inherit;
-  display:block;position:relative;overflow:hidden;
+  padding:20px 22px 0;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
   transition:transform .14s,border-color .14s,box-shadow .14s;
   grid-column:span 2;
 }
 @media(max-width:600px){.card-featured{grid-column:span 1;}}
 .card-featured:hover{transform:translateY(-2px);border-color:#B8C8E0;box-shadow:0 6px 20px rgba(20,50,100,.08);}
-.card-featured::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:var(--ok);}
+.card-featured .c-footer{margin:16px -22px 0;}
 .feat-inner{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;}
 @media(max-width:520px){.feat-inner{grid-template-columns:1fr;}}
 .feat-left{}
 .feat-right{display:flex;flex-direction:column;gap:6px;min-width:130px;}
-.feat-stat{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:8px 11px;text-align:center;}
+.feat-stat{border-left:2px solid var(--rule);padding:4px 0 4px 12px;}
 .fs-val{font-size:1.05rem;font-weight:900;font-variant-numeric:tabular-nums;}
 .fs-lbl{font-size:.75rem;color:var(--ink3);margin-top:1px;}
 .fs-up{color:var(--ok);}
@@ -278,7 +226,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 .cov td{padding:8px 13px;border-bottom:1px solid var(--rule);color:var(--ink2);vertical-align:middle;}
 .cov tr:last-child td{border-bottom:none;}
 .cov tr:hover td{background:#FAFBFD;}
-.ml{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 6px;border-radius:2px;margin-right:3px;}
+.ml{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:3px;background:var(--paper);color:var(--ink2);border:1px solid var(--rule);}
 
 /* ══ 푸터 ══ */
 footer{
@@ -290,10 +238,24 @@ footer{
 .ft-link{font-size:.75rem;color:var(--ink3);text-decoration:none;}.ft-link:hover{color:var(--ink);}
 
 @media(max-width:600px){footer{flex-direction:column;text-align:center;}.ft-links{justify-content:center;}}
+/* 로드맵·레벨테스트 배너 */
+.promo{display:flex;align-items:center;gap:16px;border-radius:10px;padding:16px 20px;margin-bottom:12px;text-decoration:none;flex-wrap:wrap;border:1px solid var(--rule);background:var(--sf);color:var(--ink);}
+.promo:hover{border-color:#B8C8E0;}
+.promo.dark{background:var(--navy);border-color:var(--navy);color:#D0E4F8;}
+.promo-k{font-size:.75rem;font-weight:800;margin-bottom:3px;color:var(--blue);}
+.promo.dark .promo-k{color:#F5B83D;}
+.promo-t{font-size:1rem;font-weight:800;letter-spacing:-.02em;}
+.promo-s{font-size:.75rem;color:var(--ink3);margin-top:2px;}
+.promo.dark .promo-s{color:#8FA9C6;}
+.promo-b{font-weight:800;font-size:.8rem;padding:9px 16px;border-radius:8px;flex-shrink:0;background:var(--blue);color:#fff;}
+.lv-mark{display:flex;align-items:flex-end;gap:2px;flex-shrink:0;}
+.lv-mark i{display:block;width:7px;border-radius:1px;background:var(--rule);}
+.lv-mark i.on{background:var(--blue);}
 </style>
 <script src="font-size.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.3-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 17 9.5 5 9.5-5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 13.5h3v3h-3z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m6.5 15 4-4.5 3.5 3L20 6.5"/><path d="M15.5 6.5H20V11"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></symbol><symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="12" height="18" rx="1"/><path d="M16 9h4v12h-4"/><path d="M7.5 7h2M11 7h2M7.5 11h2M11 11h2M7.5 15h2M11 15h2"/><path d="M2.5 21h19"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h14v19l-2.3-1.6-2.4 1.6-2.3-1.6-2.3 1.6-2.4-1.6L5 21.5z"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5z"/><path d="M14 2.5v5h5"/><path d="M8.5 12.5h7M8.5 16h7"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m7.5 12 3 3 6-6.5"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.5-6.5 4 13 2.5-6.5h6"/></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5 3 6v14.5l6-2.5 6 2.5 6-2.5V3.5L15 6z"/><path d="M9 3.5V18M15 6v14.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.2-7-11.5a7 7 0 0 1 14 0c0 5.3-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.5"/></symbol></svg>
 
 <!-- ══ 헤더 ══ -->
 <header class="hd">
@@ -315,8 +277,7 @@ footer{
     </div>
   </a>
   <div class="hd-right">
-    <div class="live-pill"><div class="live-dot"></div>실시간 업데이트</div>
-    <button class="news-btn" type="button" data-news-open>📰 오늘의 뉴스 TOP 7</button>
+    <button class="news-btn" type="button" data-news-open>오늘의 뉴스 TOP 7</button>
     <span class="hd-date">2026.12.04 기준</span>
   </div>
 </header>
@@ -325,13 +286,13 @@ footer{
 <section class="hero">
   <div class="hero-in">
     <div class="hero-left">
-      <div class="hero-eyebrow">Your Bu<span style="color:#4A8FE0;font-style:normal;">RIDGE</span> to Real Estate · 2026</div>
+      <div class="hero-eyebrow">매일 아침 업데이트되는 부동산 공부</div>
       <h1>집으로 가는 다리,<br><em>부릿지</em>와 함께하세요</h1>
       <p class="hero-sub">부동산이 낯선 완전 초보부터 첫 집 마련 실전까지. 청약 가점 계산, 대출 한도 진단, 매일 업데이트되는 시장 동향 — 집을 사는 모든 여정을 부릿지가 안내합니다.</p>
       <div class="cert-row">
-        <span class="cert-tag ct-ga">청약 가이드</span>
-        <span class="cert-tag ct-gi">내집마련 플래너</span>
-        <span class="cert-tag ct-in">일일학습 223강</span>
+        <a class="cert-tag" href="./부동산_청약가이드_2026.html">청약 가이드</a>
+        <a class="cert-tag" href="./부동산_내집마련플래너_2026.html">내집마련 플래너</a>
+        <a class="cert-tag" href="./부동산_일일학습_2026.html">일일학습 223강</a>
       </div>
     </div>
     <div class="hero-panel">
@@ -363,7 +324,7 @@ footer{
 
 <!-- ══ 뉴스 티커 ══ -->
 <div class="ticker">
-  <span class="ticker-label">Latest</span>
+  <span class="ticker-label">오늘</span>
   <div class="ticker-items">
     <span class="ticker-item"><b>서울</b> 11월 5주 매매 <span class="dn">-0.01%</span> · 하락 전환 · 94주 연속 상승 끝</span>
     <span class="ticker-item"><b>강남</b> 송파 <span class="dn">-0.57%</span> · 강남 -0.35% · 서초 -0.28% · 강남3구 13주 동반 하락</span>
@@ -393,31 +354,31 @@ footer{
 
   <!-- ── 추천 학습 경로 ── -->
   <div class="sh"><span class="sh-title">추천 학습 경로</span></div>
-  <a class="roadmap-banner" href="./부동산_학습로드맵_2026.html" style="display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#0C2040,#13305A);border-radius:12px;padding:16px 20px;margin-bottom:12px;text-decoration:none;color:#D0E4F8;flex-wrap:wrap;">
+  <a class="promo dark roadmap-banner" href="./부동산_학습로드맵_2026.html">
     <div style="display:flex;gap:3px;align-items:flex-end;flex-shrink:0;" aria-hidden="true">
       <span style="width:10px;height:22px;background:#F5B83D;border-radius:2px;"></span><span style="width:10px;height:34px;background:#F5B83D;border-radius:2px;"></span><span style="width:10px;height:46px;background:#2A4A78;border-radius:2px;"></span>
     </div>
     <div style="flex:1;min-width:200px;">
-      <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;color:#F5B83D;margin-bottom:3px;">🆕 학습 로드맵 · 15층 빌딩 올리기</div>
-      <div style="font-size:1rem;font-weight:800;letter-spacing:-.02em;">1층 기초부터 15층 펜트하우스까지, 순서대로 배우기</div>
-      <div style="font-size:.75rem;color:#7F9CBC;margin-top:2px;" id="rmBannerSub">130개 강의 · 퀴즈를 맞히면 창문에 불이 켜지고, 준공검사를 통과하면 다음 층이 열립니다</div>
+      <div class="promo-k">학습 로드맵 · 15층 빌딩 올리기</div>
+      <div class="promo-t">1층 기초부터 15층 펜트하우스까지, 순서대로 배우기</div>
+      <div class="promo-s" id="rmBannerSub">130개 강의 · 퀴즈를 맞히면 창문에 불이 켜지고, 준공검사를 통과하면 다음 층이 열립니다</div>
     </div>
-    <span style="background:#2563EB;color:#fff;font-weight:800;font-size:.8rem;padding:9px 16px;border-radius:8px;flex-shrink:0;" id="rmBannerBtn">시작하기 →</span>
+    <span class="promo-b" id="rmBannerBtn">시작하기 →</span>
   </a>
   <script>try{var rm=JSON.parse(localStorage.getItem('buridge-roadmap-v1'));if(rm&&rm.done){var n=Object.keys(rm.done).length,fl=Object.keys(rm.floors||{}).length;if(n||fl){document.getElementById('rmBannerSub').textContent='내 진도: 완료 '+n+'개 호실 · '+fl+'개 층 준공 · 연면적 '+(rm.area||0)+'㎡';document.getElementById('rmBannerBtn').textContent='이어서 학습 →';}}}catch(e){}</script>
-  <a class="level-banner" href="./부동산_레벨테스트_2026.html" style="display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#FFF1C2,#FFD9C8);border-radius:12px;padding:14px 20px;margin-bottom:12px;text-decoration:none;color:#4A2A18;flex-wrap:wrap;">
-    <span style="font-size:1.8rem;flex-shrink:0;" aria-hidden="true">🌱→🏙️</span>
+  <a class="promo level-banner" href="./부동산_레벨테스트_2026.html">
+    <span class="lv-mark" aria-hidden="true"><i class="on" style="height:8px"></i><i class="on" style="height:12px"></i><i class="on" style="height:16px"></i><i class="on" style="height:20px"></i><i class="on" style="height:24px"></i><i class="on" style="height:28px"></i><i class="on" style="height:32px"></i><i class="" style="height:36px"></i><i class="" style="height:40px"></i><i class="" style="height:44px"></i><i class="" style="height:48px"></i></span>
     <div style="flex:1;min-width:200px;">
-      <div style="font-size:.75rem;font-weight:800;letter-spacing:.1em;color:#C2410C;margin-bottom:2px;">🆕 부동산 레벨테스트 · Lv.0~10</div>
-      <div style="font-size:1rem;font-weight:800;letter-spacing:-.02em;">나의 부동산 레벨은? 15문제로 확인하고 친구와 비교하기</div>
-      <div style="font-size:.75rem;color:#7A4A2A;margin-top:2px;" id="lvBannerSub">빈 땅의 부린이부터 도시를 설계하는 마스터까지 · 결과 카드 이미지 저장·공유</div>
+      <div class="promo-k">부동산 레벨테스트 · Lv.0~10</div>
+      <div class="promo-t">나의 부동산 레벨은? 15문제로 확인하고 친구와 비교하기</div>
+      <div class="promo-s" id="lvBannerSub">빈 땅의 부린이부터 도시를 설계하는 마스터까지 · 결과 카드 이미지 저장·공유</div>
     </div>
-    <span style="background:#C2410C;color:#fff;font-weight:800;font-size:.8rem;padding:9px 16px;border-radius:8px;flex-shrink:0;">테스트 시작 →</span>
+    <span class="promo-b">테스트 시작 →</span>
   </a>
   <script>try{var lv=JSON.parse(localStorage.getItem('buridge-level-v1'));if(lv&&lv.lv>=0)document.getElementById('lvBannerSub').textContent='내 최근 결과: Lv.'+lv.lv+' ('+lv.correct+'/'+lv.total+') · 다시 해서 레벨을 올려 보세요';}catch(e){}</script>
   <div class="path-strip">
     <div class="path-card pc-begin">
-      <div class="pc-label begin">입문 · Beginner</div>
+      <div class="pc-label">01 입문</div>
       <div class="pc-ttl">부동산 첫걸음</div>
       <div style="font-size:.75rem;color:var(--ink3);margin:3px 0 7px;">용어·개념 이해 → 기본 계산 → 입문 시험</div>
       <div class="pc-links">
@@ -427,7 +388,7 @@ footer{
       </div>
     </div>
     <div class="path-card pc-mid">
-      <div class="pc-label mid">중급 · Intermediate</div>
+      <div class="pc-label">02 중급</div>
       <div class="pc-ttl">시장 분석 + 규제 이해</div>
       <div style="font-size:.75rem;color:var(--ink3);margin:3px 0 7px;">지역 분석 → 규제 지도 → 글로벌 지표 → 중급 시험</div>
       <div class="pc-links">
@@ -438,7 +399,7 @@ footer{
       </div>
     </div>
     <div class="path-card pc-adv">
-      <div class="pc-label adv">심화 · Advanced</div>
+      <div class="pc-label">03 심화</div>
       <div class="pc-ttl">감정평가 + 투자 분석</div>
       <div style="font-size:.75rem;color:var(--ink3);margin:3px 0 7px;">심화 개념 → 계산기 실전 → 최신 동향 → 전문가 시험</div>
       <div class="pc-links">
@@ -450,12 +411,12 @@ footer{
   </div>
 
   <!-- ── 핵심 학습 (4열) ── -->
-  <div class="sh"><span class="sh-title">핵심 학습 모듈</span></div>
+  <div class="sh"><span class="sh-title">학습 메뉴</span></div>
   <div class="grid-4">
 
-    <a class="card card-ref" href="./부동산_백서_2026.html">
-      <div class="c-badge cb-ref">Reference</div>
-      <div class="card-icon ci-ref">📋</div>
+    <a class="card" href="./부동산_백서_2026.html">
+      <div class="c-kind">자료</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-book"/></svg>
       <div class="c-title">부동산 백서</div>
       <div class="c-desc">서울·경기 시장 분석, 정책 타임라인, 감정평가사·공인중개사·투자분석사 자격증 핵심 이론, 법령·세제 완전 정리.</div>
       <div class="c-footer">
@@ -464,9 +425,9 @@ footer{
       </div>
     </a>
 
-    <a class="card card-learn" href="./부동산_개념학습_2026.html">
-      <div class="c-badge cb-learn">Learning</div>
-      <div class="card-icon ci-learn">📖</div>
+    <a class="card" href="./부동산_개념학습_2026.html">
+      <div class="c-kind">기초</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-bulb"/></svg>
       <div class="c-title">개념 학습</div>
       <div class="c-desc">핵심 개념 해설, LTV·DSR·Cap Rate 등 6종 계산기, 5가지 비교분석표, 60개 용어사전.</div>
       <div class="c-footer">
@@ -475,9 +436,9 @@ footer{
       </div>
     </a>
 
-    <a class="card card-adv" href="./부동산_심화학습_2026.html">
-      <div class="c-badge cb-adv">Advanced</div>
-      <div class="card-icon ci-adv">⚗️</div>
+    <a class="card" href="./부동산_심화학습_2026.html">
+      <div class="c-kind">심화</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-layers"/></svg>
       <div class="c-title">심화 학습</div>
       <div class="c-desc">감정평가 3방식 완전 풀이, 재건축 분담금 시뮬레이터, Cap Rate·DSCR·레버리지 계산기, 양도세 자동계산, 경매 권리분석.</div>
       <div class="c-footer">
@@ -486,9 +447,9 @@ footer{
       </div>
     </a>
 
-    <a class="card card-daily" href="./부동산_일일학습_2026.html">
-      <div class="c-badge" style="background:var(--teal-lt);color:var(--teal);">Daily</div>
-      <div class="card-icon" style="background:var(--teal-lt);color:var(--teal);">📅</div>
+    <a class="card" href="./부동산_일일학습_2026.html">
+      <div class="c-kind">매일</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
       <div class="c-title">일일 학습</div>
       <div class="c-desc">매일 새 강의가 등장합니다. 223강까지 공개 + 그날 시장 이슈 강의 + 스트릭 추적 + 퀴즈 + 월간 캘린더.</div>
       <div class="c-footer">
@@ -497,9 +458,9 @@ footer{
       </div>
     </a>
 
-    <a class="card" style="--card-accent:#0A6E42;" href="./부동산_경제분석_2026.html">
-      <div class="c-badge" style="background:#E4F3EC;color:#0A6E42;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">Macro</div>
-      <div class="card-icon" style="background:#E4F3EC;">📊</div>
+    <a class="card" href="./부동산_경제분석_2026.html">
+      <div class="c-kind">경제</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-trend"/></svg>
       <div class="c-title">거시경제 × 부동산</div>
       <div class="c-desc">금리·환율·물가·GDP·M2·가계부채 — 경제 지표가 부동산을 어떻게 움직이는지. 시나리오 시뮬레이터 + 상관관계 요약표.</div>
       <div class="c-footer">
@@ -508,9 +469,9 @@ footer{
       </div>
     </a>
 
-    <a class="card" style="--card-accent:#7C3AED;" href="./부동산_내집마련플래너_2026.html">
-      <div class="c-badge" style="background:#EDE9FE;color:#7C3AED;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">Planner</div>
-      <div class="card-icon" style="background:#EDE9FE;">🏡</div>
+    <a class="card" href="./부동산_내집마련플래너_2026.html">
+      <div class="c-kind">계산기</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-home"/></svg>
       <div class="c-title">내 집 마련 플래너</div>
       <div class="c-desc">내 소득·저축 입력 → 지금 살 수 있는 집 가격·지역 즉시 계산. 목표 주택 설정하면 부족 자금·달성 기간·월 저축 플랜 자동 역산. LTV/DSR/취득세 2026 기준 반영.</div>
       <div class="c-footer">
@@ -519,9 +480,9 @@ footer{
       </div>
     </a>
 
-    <a class="card" style="--card-accent:#0B6E3A;" href="./부동산_청약가이드_2026.html">
-      <div class="c-badge" style="background:#E8FAF0;color:#0B6E3A;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">청약</div>
-      <div class="card-icon" style="background:#E8FAF0;">🏢</div>
+    <a class="card" href="./부동산_청약가이드_2026.html">
+      <div class="c-kind">청약</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-building"/></svg>
       <div class="c-title">청약 완전 정복</div>
       <div class="c-desc">실시간 가점 계산기로 내 점수 즉시 확인. 청약공고문 읽는 법, 특별공급 6종 자격 진단, 지역별 당첨 가능 점수, 가점별 맞춤 전략까지 청약에 관한 모든 것.</div>
       <div class="c-footer">
@@ -530,9 +491,9 @@ footer{
       </div>
     </a>
 
-    <a class="card" style="--card-accent:#B45309;" href="./부동산_세금가이드_2026.html">
-      <div class="c-badge" style="background:#FEF3C7;color:#B45309;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">🆕 세금</div>
-      <div class="card-icon" style="background:#FEF3C7;">🧾</div>
+    <a class="card" href="./부동산_세금가이드_2026.html">
+      <div class="c-kind">세금</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-receipt"/></svg>
       <div class="c-title">세금 가이드</div>
       <div class="c-desc">취득세·양도세 자동 계산기, 보유세(재산세·종부세) 안내, 절세 전략 6가지. 2026년 8월 세제개편안(종부세·양도세 전면 개편) 완전 반영.</div>
       <div class="c-footer">
@@ -541,9 +502,9 @@ footer{
       </div>
     </a>
 
-    <a class="card" style="--card-accent:#1A4A9A;" href="./부동산_정책모음_2026.html">
-      <div class="c-badge" style="background:#EBF1FF;color:#1A4A9A;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">🆕 정책</div>
-      <div class="card-icon" style="background:#EBF1FF;">📜</div>
+    <a class="card" href="./부동산_정책모음_2026.html">
+      <div class="c-kind">정책</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-file"/></svg>
       <div class="c-title">부동산 정책 모음</div>
       <div class="c-desc">대출 한도·규제지역·토허구역·세제개편안·공급 대책을 한곳에. 정책별 상태와 일정(D-day), 대책 뒤 집값·거래량이 어떻게 움직였는지 타임라인 분석까지.</div>
       <div class="c-footer">
@@ -552,9 +513,9 @@ footer{
       </div>
     </a>
 
-    <a class="card" style="--card-accent:#0E7490;" href="./부동산_해외분석_2026.html">
-      <div class="c-badge" style="background:#E0F4F8;color:#0E7490;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">🆕 Global</div>
-      <div class="card-icon" style="background:#E0F4F8;">🌏</div>
+    <a class="card" href="./부동산_해외분석_2026.html">
+      <div class="c-kind">해외</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-globe"/></svg>
       <div class="c-title">해외 부동산 분석</div>
       <div class="c-desc">미국·중국·일본·영국·유럽·캐나다·호주·홍콩·싱가포르의 최신 집값과 기준금리를 한눈에 비교. 나라별 주요 뉴스와 한국 시장과의 연결고리까지.</div>
       <div class="c-footer">
@@ -563,9 +524,9 @@ footer{
       </div>
     </a>
 
-    <a class="card card-exam" href="./부동산_시험_2026.html">
-      <div class="c-badge cb-exam">Exam</div>
-      <div class="card-icon ci-exam">✏️</div>
+    <a class="card" href="./부동산_시험_2026.html">
+      <div class="c-kind">시험</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-check"/></svg>
       <div class="c-title">시험 센터</div>
       <div class="c-desc">입문~전문가 10단계 모의고사 102문항. 2026년 최신 기준 반영. 상세 해설과 점수 분석 제공.</div>
       <div class="c-footer">
@@ -577,7 +538,7 @@ footer{
   </div>
 
   <!-- ── 분석 도구 + 최신 정보 ── -->
-  <div class="sh"><span class="sh-title">분석 도구 &amp; 최신 정보</span></div>
+  <div class="sh"><span class="sh-title">시장 동향과 분석 도구</span></div>
   <div class="grid-2" style="margin-bottom:12px;">
 
     <!-- 최신 동향 — featured 카드 -->
@@ -585,7 +546,7 @@ footer{
       <div class="feat-inner">
         <div class="feat-left">
           <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;">
-            <span style="font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);background:var(--ok-lt);padding:2px 7px;border-radius:3px;">최신 뉴스</span>
+            <span style="font-size:.75rem;font-weight:800;color:var(--blue);">최신 동향</span>
             <span style="font-size:.75rem;color:var(--ink3);">2026.12.04 기준</span>
           </div>
           <div class="c-title" style="font-size:1rem;margin-bottom:7px;">최신 시장 동향</div>
@@ -613,9 +574,9 @@ footer{
     </a>
 
     <!-- 글로벌 지표 -->
-    <a class="card card-live" href="./부동산_글로벌지표.html">
-      <div class="c-badge" style="background:#E0F5F2;color:#0A7A6A;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">Live</div>
-      <div class="card-icon ci-live">📡</div>
+    <a class="card" href="./부동산_글로벌지표.html">
+      <div class="c-kind">지표</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-pulse"/></svg>
       <div class="c-title">글로벌 지표 트래커</div>
       <div class="c-desc">M1·M2·Fed 금리·CPI·USD/KRW·금·WTI·미 국채 — 매일 자동 갱신. 각 지표의 부동산 영향 메커니즘 해설.</div>
       <div class="c-footer">
@@ -629,9 +590,9 @@ footer{
   <!-- ── 지도 도구 (3열) ── -->
   <div class="grid-3">
 
-    <a class="card card-regional" href="./부동산_지도분석_2026.html">
-      <div class="c-badge cb-map">지도 분석</div>
-      <div class="card-icon ci-regional">🗺️</div>
+    <a class="card" href="./부동산_지도분석_2026.html">
+      <div class="c-kind">지도</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-map"/></svg>
       <div class="c-title">지역별 지도 분석</div>
       <div class="c-desc">서울 25개 구 + 수도권 광역 인터랙티브 지도. 84㎡ 매매가·등급·전세가율·트렌드를 클릭 한 번으로 조회.</div>
       <div class="c-footer">
@@ -640,9 +601,9 @@ footer{
       </div>
     </a>
 
-    <a class="card card-map" href="./부동산_규제지도_2026.html">
-      <div class="c-badge cb-map">규제 지도</div>
-      <div class="card-icon ci-map">📌</div>
+    <a class="card" href="./부동산_규제지도_2026.html">
+      <div class="c-kind">지도</div>
+      <svg class="card-icon" aria-hidden="true"><use href="#i-pin"/></svg>
       <div class="c-title">규제지역 지도</div>
       <div class="c-desc">서울 25구 전체 토허제 · 투기과열지구 · 분양가상한제 인터랙티브 지도. 10·15 대책 기준 최신 규제 레이어.</div>
       <div class="c-footer">
@@ -653,10 +614,10 @@ footer{
 
     <!-- 커버리지 요약 카드 (클릭 없음) -->
     <div class="card" style="cursor:default;padding:18px;">
-      <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;">콘텐츠 커버리지</div>
+      <div style="font-size:.9rem;font-weight:800;color:var(--ink);margin-bottom:12px;">한눈에 보는 부릿지</div>
       <div style="display:flex;flex-direction:column;gap:6px;">
         <div style="display:flex;justify-content:space-between;font-size:.75rem;padding:4px 0;border-bottom:1px solid var(--rule);">
-          <span style="color:var(--ink2);">학습 모듈</span><span style="font-weight:700;color:var(--ink);">9개</span>
+          <span style="color:var(--ink2);">학습 로드맵</span><span style="font-weight:700;color:var(--ink);">15층 · 130강</span>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:.75rem;padding:4px 0;border-bottom:1px solid var(--rule);">
           <span style="color:var(--ink2);">시험 문항</span><span style="font-weight:700;color:var(--ink);">102문항</span>
@@ -671,7 +632,7 @@ footer{
           <span style="color:var(--ink2);">자격증 대비</span><span style="font-weight:700;color:var(--ink);">3종</span>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:.75rem;padding:4px 0;">
-          <span style="color:var(--ink2);">데이터 기준</span><span style="font-weight:700;color:var(--ok);">2026년 7월</span>
+          <span style="color:var(--ink2);">업데이트</span><span style="font-weight:700;color:var(--ink);">매일 아침</span>
         </div>
       </div>
     </div>
@@ -679,7 +640,7 @@ footer{
   </div>
 
   <!-- ── 커버리지 테이블 ── -->
-  <div class="sh" style="margin-top:36px;"><span class="sh-title">전체 커버리지</span></div>
+  <div class="sh" style="margin-top:36px;"><span class="sh-title">주제별로 찾기</span></div>
   <div class="cov-wrap">
     <table class="cov">
       <thead>
@@ -693,52 +654,52 @@ footer{
         <tr>
           <td><strong>시장 분석</strong></td>
           <td>서울·경기 매매·전세 지수, 지역별 아파트 가격, 거래량·미분양</td>
-          <td><span class="ml" style="background:var(--blue-lt);color:var(--blue);">백서</span><span class="ml" style="background:#F3EEFF;color:var(--purple);">지도분석</span></td>
+          <td><span class="ml">백서</span><span class="ml">지도분석</span></td>
         </tr>
         <tr>
           <td><strong>대출 규제</strong></td>
           <td>LTV·DSR·스트레스 DSR (3%하한), 10·15 대책, 정책대출</td>
-          <td><span class="ml" style="background:var(--blue-lt);color:var(--blue);">백서</span><span class="ml" style="background:var(--ok-lt);color:var(--ok);">학습</span><span class="ml" style="background:var(--amber-lt);color:var(--amber);">심화</span><span class="ml" style="background:var(--warn-lt);color:var(--warn);">시험</span></td>
+          <td><span class="ml">백서</span><span class="ml">학습</span><span class="ml">심화</span><span class="ml">시험</span></td>
         </tr>
         <tr>
           <td><strong>세제</strong></td>
           <td>취득세·재산세·종부세·양도세·임대소득세 완전 세율표 + 자동계산기</td>
-          <td><span class="ml" style="background:var(--blue-lt);color:var(--blue);">백서</span><span class="ml" style="background:var(--amber-lt);color:var(--amber);">심화</span><span class="ml" style="background:var(--warn-lt);color:var(--warn);">시험</span></td>
+          <td><span class="ml">백서</span><span class="ml">심화</span><span class="ml">시험</span></td>
         </tr>
         <tr>
           <td><strong>감정평가</strong></td>
           <td>원가방식·수익방식·비교방식 3방식 완전 풀이 + 원가 자동계산기</td>
-          <td><span class="ml" style="background:var(--amber-lt);color:var(--amber);">심화</span><span class="ml" style="background:var(--warn-lt);color:var(--warn);">시험</span></td>
+          <td><span class="ml">심화</span><span class="ml">시험</span></td>
         </tr>
         <tr>
           <td><strong>재건축·재개발</strong></td>
           <td>비례율·권리가액·분담금 계산기, 절차 7단계, 초과이익환수제</td>
-          <td><span class="ml" style="background:var(--blue-lt);color:var(--blue);">백서</span><span class="ml" style="background:var(--amber-lt);color:var(--amber);">심화</span></td>
+          <td><span class="ml">백서</span><span class="ml">심화</span></td>
         </tr>
         <tr>
           <td><strong>투자 분석</strong></td>
           <td>NOI·Cap Rate·DSCR·레버리지 ROE·IRR — 종합 계산기 포함</td>
-          <td><span class="ml" style="background:var(--amber-lt);color:var(--amber);">심화</span></td>
+          <td><span class="ml">심화</span></td>
         </tr>
         <tr>
           <td><strong>경매·권리분석</strong></td>
           <td>말소기준권리, 배당 순위, 임차인 대항력·확정일자, 낙찰가 전략</td>
-          <td><span class="ml" style="background:var(--amber-lt);color:var(--amber);">심화</span></td>
+          <td><span class="ml">심화</span></td>
         </tr>
         <tr>
           <td><strong>규제 지도</strong></td>
           <td>서울 전 자치구 토허제·투기과열·분양가상한제 레이어 지도</td>
-          <td><span class="ml" style="background:#EBE4FF;color:var(--purple);">규제지도</span></td>
+          <td><span class="ml">규제지도</span></td>
         </tr>
         <tr>
           <td><strong>글로벌 지표</strong></td>
           <td>M1·M2, Fed·한은 금리, CPI, USD/KRW, 금·WTI·미 국채 — 실시간 자동갱신</td>
-          <td><span class="ml" style="background:#E0F5F2;color:#0A7A6A;">Live</span></td>
+          <td><span class="ml">지표</span></td>
         </tr>
         <tr>
           <td><strong>최신 동향</strong></td>
           <td>주간 가격지수, 정책 변화 브리핑, PF 리스크, 3기 신도시 진행 상황</td>
-          <td><span class="ml" style="background:var(--ok-lt);color:var(--ok);">뉴스</span></td>
+          <td><span class="ml">뉴스</span></td>
         </tr>
       </tbody>
     </table>
@@ -747,7 +708,7 @@ footer{
 </main>
 
 <footer>
-  <p class="ft-copy">© 2026 부릿지 BuRIDGE — 학습 목적으로 제공되며 투자 자문이 아닙니다.<br>Your Bridge to Real Estate · KB부동산 · 국토부 실거래가 · 한국부동산원 기준.</p>
+  <p class="ft-copy">© 2026 부릿지 BuRIDGE — 학습 목적으로 제공되며 투자 자문이 아닙니다.<br>KB부동산 · 국토부 실거래가 · 한국부동산원 기준.</p>
   <div class="ft-links">
     <a class="ft-link" href="./부동산_백서_2026.html">백서</a>
     <a class="ft-link" href="./부동산_심화학습_2026.html">심화</a>
