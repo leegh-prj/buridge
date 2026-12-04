@@ -53,7 +53,7 @@ for (const m of trends.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
 // 4) 홈·OG 이미지
 const home = read('index.html');
 ok(home.includes(`<span class="hd-date">${dotted} 기준</span>`), '홈 hd-date가 오늘이 아님');
-ok(home.includes(`일일학습 ${maxNum}강</a>`), `홈 cert-tag가 ${maxNum}강이 아님`);
+ok(home.includes(`일일학습 ${maxNum}강</span>`), `홈 cert-tag가 ${maxNum}강이 아님`);
 ok(read('og-image.svg').includes(`일일학습 ${maxNum}강`), `og-image가 ${maxNum}강이 아님`);
 
 // 5) 흔한 사실 오류 방지
