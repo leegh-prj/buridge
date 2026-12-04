@@ -12,7 +12,7 @@
     white: ['#F6F4F0', '#D9D4CB', '#FDFCFA']
   };
   var GOLD = '#C9A45C', INK = '#1E2B44', SAGE = '#93AE90', SAGE2 = '#78967A';
-  var I = 'c0';
+  var I = 'c0', NIGHT = false;
   function u(s) { return 'url(#' + I + s + ')'; }
   function R(x, y, w, h, f, ex) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (ex || '') + '/>'; }
   function P(d, f, ex) { return '<path d="' + d + '" fill="' + (f || 'none') + '"' + (ex || '') + '/>'; }
@@ -27,7 +27,7 @@
   }
   // 창 격자: 유리(반사) 또는 불 켜진 창, 시드로 고정
   function win(x, y, cols, rows, w, h, gx, gy, seed, rate, frame) {
-    var o = '', s = seed || 7; rate = rate == null ? .2 : rate;
+    var o = '', s = seed || 7; rate = (rate == null ? .2 : rate) + (NIGHT ? .3 : 0);
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
       s = (s * 9301 + 49297) % 233280;
       var X = x + i * (w + gx), Y = y + j * (h + gy);
@@ -221,12 +221,15 @@
     });
     return o;
   }
-  var BACK = backdrop(), uid = 0;
-  function building(key) {
-    var s = SKY[key] || ['#E6EAF1', '#F6F8FB'];
+  var BACK = backdrop(), BACK_N = BACK.replace(/fill="#1E2B44"/g, 'fill="#9FB4D6"'), uid = 0;
+  // night=true: 어두운 테마용 밤 장면(남색 하늘·달빛·불 켜진 창 더 많이)
+  function building(key, night) {
+    NIGHT = !!night;
+    var s = NIGHT ? ['#0F1D36', '#1E3358'] : SKY[key] || ['#E6EAF1', '#F6F8FB'];
     I = 'ca' + (++uid);
     var defs = '<defs>' + lg(I + 'k', 0, 1, [[0, s[0]], [1, s[1]]]) +
-      lg(I + 'g', 1, 1, [[0, '#7F9CC0'], [.42, '#B7CBE1'], [.48, '#E3ECF5'], [.56, '#B4C8DF'], [1, '#8EA9C9']]) +
+      (NIGHT ? lg(I + 'g', 1, 1, [[0, '#2B4166'], [.45, '#3C5680'], [.5, '#5A76A0'], [.56, '#3A547E'], [1, '#2A3F63']])
+        : lg(I + 'g', 1, 1, [[0, '#7F9CC0'], [.42, '#B7CBE1'], [.48, '#E3ECF5'], [.56, '#B4C8DF'], [1, '#8EA9C9']])) +
       lg(I + 'l', 0, 1, [[0, '#FFE7B2'], [1, '#EFB45A']]) +
       lg(I + 'f', 1, 0, [[0, '#fff', .16], [.6, '#fff', 0], [1, '#000', .08]]) +
       lg(I + 'm', 1, 0, [[0, '#E9EEF4'], [.45, '#B9C6D6'], [1, '#7F90A8']]) +
@@ -234,8 +237,9 @@
       '<radialGradient id="' + I + 's"><stop offset="0" stop-color="#22324F" stop-opacity=".2"/><stop offset="1" stop-color="#22324F" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="' + I + 'u"><stop offset="0" stop-color="#FFF6E0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6E0" stop-opacity="0"/></radialGradient></defs>';
     return '<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMax meet" style="overflow:visible" role="img" aria-hidden="true">' + defs +
-      R(-420, -200, 1160, 304, u('k')) + C(258, 26, 46, u('u')) + BACK +
-      R(-420, 104, 1160, 40, '#EAE5DC') + R(-420, 104, 1160, 1, '#D6CEC0') + (B[key] ? B[key]() : '') + '</svg>';
+      R(-420, -200, 1160, 304, u('k')) + (NIGHT ? C(258, 26, 40, u('u'), ' opacity=".35"') + C(258, 26, 7, '#FFF3C4', ' opacity=".9"') + C(261, 24, 6, '#16294A') : C(258, 26, 46, u('u'))) + (NIGHT ? BACK_N : BACK) +
+      R(-420, 104, 1160, 40, NIGHT ? '#18263F' : '#EAE5DC') + R(-420, 104, 1160, 1, NIGHT ? '#2B3D5E' : '#D6CEC0') + (B[key] ? B[key]() : '') +
+      (NIGHT ? R(-420, -200, 1160, 344, '#0A1530', ' opacity=".18" pointer-events="none"') : '') + '</svg>';
   }
 
   // ── 밤 도시: 창문 수가 lit보다 많게 건물을 세우고, 앞에서부터 lit개만 불을 켬
@@ -276,12 +280,29 @@
   function mount(root) {
     if (!document.getElementById('city-art-css')) {
       var st = document.createElement('style'); st.id = 'city-art-css';
-      st.textContent = '.city-band{height:120px;overflow:hidden;border-radius:14px;border:1px solid rgba(30,43,68,.1);margin:0 0 20px;background:#F4F6F9}.city-band svg{width:100%;height:100%;display:block}@media(max-width:600px){.city-band{height:100px;border-radius:12px}}';
+      st.textContent = '.city-band{height:120px;overflow:hidden;border-radius:14px;border:1px solid rgba(120,135,160,.22);margin:0 0 20px;background:#F4F6F9}.city-band svg{width:100%;height:100%;display:block}@media(max-width:600px){.city-band{height:100px;border-radius:12px}}';
       document.head.appendChild(st);
     }
-    (root || document).querySelectorAll('[data-city]').forEach(function (el) { if (!el.firstChild) el.innerHTML = building(el.getAttribute('data-city')); });
+    var night = isDark();
+    (root || document).querySelectorAll('[data-city]').forEach(function (el) {
+      if (el.firstChild && el.getAttribute('data-night') === String(night)) return;
+      el.innerHTML = building(el.getAttribute('data-city'), night); el.setAttribute('data-night', String(night));
+    });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(); }); else mount();
+  // 페이지 배경 밝기로 어두운 테마 판단 — 페이지마다 테마 방식이 달라서 실제 색을 봄
+  function isDark() {
+    var c = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);
+    if (!c || (c.length > 3 && +c[3] === 0)) c = getComputedStyle(document.documentElement).backgroundColor.match(/[\d.]+/g);
+    if (!c || (c.length > 3 && +c[3] === 0)) return false;
+    return (.299 * c[0] + .587 * c[1] + .114 * c[2]) < 110;
+  }
+  function watch() {
+    mount();
+    var t, mo = new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { mount(); }, 450); });
+    [document.documentElement, document.body].forEach(function (n) { mo.observe(n, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] }); });
+    if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', function () { setTimeout(mount, 450); }); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 
   window.CityArt = { building: building, skyline: skyline, mount: mount };
 })();
