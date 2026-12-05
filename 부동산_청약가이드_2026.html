@@ -930,6 +930,55 @@ footer a{color:var(--accent);text-decoration:none;}
   </div>
 </div>
 
+<!-- ══ 분양가 읽는 법 ══ -->
+<div class="card" id="price-read">
+  <div class="sec-title"><span class="chip" style="background:var(--gold);color:#1A0A00;white-space:nowrap;">분양</span> 평당 분양가를 내 집 가격으로 바꾸는 법</div>
+  <div class="info-box">기사는 분양가를 <b>"3.3㎡당 ○○만 원"</b>(평당 가격)으로 씁니다. 실제로 내는 돈은 <b>평당 가격 × 공급면적 평수</b>입니다. 공급면적은 전용면적에 계단·복도 같은 주거공용면적을 더한 넓이로, 전용 84㎡는 보통 110㎡ 안팎(약 33~35평)입니다. 정확한 값은 입주자모집공고의 주택형별 표에 나옵니다.</div>
+
+  <div style="background:var(--gold-lt);border:1px solid var(--gold-bd);border-radius:10px;padding:14px 16px;margin:14px 0;">
+    <div style="font-size:0.75rem;font-weight:800;color:var(--gold);margin-bottom:8px;">실제 사례 — 디에이치 반포124 (2026.12.4 분양가 확정)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;font-size:0.8125rem;line-height:1.5;">
+      <div><span style="color:var(--t3);">확정 분양가</span><br><b style="font-size:1rem;">3.3㎡당 9,768만 원</b></div>
+      <div><span style="color:var(--t3);">종전 최고(상한제 단지)</span><br><b>래미안 트리니원 8,484만 원</b> · 15.1% 높음</div>
+      <div><span style="color:var(--t3);">규모</span><br><b>총 5,007가구</b> · 일반분양 1,801가구</div>
+      <div><span style="color:var(--t3);">전용 84㎡ 예상가</span><br><b>33억 원 안팎</b>(언론 추정)</div>
+    </div>
+    <div style="font-size:0.75rem;color:var(--t2);margin-top:8px;">출처: 아시아경제·뉴스핌·뉴스1 12.4. 입주자모집공고는 17일 예정(아시아경제). 자세한 해설은 <a href="부동산_일일학습_2026.html?lesson=224" style="color:var(--accent);font-weight:700;">224강</a>.</div>
+  </div>
+
+  <div class="calc-grid" style="margin-bottom:12px;">
+    <div class="field">
+      <label>3.3㎡당 분양가 (만원)</label>
+      <input type="number" id="pp-ppy" placeholder="예: 9768" oninput="calcPP()" style="background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:0.875rem;color:var(--t1);width:100%;outline:none;">
+      <div class="fhint">기사·공고문의 "3.3㎡당" 금액</div>
+    </div>
+    <div class="field">
+      <label>공급면적 (㎡)</label>
+      <input type="number" id="pp-area" placeholder="예: 112" oninput="calcPP()" style="background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:0.875rem;color:var(--t1);width:100%;outline:none;">
+      <div class="fhint">모집공고 주택형별 표의 공급면적(전용 아님)</div>
+    </div>
+  </div>
+  <label style="display:flex;align-items:center;gap:6px;font-size:0.8125rem;cursor:pointer;margin-bottom:12px;">
+    <input type="checkbox" id="pp-reg" onchange="calcPP()" checked style="width:16px;height:16px;accent-color:var(--accent);">
+    수도권·규제지역 주택 (주택담보대출 한도 6억·4억·2억 적용)
+  </label>
+  <div id="pp-result" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px;" id="pp-sum"></div>
+    <div class="regnote" id="pp-note"></div>
+    <button type="button" onclick="ppToFund()" style="margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:0.8125rem;font-weight:700;cursor:pointer;">이 분양가로 아래 자금 일정 계산하기</button>
+  </div>
+
+  <div style="margin-top:18px;font-size:0.875rem;font-weight:800;">"이번 달 ○만 가구 분양"은 예정 물량입니다</div>
+  <div style="overflow-x:auto;margin-top:8px;">
+  <table style="width:100%;border-collapse:collapse;font-size:0.8125rem;">
+    <tr style="background:var(--surface2);"><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border);">구분</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--border);">단지</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--border);">가구</th></tr>
+    <tr><td style="padding:8px;border-bottom:1px solid var(--border);">11월 계획</td><td style="text-align:right;padding:8px;white-space:nowrap;border-bottom:1px solid var(--border);">60개</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--border);">4만4,358</td></tr>
+    <tr><td style="padding:8px;border-bottom:1px solid var(--border);">11월 실제 분양</td><td style="text-align:right;padding:8px;white-space:nowrap;border-bottom:1px solid var(--border);">41개</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--border);"><b>2만4,859 (56%)</b></td></tr>
+    <tr><td style="padding:8px;">12월 예정</td><td style="text-align:right;padding:8px;white-space:nowrap;">30개</td><td style="text-align:right;padding:8px;">2만3,223 (일반분양 1만4,422)</td></tr>
+  </table></div>
+  <div style="font-size:0.8125rem;color:var(--t2);line-height:1.7;margin-top:8px;">11월에는 계획 물량의 <b>56%</b>만 실제로 분양됐습니다. 분양가 심의·인허가·시장 분위기로 일정이 자주 밀리므로, 월간 예정 기사로 후보를 고르고 → 주간 분양 캘린더로 접수 날짜를 확인하고 → 청약홈 입주자모집공고로 최종 확인하세요. 전체 가구 수에는 조합원 몫도 들어가니 <b>일반분양</b> 물량을 따로 보세요.<br><span style="font-size:0.75rem;color:var(--t3);">출처: 직방 집계(해치저널 12.1). 해설은 <a href="부동산_일일학습_2026.html?lesson=225" style="color:var(--accent);font-weight:700;">225강</a>.</span></div>
+</div>
+
 <!-- ══ 자금 납부 시뮬레이터 ══ -->
 <div class="card">
   <div class="sec-title"><span class="chip" style="background:var(--green);">자금</span> 청약 자금 납부 시뮬레이터 — 언제 얼마가 필요한가</div>
@@ -1172,6 +1221,26 @@ function acqTaxCalc(priceMan, first){
   return tax;
 }
 
+/* ─── 분양가 읽는 법: 평당가 → 총액 ─── */
+function calcPP(){
+  var ppy=+document.getElementById('pp-ppy').value||0, area=+document.getElementById('pp-area').value||0;
+  var box=document.getElementById('pp-result');
+  if(!ppy||!area){box.style.display='none';return;}
+  var py=area/3.3058, total=Math.round(ppy*py), dep=Math.round(total*0.1);
+  var reg=document.getElementById('pp-reg').checked, cap=reg?(total<=150000?60000:total<=250000?40000:20000):0;
+  var cell=function(l,v,c){return '<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;"><div style="font-size:0.75rem;color:var(--t3);">'+l+'</div><div style="font-size:1rem;font-weight:800;color:'+(c||'var(--t1)')+';">'+v+'</div></div>';};
+  document.getElementById('pp-sum').innerHTML=cell('공급면적 평수',py.toFixed(1)+'평')+cell('분양가(대략)',fmtW(total),'var(--accent)')+cell('계약금 10%라면',fmtW(dep))+
+    (reg?cell('주담대 한도 상한',fmtW(cap))+cell('그 외 필요한 돈',fmtW(Math.max(0,total-cap)),'var(--red)'):'');
+  document.getElementById('pp-note').innerHTML='* 분양가 = 3.3㎡당 가격 × (공급면적 ÷ 3.3058). 실제 금액은 층·향·주택형별로 다르니 모집공고 표를 확인하세요. 계약금 비율도 단지마다 다릅니다.'+
+    (reg?'<br>* 수도권·규제지역 주택담보대출 한도는 집값 15억 이하 6억, 25억 이하 4억, 25억 초과 2억 원이 상한입니다(10·15 대책). 실제 한도는 LTV·DSR에 따라 더 줄 수 있습니다.':'');
+  box.style.display='block';
+}
+function ppToFund(){
+  var ppy=+document.getElementById('pp-ppy').value||0, area=+document.getElementById('pp-area').value||0;
+  if(!ppy||!area)return;
+  var el=document.getElementById('sale-price'); el.value=Math.round(ppy*area/3.3058); calcFund();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+}
 function calcFund(){
   const sp = parseInt(document.getElementById('sale-price').value)||0;
   const op = parseInt(document.getElementById('option-cost').value)||0;
