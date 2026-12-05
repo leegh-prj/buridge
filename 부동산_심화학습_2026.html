@@ -299,8 +299,8 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
           <b>조건:</b> 사례가 6억 원, 사정보정 1.05 (급매), 시점수정 1.08 (8% 상승), 지역요인 1.00, 개별요인 0.95 (대상이 열세)<br>
           <div class="ex-step">
             <b>비준가액:</b> 6억 × 1.05 × 1.08 × 1.00 × 0.95<br>
-            = 6억 × 1.07946<br>
-            <div class="ex-ans">비준가액 ≈ 6억 4,770만 원</div>
+            = 6억 × 1.0773<br>
+            <div class="ex-ans">비준가액 ≈ 6억 4,638만 원</div>
           </div>
         </div>
         <div class="warn-box"><b>시험 포인트:</b> 사정보정은 사례가 정상거래가 아닌 경우(급매·강제매각) 보정. 사정보정은 "정상가/사례가"이므로 급매(사례가 낮음) = 1보다 큰 값. 시점수정은 지수 비율.</div>
@@ -447,22 +447,22 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
         <div class="cc-desc">재건축으로 조합원이 얻는 이익이 1인당 8,000만 원(2024년 개정 기준)을 초과하면 초과분에 대해 누진세율로 부담금을 부과합니다.</div>
         <div class="formula-box">
           <b>재건축 초과이익 = 준공 후 주택가액 − (개시 시점 가액 + 정상 주택가격상승분 + 개발비용)</b>
-          <span class="formula">부담금 = (초과이익 − 8,000만) × 세율</span>
+          <span class="formula">부담금 = 8,000만 초과분에 구간별 세율을 차례로 적용 (누진)</span>
           <b>세율 (2024년 개정):</b>
-          <span class="formula">~8,000만: 0% | 8,000~1.3억: 10% | 1.3~1.8억: 20% | 1.8~2.3억: 30% | 2.3억↑: 50%</span>
+          <span class="formula">~8,000만: 0% | 8,000만~1.3억: 10% | 1.3~1.8억: 20% | 1.8~2.3억: 30% | 2.3~2.8억: 40% | 2.8억↑: 50%</span>
         </div>
         <div class="example-box">
           <div class="ex-ttl">예제</div>
           조합원 1인당 초과이익이 2억 원인 경우<br>
           <div class="ex-step">
-            1억 2,000만(8천~1.3억 구간) × 10% = 1,200만<br>
+            8,000만(면제 구간) × 0% = 0<br>
+            5,000만(8,000만~1.3억 구간) × 10% = 500만<br>
             5,000만(1.3~1.8억 구간) × 20% = 1,000만<br>
-            5,000만(1.8~2.3억 구간) × 30% = 1,500만<br>
-            8,000만(면제)<br>
-            <div class="ex-ans">부담금 = 3,700만 원</div>
+            2,000만(1.8~2억, 30% 구간) × 30% = 600만<br>
+            <div class="ex-ans">부담금 = 2,100만 원 (장기보유 감면 전)</div>
           </div>
         </div>
-        <div class="warn-box"><b>면제 조건:</b> 1인당 초과이익 8,000만 원 이하, 조합 창립총회 전 사망, 소유 기간 20년 이상 1세대1주택 등. 재건축 투자 시 반드시 사전 시뮬레이션 필요.</div>
+        <div class="warn-box"><b>면제·감면:</b> 1인당 초과이익 8,000만 원 이하면 면제. 1세대1주택 장기보유자는 보유 기간에 따라 최대 70% 감면(181강). 재건축 투자 시 반드시 사전 시뮬레이션 필요.</div>
       </div>
     </div>
 
@@ -587,9 +587,11 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
           자산 10억, NOI 4,000만 (Cap Rate 4%)<br>
           <b>무차입:</b> ROE = 4,000만 ÷ 10억 = <b>4.0%</b><br>
           <b>LTV 60%, 이율 4.5%, 30년:</b><br>
-          ADS ≈ 2,190만 / NOI−ADS = 1,810만<br>
-          자기자본 4억 → ROE = 1,810÷4억 = <b>4.5%</b>
-          <div class="ex-ans">대출금리 < Cap Rate → 레버리지 긍정적</div>
+          대출 6억, 원리금균등 → ADS ≈ 3,648만 (월 약 304만)<br>
+          DSCR = 4,000만 ÷ 3,648만 ≈ <b>1.10</b> → 1.2 기준 <b>미달</b><br>
+          NOI−ADS = 352만 → 자기자본 4억 ROE = 352만÷4억 ≈ <b>0.9%</b><br>
+          <span style="font-size:.85em;">원리금 중 첫해 원금 약 968만은 대출을 줄이는 몫이라 손실은 아니지만, 손에 남는 현금은 무차입보다 적습니다.</span>
+          <div class="ex-ans">대출금리 4.5% > Cap Rate 4% → 역레버리지 (ROE 4.0% → 0.9%)</div>
         </div>
         <div class="warn-box"><b>역레버리지:</b> 대출 이율 > Cap Rate인 경우 차입 시 ROE 오히려 하락. 2024~2026년 고금리 시대에 수익형 부동산 투자 수익 악화 원인.</div>
       </div>
@@ -720,19 +722,22 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
       </div>
       <div class="cc-body">
         <div class="formula-box">
-          <b>종부세 = (공시가격 합산 × 공정시장가액비율 − 기본공제) × 세율</b>
-          <span class="formula">과세표준 = 공시가격 합산 × 공정시장가액비율(60%) − 공제액</span>
-          <b>공제액:</b> 1세대 1주택 12억 / 일반 9억 / 법인 0원<br><br>
+          <b>종부세 = (공시가격 합산 − 기본공제) × 공정시장가액비율 × 세율</b>
+          <span class="formula">과세표준 = (공시가격 합산 − 공제액) × 공정시장가액비율(60%)</span>
+          <b>공제액 (2026년분):</b> 1세대 1주택 12억 / 일반 9억 / 법인 0원<br>
+          <span style="font-size:.85em;">2027년분부터 1주택 실거주 14억·비거주 12억(2026.12 국회 통과, 세금가이드 참고)</span><br><br>
           <b>세율 (주택, 2026):</b>
           <span class="formula">~3억: 0.5% | 3~6억: 0.7% | 6~12억: 1.0% | 12~25억: 1.3% | 25~50억: 1.5% | 50~94억: 2.0% | 94억↑: 2.7%</span>
         </div>
         <div class="example-box">
           <div class="ex-ttl">1세대 1주택 예제</div>
-          공시가격 20억 원, 공정시장가액비율 60%<br>
-          <b>과세표준:</b> 20억 × 0.6 − 12억 = 0억 → <b>비과세</b><br><br>
+          공시가격 20억 원, 공정시장가액비율 60% (2026년분, 공제 12억)<br>
+          <b>과세표준:</b> (20억 − 12억) × 0.6 = <b>4.8억</b><br>
+          <b>산출세액:</b> 3억×0.5% + 1.8억×0.7% = 150만+126만 = <b>276만 원</b><br><br>
           공시가격 30억 원<br>
-          <b>과세표준:</b> 30억 × 0.6 − 12억 = <b>6억</b><br>
-          <b>산출세액:</b> 3억×0.5% + 3억×0.7% = 150만+210만 = <b>360만 원</b>
+          <b>과세표준:</b> (30억 − 12억) × 0.6 = <b>10.8억</b><br>
+          <b>산출세액:</b> 3억×0.5% + 3억×0.7% + 4.8억×1.0% = 150만+210만+480만 = <b>840만 원</b><br>
+          <span style="font-size:.85em;">재산세 중복분 공제·고령자/장기보유 세액공제·세부담 상한 적용 전 금액. 공시가 12억 이하 1주택은 종부세 없음.</span>
         </div>
       </div>
     </div>
@@ -963,8 +968,8 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
     </div>
     <div class="fc">
       <div class="fc-name">세제 · 종부세 과표</div>
-      <code class="fc-formula">과표 = 공시가 합산 × 60% − 공제(9억/12억)</code>
-      <div class="fc-note">1세대1주택 12억 공제. 공정시장가액비율 60% (2024~)</div>
+      <code class="fc-formula">과표 = (공시가 합산 − 공제 9억/12억) × 60%</code>
+      <div class="fc-note">공제를 먼저 빼고 비율을 곱함. 1세대1주택 12억 공제(2027년분부터 실거주 14억·비거주 12억). 공정시장가액비율 60%</div>
     </div>
     <div class="fc">
       <div class="fc-name">세제 · 장기보유특별공제 (1세대1주택)</div>
@@ -1062,7 +1067,8 @@ function calcRB(){
     if(over<=5000*1e4) ehf=over*0.1;
     else if(over<=1e8) ehf=5000*1e4*0.1+(over-5000*1e4)*0.2;
     else if(over<=1.5e8) ehf=5000*1e4*0.1+5000*1e4*0.2+(over-1e8)*0.3;
-    else ehf=5000*1e4*0.1+5000*1e4*0.2+5000*1e4*0.3+(over-1.5e8)*0.5;
+    else if(over<=2e8) ehf=5000*1e4*0.1+5000*1e4*0.2+5000*1e4*0.3+(over-1.5e8)*0.4;
+    else ehf=5000*1e4*0.1+5000*1e4*0.2+5000*1e4*0.3+5000*1e4*0.4+(over-2e8)*0.5;
   }
   document.getElementById('rb_r1').textContent=(ratio*100).toFixed(1)+'%';
   document.getElementById('rb_r2').textContent=fmtE(equity);
