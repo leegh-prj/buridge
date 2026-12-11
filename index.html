@@ -110,6 +110,15 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 }
 .hero h1 em{font-style:normal;color:#4A8FE0;}
 .hero-sub{font-size:.8rem;color:#748CA5;line-height:1.75;max-width:420px;margin-bottom:28px;}
+.hero-search{display:flex;align-items:center;gap:10px;width:100%;max-width:440px;height:52px;padding:0 14px 0 16px;border-radius:14px;border:1.5px solid rgba(201,164,92,.55);background:rgba(255,255,255,.06);color:#9FB3CB;font-family:inherit;font-size:.92rem;font-weight:600;text-align:left;cursor:text;transition:border-color .2s,background .2s;}
+.hero-search:hover,.hero-search:focus-visible{border-color:#C9A45C;background:rgba(255,255,255,.1);outline:none;}
+.hero-search svg{flex:none;width:20px;height:20px;stroke:#E8C77E;}
+.hero-search span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hero-search kbd{flex:none;font-family:inherit;font-size:.75rem;font-weight:700;color:#C9D6E6;border:1px solid rgba(201,214,230,.35);border-radius:6px;padding:3px 7px;}
+.hero-qs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 24px;font-size:.75rem;color:#6F8BAE;}
+.hero-qs button{border:1px solid rgba(159,179,203,.3);background:none;color:#C9D6E6;border-radius:999px;font-family:inherit;font-size:.75rem;font-weight:600;padding:6px 11px;cursor:pointer;}
+.hero-qs button:hover{border-color:#C9A45C;color:#fff;}
+@media(max-width:520px){.hero-search kbd{display:none;}}
 .cert-row{display:flex;gap:7px;flex-wrap:wrap;}
 .cert-tag{
   font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:12px;
@@ -303,6 +312,7 @@ footer{
 @media(max-width:600px){footer{flex-direction:column;text-align:center;}.ft-links{justify-content:center;}}
 </style>
 <script src="font-size.js"></script>
+<script src="search.js"></script>
 </head>
 <body>
 
@@ -340,6 +350,17 @@ footer{
       <div class="hero-eyebrow">Your Bu<span style="color:#4A8FE0;font-style:normal;">RIDGE</span> to Real Estate · 2026</div>
       <h1>집으로 가는 다리,<br><em>부릿지</em>와 함께하세요</h1>
       <p class="hero-sub">부동산이 낯선 완전 초보부터 첫 집 마련 실전까지. 청약 가점 계산, 대출 한도 진단, 매일 업데이트되는 시장 동향 — 집을 사는 모든 여정을 부릿지가 안내합니다.</p>
+      <button class="hero-search" type="button" onclick="window.BuridgeSearch&&BuridgeSearch.open()" aria-label="부릿지 전체 검색">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <span>강의·용어·정책·뉴스를 한 번에 검색</span><kbd>/</kbd>
+      </button>
+      <div class="hero-qs">자주 찾는 말
+        <button type="button" onclick="BuridgeSearch.open('DSR')">DSR</button>
+        <button type="button" onclick="BuridgeSearch.open('전세가율')">전세가율</button>
+        <button type="button" onclick="BuridgeSearch.open('청약 가점')">청약 가점</button>
+        <button type="button" onclick="BuridgeSearch.open('토지거래허가')">토지거래허가</button>
+        <button type="button" onclick="BuridgeSearch.open('양도세')">양도세</button>
+      </div>
       <div class="cert-row">
         <span class="cert-tag ct-ga">청약 가이드</span>
         <span class="cert-tag ct-gi">내집마련 플래너</span>
@@ -413,7 +434,7 @@ footer{
     <div style="flex:1;min-width:200px;">
       <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;color:#F5B83D;margin-bottom:3px;">학습 로드맵 · 15층 빌딩 올리기</div>
       <div style="font-size:1rem;font-weight:800;letter-spacing:-.02em;">1층 기초부터 15층 펜트하우스까지, 순서대로 배우기</div>
-      <div style="font-size:.75rem;color:#7F9CBC;margin-top:2px;" id="rmBannerSub">143개 강의 · 퀴즈를 맞히면 창문에 불이 켜지고, 준공검사를 통과하면 다음 층이 열립니다</div>
+      <div style="font-size:.75rem;color:#7F9CBC;margin-top:2px;" id="rmBannerSub">145개 강의 · 퀴즈를 맞히면 창문에 불이 켜지고, 준공검사를 통과하면 다음 층이 열립니다</div>
     </div>
     <span style="background:#2563EB;color:#fff;font-weight:800;font-size:.8rem;padding:9px 16px;border-radius:8px;flex-shrink:0;" id="rmBannerBtn">시작하기 →</span>
   </a>
@@ -580,9 +601,9 @@ footer{
       <div class="c-badge cb-exam">시험</div>
       <div class="c-art" data-b="exam"></div>
       <div class="c-title">시험 센터</div>
-      <div class="c-desc">입문~전문가 10단계 모의고사 107문항. 2026년 최신 기준 반영. 상세 해설과 점수 분석 제공.</div>
+      <div class="c-desc">입문~전문가 10단계 모의고사 109문항. 2026년 최신 기준 반영. 상세 해설과 점수 분석 제공.</div>
       <div class="c-footer">
-        <div class="c-tags"><span class="tag">10단계</span><span class="tag">107문항</span><span class="tag">점수분석</span></div>
+        <div class="c-tags"><span class="tag">10단계</span><span class="tag">109문항</span><span class="tag">점수분석</span></div>
         <span class="c-arrow">→</span>
       </div>
     </a>
@@ -673,7 +694,7 @@ footer{
           <span style="color:var(--ink2);">학습 모듈</span><span style="font-weight:700;color:var(--ink);">9개</span>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:.75rem;padding:4px 0;border-bottom:1px solid var(--rule);">
-          <span style="color:var(--ink2);">시험 문항</span><span style="font-weight:700;color:var(--ink);">107문항</span>
+          <span style="color:var(--ink2);">시험 문항</span><span style="font-weight:700;color:var(--ink);">109문항</span>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:.75rem;padding:4px 0;border-bottom:1px solid var(--rule);">
           <span style="color:var(--ink2);">계산기 종류</span><span style="font-weight:700;color:var(--ink);">12종 이상</span>

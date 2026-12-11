@@ -150,6 +150,7 @@ tr:nth-child(even) td{background:var(--sf2);}
 .gi.act{background:var(--accent);border-color:var(--accent);color:#fff;}
 .glist{display:flex;flex-direction:column;gap:6px;}
 .gitem{background:var(--sf);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;display:none;}
+.gitem.hit{outline:3px solid #C9A45C;outline-offset:2px;}
 .gitem.show{display:block;}
 .gt{font-size:.86rem;font-weight:800;color:var(--ink);margin-bottom:2px;letter-spacing:-.01em;}
 .gc{font-size:.75rem;color:var(--ink3);margin-bottom:5px;}
@@ -158,6 +159,7 @@ tr:nth-child(even) td{background:var(--sf2);}
 .g-count{font-size:.75rem;color:var(--ink3);margin-bottom:10px;}
 </style>
 <script src="font-size.js"></script>
+<script src="search.js"></script>
 </head>
 <body>
 <div class="app">
@@ -830,6 +832,8 @@ var GLOSS=[
   {t:'일반분양',c:'청약',d:'재건축·재개발 단지에서 조합원 몫을 빼고 청약으로 일반인에게 공급하는 물량. "○만 가구 분양" 기사의 전체 가구 수와 구분해서 봐야 합니다.',e:'12월 예정 2만3,223가구 중 일반분양 1만4,422가구 (225강)'},
   {t:'임대소득세',c:'세금',d:'연 임대수입 2천만 원 이하: 분리과세(14%). 2천만 초과: 종합과세.'},
   {t:'임대차 3법',c:'임대차',d:'2020.7 시행. 계약갱신청구권·전월세상한제·전월세신고제 3가지 묶음.'},
+  {t:'입주율',c:'공급',d:'입주 기간이 끝난 단지에서 실제로 잔금을 내고 들어간 가구의 비율. 못 들어간 이유(잔금대출 미확보·기존 주택 매각 지연 등)도 함께 발표.',e:'2026년 11월 전국 61.7% — 미입주 사유 1위 잔금대출 미확보 39.3%'},
+  {t:'입주전망지수',c:'공급',d:'주택산업연구원이 주택사업자에게 다음 달 입주 여건을 물어 만드는 지수. 100보다 높으면 긍정, 100 이하면 부정 응답이 더 많다는 뜻.',e:'2026년 12월 전국 75.3 — 전월보다 10포인트 내려 7개월 만에 최저'},
   {t:'재개발',c:'재건축',d:'열악 주거지역 전체를 기반시설과 함께 정비. 토지 강제수용 가능.'},
   {t:'재건축',c:'재건축',d:'노후 아파트·연립 단지를 철거 후 재건축. 토지 수용 없음. 안전진단 필수.'},
   {t:'재건축초과이익환수',c:'재건축',d:'조합원 1인당 초과이익이 8,000만 원을 넘으면 넘는 부분에 10~50% 누진 부과(2024.3 개정법, 5,000만 원 구간).'},
@@ -890,6 +894,18 @@ function updateGCnt(){
 }
 
 buildGloss();
+
+/* 검색에서 ?term=용어 로 들어오면 용어사전 탭을 열고 그 용어로 이동 */
+(function(){
+  var t=null;try{t=new URLSearchParams(location.search).get('term');}catch(e){}
+  if(!t)return;
+  showTab('용어',document.querySelectorAll('.tab')[3]);
+  var hit=[].slice.call(document.querySelectorAll('.gitem')).filter(function(d){return d.dataset.t===t;})[0];
+  if(!hit)return;
+  hit.classList.add('hit');
+  setTimeout(function(){hit.scrollIntoView({block:'center'});},60);
+  setTimeout(function(){hit.classList.remove('hit');},4000);
+})();
 </script>
 <script src="city-art.js"></script>
 </body>

@@ -1,6 +1,6 @@
 # 부릿지 데일리 자동 업데이트 — 매일 06:15·07:45·08:30 KST 시작 (GitHub 서버에서 실행, PC 꺼져 있어도 됨)
 # - Claude가 .claude/daily-update.md 절차대로 5개 파일을 수정
-# - 이 워크플로가 verify.mjs로 검증하고, 통과할 때만 커밋·push → Vercel 자동 배포
+# - 이 워크플로가 verify.mjs로 검증하고, 사이트 검색 색인(search-index.js)을 다시 만든 뒤 커밋·push → Vercel 자동 배포
 # - 필요한 시크릿: CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`으로 발급)
 name: Daily update
 
@@ -95,7 +95,8 @@ jobs:
           DAY: ${{ steps.day.outputs.day }}
         run: |
           node .claude/scripts/verify.mjs "$DAY"
-          FILES="index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js"
+          node .claude/scripts/build_search_index.mjs # 새 강의·뉴스를 사이트 검색에 반영
+          FILES="index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js search-index.js"
           OTHER=$(git status --porcelain -- . $(for f in $FILES; do printf ":(exclude)%s " "$f"; done))
           if [ -n "$OTHER" ]; then echo "5개 파일 외 변경이 있어 push하지 않습니다:"; echo "$OTHER"; exit 1; fi
           git config user.name "leegh911-1848"
