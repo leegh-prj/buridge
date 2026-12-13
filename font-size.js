@@ -33,9 +33,9 @@
 
   var CSS = [
     '.bfs{position:fixed;left:14px;bottom:calc(' + (14 + bottom) + 'px + env(safe-area-inset-bottom,0px));z-index:40;font-family:Pretendard Variable,Pretendard,-apple-system,system-ui,Apple SD Gothic Neo,Malgun Gothic,sans-serif;}',
-    '.bfs-btn{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 12px;border-radius:22px;border:2px solid #F5B83D;background:#0C2040;color:#fff;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(12,32,64,.3);cursor:pointer;letter-spacing:-.02em;}',
-    '.bfs-btn .g1{font-size:13px;opacity:.8}.bfs-btn .g2{font-size:19px;color:#F5B83D;margin-left:-3px}',
-    '.bfs-btn .t{font-size:13px;font-weight:700;color:#D0E0F0}',
+    '.bfs-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 13px 0 11px;border-radius:20px;border:1px solid rgba(30,43,68,.16);background:rgba(255,255,255,.94);color:#1E2B44;font-size:14px;font-weight:800;box-shadow:0 2px 8px rgba(12,32,64,.12);cursor:pointer;letter-spacing:-.02em;backdrop-filter:blur(6px);}',
+    '.bfs-btn .g1{font-size:12px;opacity:.6}.bfs-btn .g2{font-size:17px;color:#A8843E;margin-left:-3px}',
+    '.bfs-btn .t{font-size:13px;font-weight:700;color:#46607C}',
     '.bfs-btn:focus-visible{outline:3px solid #6AA0F0;outline-offset:2px}',
     '.bfs-panel{position:absolute;left:0;bottom:54px;width:min(300px,calc(100vw - 28px));background:#fff;color:#1A2E44;border:1px solid #D8E0EC;border-radius:16px;padding:14px;box-shadow:0 12px 32px rgba(12,32,64,.25);display:none}',
     '.bfs.open .bfs-panel{display:block}',

@@ -28,8 +28,8 @@
   function isCho(s) { return /^[ㄱ-ㅎ]+$/.test(s); }
 
   var CSS = [
-    '.bsr-btn{position:fixed;right:14px;bottom:calc(' + (14 + bottom) + 'px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 13px;border-radius:22px;border:2px solid #C9A45C;background:#0C2040;color:#fff;font:800 15px/1 Pretendard Variable,Pretendard,-apple-system,system-ui,Apple SD Gothic Neo,Malgun Gothic,sans-serif;letter-spacing:-.02em;box-shadow:0 4px 14px rgba(12,32,64,.3);cursor:pointer}',
-    '.bsr-btn svg{width:18px;height:18px;stroke:#E8C77E}',
+    '.bsr-btn{position:fixed;right:14px;bottom:calc(' + (14 + bottom) + 'px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:20px;border:1px solid rgba(30,43,68,.16);background:rgba(255,255,255,.94);color:#1E2B44;backdrop-filter:blur(6px);font:800 14px/1 Pretendard Variable,Pretendard,-apple-system,system-ui,Apple SD Gothic Neo,Malgun Gothic,sans-serif;letter-spacing:-.02em;box-shadow:0 2px 8px rgba(12,32,64,.12);cursor:pointer}',
+    '.bsr-btn svg{width:17px;height:17px;stroke:#A8843E}',
     '.bsr-btn:focus-visible{outline:3px solid #6AA0F0;outline-offset:2px}',
     '.bsr{position:fixed;inset:0;z-index:10001;display:none;background:rgba(6,14,28,.5);padding:7vh 16px 16px;font-family:Pretendard Variable,Pretendard,-apple-system,system-ui,Apple SD Gothic Neo,Malgun Gothic,sans-serif;letter-spacing:-.01em}',
     '.bsr.open{display:block}',

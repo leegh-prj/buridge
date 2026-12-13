@@ -310,6 +310,51 @@ footer{
 .ft-link{font-size:.75rem;color:var(--ink3);text-decoration:none;}.ft-link:hover{color:var(--ink);}
 
 @media(max-width:600px){footer{flex-direction:column;text-align:center;}.ft-links{justify-content:center;}}
+
+/* ══ 정돈 (2026-12-13) — 색·장식 줄이고 시선이 한 곳씩 가도록. 데일리가 고치는 마크업은 그대로 두고 모양만 바꿈 ══ */
+/* 헤더: 초록 깜빡임 대신 차분한 표시 */
+.live-pill{color:#9FB3CB;background:none;border-color:rgba(255,255,255,.12);}
+.live-dot{background:#5FBF8A;animation:none;}
+/* 히어로: 강조는 제목·검색창 두 가지만 */
+.cert-row{display:none;}
+.hero-sub{margin-bottom:24px;}
+.hero-qs{margin:12px 0 0;}
+.hero-qs button{border-color:rgba(159,179,203,.22);color:#AFC0D4;}
+.city-cap{background:none;border:none;padding:0;margin-top:22px;color:#7F96B2;}
+.city-cap i{box-shadow:none;}
+.hero-panel{background:rgba(8,16,30,.55);border-color:rgba(120,150,190,.18);border-radius:12px;}
+.hp-ttl{letter-spacing:.04em;}
+.hp-val{color:#E7EDF6;font-weight:800;}
+.hp-val small{color:#8FA5BF;opacity:1!important;font-weight:600;}
+.hv-up,.hv-dn,.hv-nt{color:#E7EDF6;}
+.hp-row .hv-dn{color:#FF9A8A;}
+.ticker{background:#0D1A30;}
+.ticker-label{color:#7F96B2;letter-spacing:.04em;}
+.ticker-item b{color:#9FB3CB;}
+.ticker-item .up,.ticker-item .dn{color:#E7EDF6;}
+/* 본문: 카드마다 붙은 배지·태그·색 띠를 걷어냄 */
+.main{padding-top:44px;}
+.sh{margin-top:52px;margin-bottom:18px;}
+.sh-title{letter-spacing:.04em;font-size:.8rem;color:var(--ink2);}
+.update-bar{border-left-width:1px;border-radius:10px;}
+.path-card::before{display:none;}
+.pc-label.begin,.pc-label.mid,.pc-label.adv{color:var(--ink3);letter-spacing:.04em;}
+.pc-link{border-radius:999px;}
+.level-banner{background:var(--sf)!important;border:1px solid var(--rule);color:var(--ink)!important;}
+.level-banner div[style*="C2410C"]{color:var(--ink3)!important;letter-spacing:.04em!important;}
+.level-banner div[style*="7A4A2A"]{color:var(--ink3)!important;}
+.level-banner span[style*="C2410C"]{background:none!important;color:var(--ink)!important;border:1px solid var(--rule);}
+.card,.card-featured{border-radius:12px;}
+.c-badge{display:none;}
+.c-footer .c-tags{display:none;}
+.c-footer{justify-content:flex-end;border-top:none;padding-top:0;}
+.c-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.c-arrow{font-size:.85rem;}
+.feat-stat{border-radius:8px;text-align:left;}
+.fs-val{color:var(--ink)!important;}
+.cov .ml{background:none!important;color:var(--ink3)!important;border:1px solid var(--rule);}
+.card-featured span[style*="--ok-lt"]{color:var(--ink2)!important;background:var(--paper)!important;letter-spacing:.04em!important;}
+.city-cap{position:relative;z-index:1;text-shadow:0 1px 8px #0B1830,0 0 2px #0B1830;}
 </style>
 <script src="font-size.js"></script>
 <script src="search.js"></script>
