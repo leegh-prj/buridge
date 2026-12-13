@@ -1,7 +1,6 @@
 /* 부릿지 도시 — 메뉴마다 하나씩 있는 건물 일러스트와 밤 도시 스카이라인.
    CityArt.building(key)        → 건물 SVG 문자열 (320×120, 좌우로 하늘·원경이 이어져 카드 폭에 맞게 채워짐)
    CityArt.skyline(el, lit)     → el 안에 밤 도시를 그림. 불 켜진 창 수 = lit
-   CityArt.skyline(el, lit, {day:true}) → 밝은 배경용 낮 도시(옅은 건물, 불 켜진 창만 금색)
    건축 입면도 느낌: 앞면·옆면·지붕 3면 음영, 유리 반사, 원경 실루엣, 차분한 색. */
 (function () {
   // 차분한 건축 재료 팔레트 [앞면, 옆면, 윗면]
@@ -109,6 +108,21 @@
       return o + R(156, 72, 36, 22, u('l')) + L('M168 72 V94 M180 72 V94', '#fff', .8, ' opacity=".7"') + R(154, 94, 40, 2, '#2E3A4F') +
         R(131, 82, 11, 22, '#2E3A4F') + C(139.5, 93, .9, GOLD) + C(160, 58, 3.5, u('g')) +
         R(94, 98, 22, 6, SAGE2, ' rx="3"') + R(204, 98, 26, 6, SAGE2, ' rx="3"') + tree(98, 1.2) + cypress(226, .9);
+    },
+    // 다리 — 홈 (부릿지: 도시에서 내 집으로 건너가는 현수교)
+    bridge: function () {
+      var o = shadow(78, 34) + box(56, 66, 20, 38, 6, M.slate) + win(59, 71, 3, 5, 3.4, 4.2, 2.2, 2.6, 5, .25) +
+        box(76, 50, 22, 54, 7, M.navy) + curtain(79, 54, 16, 46, 3, 7) + box(98, 76, 14, 28, 5, M.stone2) + win(100, 80, 2, 3, 3.6, 4, 2.4, 2.8, 8, .3) +
+        R(108, 97, 108, 7, '#C9D7E4') + L('M114 100 h14 M140 101.5 h18 M172 100 h16 M196 101.5 h12', '#fff', .8, ' opacity=".8"') +
+        R(106, 86, 112, 3.6, '#E9E1D2') + R(106, 89.6, 112, 1.6, '#C7B99F');
+      var cab = 'M106 84 Q120 72 134 48 Q162 92 190 48 Q204 72 218 84';
+      for (var x = 140; x <= 184; x += 5.5) { var t = (x - 134) / 56, y = (1 - t) * (1 - t) * 48 + 2 * (1 - t) * t * 92 + t * t * 48; o += L('M' + x + ' ' + y.toFixed(1) + ' V86', INK, .5, ' opacity=".35"'); }
+      o += L(cab, INK, 1.3, ' opacity=".6" stroke-linejoin="round"');
+      [134, 190].forEach(function (px) {
+        o += R(px - 3, 46, 6, 58, '#F4EFE5') + R(px + 1.4, 46, 1.6, 58, '#000', ' opacity=".08"') + R(px - 4, 60, 8, 2, '#D6CBB5') + R(px - 4, 44, 8, 3, GOLD);
+      });
+      return o + shadow(240, 26) + box(226, 80, 26, 24, 7, M.white) + P('M223 81 L239 68 L255 81 Z', '#2E3A4F') + R(231, 86, 7, 7, u('l')) + R(242, 90, 6, 14, '#B48A60') +
+        tree(266, 1.1) + cypress(46, .9);
     },
     // 견본주택 — 청약
     model: function () {
@@ -244,9 +258,8 @@
   }
 
   // ── 밤 도시: 창문 수가 lit보다 많게 건물을 세우고, 앞에서부터 lit개만 불을 켬
-  function skyline(el, lit, opt) {
+  function skyline(el, lit) {
     var W = 1200, H = 260, s = 20261204, rnd = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-    if (opt && opt.day) return daySkyline(el, lit, W, H, rnd);
     var o = '<defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1D36" stop-opacity="0"/><stop offset="1" stop-color="#16305A"/></linearGradient>' +
       '<linearGradient id="nbld" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>' +
       '<radialGradient id="nmoon"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".35"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient></defs>';
@@ -276,33 +289,6 @@
       winsOut += '<rect x="' + sl[0] + '" y="' + sl[1] + '" width="4" height="6" fill="' + (on ? '#F5B83D' : '#2A4479') + '"' + (on ? ' class="cw' + (n % 7 === 0 ? ' tw' : '') + '" style="--d:' + (n % 50) * 40 + 'ms"' : ' opacity=".7"') + '/>';
     });
     el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + o + bodies + winsOut + '</svg>';
-  }
-
-  // 낮 도시 — 밝은 히어로용. 건물은 옅은 회청색, 쌓인 강의 수만큼 창에 금색 불
-  function daySkyline(el, lit, W, H, rnd) {
-    var o = '<defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3F9" stop-opacity="0"/><stop offset="1" stop-color="#E6ECF4"/></linearGradient>' +
-      '<linearGradient id="dbld" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1E2B44" stop-opacity=".06"/></linearGradient>' +
-      '<radialGradient id="dsun"><stop offset="0" stop-color="#F6E2B0" stop-opacity=".55"/><stop offset="1" stop-color="#F6E2B0" stop-opacity="0"/></radialGradient></defs>';
-    o += R(0, 0, W, H, 'url(#dsky)') + C(1010, 70, 110, 'url(#dsun)');
-    for (var fx = -10; fx < W;) { var fw = 30 + rnd() * 50, fh = 70 + rnd() * 120; o += R(fx.toFixed(0), (H - fh).toFixed(0), fw.toFixed(0), fh.toFixed(0), INK, ' opacity=".045"'); fx += fw + 4; }
-    var slots = [], x = -10, bodies = '', tones = ['#DCE3EC', '#D4DCE7', '#E2E7EE', '#CDD6E2', '#D9E0E9'];
-    while (x < W) {
-      var w = 40 + Math.floor(rnd() * 60), h = 50 + Math.floor(rnd() * 130), y = H - h, t = tones[Math.floor(rnd() * tones.length)], kind = rnd();
-      if (kind < .18) bodies += L('M' + (x + w / 2) + ' ' + y + ' v-20', '#C3CDDA', 2);
-      else if (kind < .36) bodies += R(x + w * .2, y - 10, w * .6, 10, t);
-      bodies += R(x, y, w, h, t) + R(x, y, w, h, 'url(#dbld)') + R(x, y, w, 1.5, '#fff', ' opacity=".7"');
-      var cols = Math.max(2, Math.floor((w - 8) / 9)), rows = Math.floor((h - 12) / 12);
-      for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) slots.push([x + 6 + i * 9, y + 8 + j * 12]);
-      x += w + 2 + Math.floor(rnd() * 6);
-    }
-    for (var a = slots.length - 1; a > 0; a--) { var b = Math.floor(rnd() * (a + 1)); var tmp = slots[a]; slots[a] = slots[b]; slots[b] = tmp; }
-    var wins = '';
-    slots.forEach(function (sl, n) {
-      var on = n < lit;
-      wins += '<rect x="' + sl[0] + '" y="' + sl[1] + '" width="4" height="6" fill="' + (on ? '#E0B25A' : '#B9C6D6') + '"' + (on ? ' class="cw cw-day" style="--d:' + (n % 50) * 40 + 'ms"' : ' opacity=".4"') + '/>';
-    });
-    o += bodies + wins + R(0, H - 1, W, 1, '#D4DCE8');
-    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + o + '</svg>';
   }
 
   // 페이지 상단 그림 띠: <div class="city-band" data-city="키"></div> 를 자동으로 채움
