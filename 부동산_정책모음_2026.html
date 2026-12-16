@@ -132,14 +132,14 @@ a{color:inherit;}
 .pc{background:var(--sf);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:9px;}
 .pc.hit{outline:3px solid #C9A45C;outline-offset:2px;}
 .pc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
-.pc-ttl{font-size:.92rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.45;}
-.pc-dates{font-size:.75rem;color:var(--ink3);font-variant-numeric:tabular-nums;}
-.pc-one{font-size:.8rem;color:var(--ink);background:var(--bg);border-radius:6px;padding:9px 11px;line-height:1.65;}
+.pc-ttl{font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.45;}
+.pc-dates{font-size:.8rem;color:var(--ink3);font-variant-numeric:tabular-nums;}
+.pc-one{font-size:.9rem;color:var(--ink);background:var(--bg);border-radius:6px;padding:10px 12px;line-height:1.7;}
 .pc ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
-.pc li{font-size:.77rem;color:var(--ink2);line-height:1.65;padding-left:12px;position:relative;}
+.pc li{font-size:.86rem;color:var(--ink2);line-height:1.7;padding-left:12px;position:relative;}
 .pc li::before{content:'';position:absolute;left:2px;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--ink3);}
 .pc li b{color:var(--ink);}
-.pc-who{font-size:.75rem;color:var(--ink2);}
+.pc-who{font-size:.84rem;color:var(--ink2);line-height:1.6;}
 .pc-who b{color:var(--ink);font-weight:700;}
 .pc-note{font-size:.75rem;color:var(--warn);background:var(--warn-lt);border-radius:5px;padding:6px 9px;line-height:1.6;}
 .pc-foot{display:flex;flex-wrap:wrap;gap:6px 12px;border-top:1px dashed var(--rule);padding-top:9px;margin-top:auto;}
@@ -211,7 +211,7 @@ a{color:inherit;}
   <a class="hd-back" href="./index.html">부릿지</a>
   <span class="hd-sep">/</span>
   <span class="hd-title">정책 모음</span>
-  <div class="hd-right"><span class="hd-badge">2026.12.11 기준</span></div>
+  <div class="hd-right"><span class="hd-badge">2026.12.16 기준</span></div>
 </div>
 
 <div class="hero">
@@ -364,10 +364,10 @@ const P = [
     src: [['비즈워치 2026.6.30', 'https://news.bizwatch.co.kr/article/real_estate/2026/06/30/0001'], ['비즈워치 2026.9.19', 'https://news.bizwatch.co.kr/article/real_estate/2026/09/17/0033']] },
   { cat: 'zone', st: 'talk', title: '토지거래허가구역 — 서울 전역·경기 12곳, 12.31 만료', dates: '2025.10.20 ~ 2026.12.31',
     one: '아파트를 사려면 구청 허가를 받고 직접 들어가 살아야 하는 구역입니다. 그래서 전세를 낀 "갭투자"가 사실상 막힙니다.',
-    pts: ['허가 후 <b>4개월 안에 입주</b>, <b>2년 실거주</b>', '만료일 <b>2026.12.31</b> — 국토부(11.13 정례브리핑): 조정대상지역·투기과열지구와 함께 <b>연말까지 종합 검토</b>, 발표는 <b>12월</b>', '연장·범위 조정·만료 중 어느 쪽인지는 아직 공식 발표되지 않음 — 뉴스핌(12.9): 전셋값·매수심리 불안으로 <b>연장 쪽 가닥</b> 보도(국토부·서울시 공고가 나와야 확정)', '실거주 점검 강화: 경기도는 전입 여부에 더해 필요하면 <b>전기·수도·가스 사용량, 카드 이용 내역</b>까지 확인하고 2027.1.15까지 국토부에 결과 제출(서울경제 12.7). 이행명령을 따르지 않으면 취득가액의 <b>최대 10%</b> 이행강제금', '선행지표: 11월 서울 토허 신청 <b>3,398건</b>, 1년 전보다 27.2% 감소(뉴스1 12.6)', '홍지선 국토부 장관(10.7 국감): 시장 상황을 보고 연장 여부 검토, 인천·남양주·평택·오산 등 확대에는 신중'],
+    pts: ['허가 후 <b>4개월 안에 입주</b>, <b>2년 실거주</b>', '만료일 <b>2026.12.31</b> — 국토부(11.13 정례브리핑): 조정대상지역·투기과열지구와 함께 <b>연말까지 종합 검토</b>, 발표는 <b>12월</b>', '연장·범위 조정·만료 중 어느 쪽인지는 아직 공식 발표되지 않음 — 뉴스핌(12.9): 전셋값·매수심리 불안으로 <b>연장 쪽 가닥</b> 보도(국토부·서울시 공고가 나와야 확정)', '12.14 "1년 연장 가닥" 보도에 국토부는 "연장 여부, 지역, 기간 등은 <b>확정된 바 없다</b>"고 밝힘(파이낸셜뉴스·아주경제 12.14)', '실거주 점검 강화: 경기도는 전입 여부에 더해 필요하면 <b>전기·수도·가스 사용량, 카드 이용 내역</b>까지 확인하고 2027.1.15까지 국토부에 결과 제출(서울경제 12.7). 이행명령을 따르지 않으면 취득가액의 <b>최대 10%</b> 이행강제금', '선행지표: 11월 서울 토허 신청 <b>3,398건</b>, 1년 전보다 27.2% 감소(뉴스1 12.6)', '홍지선 국토부 장관(10.7 국감): 시장 상황을 보고 연장 여부 검토, 인천·남양주·평택·오산 등 확대에는 신중'],
     who: '서울·경기 12곳에서 아파트를 사려는 사람',
-    lessons: [L('229강 토허구역 실거주 의무 점검', '229'), L('227강 토허 신청 건수로 매수 수요 읽기', '227'), L('182강 규제 연장 결정 읽는 법', '182'), L('156강 토지거래허가구역 완전 정리', '156'), L('강의 #6 토허제 완전 이해', 'i5')],
-    src: [['비즈워치 2026.11.13', 'https://news.bizwatch.co.kr/article/real_estate/2026/11/13/0022'], ['파이낸셜뉴스 2026.11.13', 'https://www.fnnews.com/news/202611131259121269'], ['SBS Biz 2026.10.7', 'https://biz.sbs.co.kr/amp/article/20000338718'], ['부릿지 최신동향 12.9 (뉴스핌 12.9 인용)', './부동산_최신동향_2026.html#sec-1209'], ['부릿지 최신동향 12.7 (서울경제 12.7 인용)', './부동산_최신동향_2026.html#sec-1207']] },
+    lessons: [L('243강 토허구역과 전세 매물', '243'), L('229강 토허구역 실거주 의무 점검', '229'), L('227강 토허 신청 건수로 매수 수요 읽기', '227'), L('182강 규제 연장 결정 읽는 법', '182'), L('156강 토지거래허가구역 완전 정리', '156'), L('강의 #6 토허제 완전 이해', 'i5')],
+    src: [['비즈워치 2026.11.13', 'https://news.bizwatch.co.kr/article/real_estate/2026/11/13/0022'], ['파이낸셜뉴스 2026.11.13', 'https://www.fnnews.com/news/202611131259121269'], ['SBS Biz 2026.10.7', 'https://biz.sbs.co.kr/amp/article/20000338718'], ['부릿지 최신동향 12.16 (파이낸셜뉴스·아주경제 12.14 인용)', './부동산_최신동향_2026.html#sec-1216'], ['부릿지 최신동향 12.9 (뉴스핌 12.9 인용)', './부동산_최신동향_2026.html#sec-1209'], ['부릿지 최신동향 12.7 (서울경제 12.7 인용)', './부동산_최신동향_2026.html#sec-1207']] },
   { cat: 'zone', st: 'on', title: '토허구역 실거주 유예 — 세입자 있는 집도 살 수 있게', dates: '1차 2026.5.29 · 2차 2026.10.1',
     one: '세입자가 사는 집을 산 무주택자는 임대차가 끝날 때까지 입주를 미룰 수 있습니다.',
     pts: ['1차(5.29 시행): 5.12 기준 세입자가 있는 집, 무주택 매수자만. 늦어도 <b>2028.5.11</b>까지 입주, 그 뒤 2년 실거주. 신청은 2026.12.31까지', '2차(10.1 시행): 세입자와 갱신계약을 하면 <b>2029년 말까지</b>(최장 3년 3개월) 입주 유예. 신청은 <b>2027.12.31</b>까지', '이보다 앞서 2.12에는 다주택자가 판 임대 중인 집에 2028.2.11까지 유예를 허용'],
@@ -483,6 +483,12 @@ const P = [
     who: '전세사기 피해 세입자',
     lessons: [L('강의 #63 전세사기 방지 체크리스트', 'i62')],
     src: [['SBS Biz 2025.5.2', 'https://biz.sbs.co.kr/amp/article/20000232374']] },
+  { cat: 'rent', st: 'talk', title: '전월세 안정화 방안 — 이르면 다음 주 발표 예정', dates: '보도 2026.12.15',
+    one: '전셋값·월셋값이 매매보다 빠르게 오르자 정부가 전월세 안정 방안을 준비하고 있다는 보도입니다.',
+    pts: ['서울 아파트 전세 1~11월 누적 <b>9.79%</b> — 작년 연간 3.77%를 크게 웃돎(부동산원 11월)', '11월 서울 주택 전세 <b>+0.64%</b>, 월세 <b>+0.77%</b>로 매매(+0.45%)보다 더 올라', '구체적인 내용은 아직 발표되지 않음'],
+    who: '전월세 세입자, 집을 세놓은 집주인',
+    lessons: [L('245강 매매·전세·월세 세 줄 비교하기', '245'), L('243강 토허구역과 전세 매물', '243'), L('163강 월세화 읽는 법', '163')],
+    src: [['부릿지 최신동향 12.16 (뉴스1·아시아투데이·서울신문 12.15 인용)', './부동산_최신동향_2026.html#sec-1216']] },
   { cat: 'rent', st: 'on', title: '계약 중 전세 → 월세 전환율 상한', dates: '현행 (주택임대차보호법)',
     one: '계약 기간 중에 전세를 월세로 바꿀 때는 법에서 정한 이율을 넘을 수 없습니다.',
     pts: ['상한 = 기준금리 + 2%p와 연 10% 중 낮은 값', '기준금리 3.25%(11.26 인상)면 <b>연 5.25%</b>', '새 계약은 시장에서 정해져 이 상한과 다를 수 있음'],
@@ -532,7 +538,7 @@ const FLOW = [
   ['2026.11.20', '2027년 공시가격 현실화율 동결', '공동주택 69.0% 유지, 시세 변동만 반영'],
 ];
 
-const TODAY = '2026-12-11';
+const TODAY = '2026-12-16';
 const fmt = d => { const [y, m, dd] = d.split('-'); return `${y}.${+m}.${+dd}`; };
 const dDay = d => Math.round((new Date(d + 'T00:00:00') - new Date(TODAY + 'T00:00:00')) / 864e5);
 
@@ -691,7 +697,7 @@ document.getElementById('lessonList').innerHTML = LESSONS_TL.map(([h, p, s]) =>
   `<div class="lsn"><h4>${h}</h4><p>${p}</p>${srcLink(s)}</div>`).join('');
 
 // 차트: 같은 시간축(2025.6 ~ 2026.11)을 공유하는 점 차트와 막대 차트
-const T0 = +new Date('2025-06-01'), T1 = +new Date('2026-12-11');
+const T0 = +new Date('2025-06-01'), T1 = +new Date('2026-12-16');
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmtDay = d => { const [y, m, dd] = d.split('-'); return `${y.slice(2)}.${+m}.${+dd}`; };
 

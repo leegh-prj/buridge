@@ -31,6 +31,13 @@
   }
   apply(idx());   // 화면이 그려지기 전에 바로 적용 (깜빡임 방지)
 
+  // 가독성: 한국어 낱말이 줄 끝에서 둘로 쪼개지지 않게(긴 숫자·주소는 필요할 때만 끊음)
+  (function () {
+    var r = document.createElement('style'); r.id = 'bfs-read';
+    r.textContent = 'body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}';
+    (document.head || root).appendChild(r);
+  })();
+
   var CSS = [
     '.bfs{position:fixed;left:14px;bottom:calc(' + (14 + bottom) + 'px + env(safe-area-inset-bottom,0px));z-index:40;font-family:Pretendard Variable,Pretendard,-apple-system,system-ui,Apple SD Gothic Neo,Malgun Gothic,sans-serif;}',
     '.bfs-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 13px 0 11px;border-radius:20px;border:1px solid rgba(30,43,68,.16);background:rgba(255,255,255,.94);color:#1E2B44;font-size:14px;font-weight:800;box-shadow:0 2px 8px rgba(12,32,64,.12);cursor:pointer;letter-spacing:-.02em;backdrop-filter:blur(6px);}',

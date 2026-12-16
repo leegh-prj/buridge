@@ -175,13 +175,13 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
   border-radius: 20px; white-space: nowrap; flex-shrink: 0;
 }
 .lesson-title { font-size: 1.3125rem; font-weight: 800; line-height: 1.3; margin-bottom: 5px; }
-.lesson-sub { font-size: 0.8125rem; color: var(--text2); }
+.lesson-sub { font-size: 0.875rem; color: var(--text2); line-height: 1.65; }
 
 /* SECTIONS */
 .section { padding: 22px 24px; border-bottom: 1px solid var(--border); }
 .section:last-child { border-bottom: none; }
 .sec-label {
-  font-size: 0.75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
   color: var(--text2); margin-bottom: 14px;
 }
 .concept-text { font-size: 1rem; line-height: 1.9; color: var(--text); }
@@ -639,7 +639,7 @@ function renderLesson() {
   // 공식/예시/팁이 문자열일 수도, 객체일 수도 있으므로 양쪽 처리
   const formulaHTML = (lesson.formula && typeof lesson.formula === 'object' && lesson.formula.lines)
     ? `<div class="f-title">${lesson.formula.title || ''}</div>${lesson.formula.lines.map(l => `<div>${l}</div>`).join('')}`
-    : `<pre style="white-space:pre-wrap;font-size:0.8125rem;line-height:1.7;font-family:inherit">${lesson.formula || ''}</pre>`;
+    : `<pre style="white-space:pre-wrap;font-size:0.875rem;line-height:1.75;font-family:inherit">${lesson.formula || ''}</pre>`;
 
   const exampleHTML = (lesson.example && typeof lesson.example === 'object' && lesson.example.steps)
     ? `<div class="example-title">${lesson.example.title || ''}</div>
@@ -649,7 +649,7 @@ function renderLesson() {
            <div class="step-text">${s}</div>
          </div>`).join('')}
        <div class="result-box">${lesson.example.result || ''}</div>`
-    : `<div style="white-space:pre-wrap;font-size:0.8125rem;line-height:1.7">${mdRender(lesson.example || '', '<strong>$1</strong>', true)}</div>`;
+    : `<div style="white-space:pre-wrap;font-size:0.875rem;line-height:1.75">${mdRender(lesson.example || '', '<strong>$1</strong>', true)}</div>`;
 
   const tipHTML = (typeof lesson.tip === 'string')
     ? mdRender(lesson.tip, '<strong>$1</strong>')
