@@ -51,37 +51,37 @@
   <!-- Logo text group — centered -->
   <!-- 부릿지 Korean -->
   <text x="600" y="232" text-anchor="middle"
-        font-family="Apple SD Gothic Neo, Noto Sans KR, system-ui, sans-serif"
+        font-family="Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
         font-size="72" font-weight="900" letter-spacing="-2"
         fill="#D0E4F8">부릿지</text>
 
   <!-- BuRIDGE English with RIDGE bold -->
   <text x="600" y="308" text-anchor="middle"
-        font-family="Georgia, serif"
+        font-family="Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
         font-size="88" font-weight="400" letter-spacing="6"
         fill="#4A7AAA">Bu</text>
   <text x="670" y="308" text-anchor="middle"
-        font-family="Georgia, serif"
+        font-family="Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
         font-size="88" font-weight="900" letter-spacing="6"
         fill="#2A66D9">RIDGE</text>
 
   <!-- Tagline -->
   <text x="600" y="374" text-anchor="middle"
-        font-family="Apple SD Gothic Neo, Noto Sans KR, system-ui, sans-serif"
+        font-family="Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
         font-size="30" font-weight="400" letter-spacing="2"
         fill="#4A6888">부동산 완전 정복 플랫폼</text>
 
   <!-- Stats strip -->
   <rect x="340" y="400" width="520" height="42" rx="8" fill="#0A1628" opacity="0.7"/>
   <text x="600" y="427" text-anchor="middle"
-        font-family="Apple SD Gothic Neo, Noto Sans KR, system-ui, sans-serif"
+        font-family="Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
         font-size="18" font-weight="600" fill="#5A8AB0" letter-spacing="1">
     일일학습 255강  ·  최신동향  ·  세금가이드  ·  청약가이드
   </text>
 
   <!-- URL -->
   <text x="600" y="590" text-anchor="middle"
-        font-family="monospace"
+        font-family="Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
         font-size="20" fill="#2A4870" letter-spacing="1">
     buridge.vercel.app
   </text>
