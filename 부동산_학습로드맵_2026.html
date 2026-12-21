@@ -125,6 +125,10 @@ a{color:inherit;}
 .win.exam.passed{border-style:solid;background:var(--ok-lt);border-color:var(--ok);color:var(--ok);}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.35);}50%{box-shadow:0 0 0 6px rgba(37,99,235,0);}}
 @media(prefers-reduced-motion:reduce){.win.next{animation:none;}}
+.f-guide{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--rule);font-size:.8rem;}
+.f-guide span{font-weight:800;color:var(--ink3);margin-right:2px;}
+.f-guide a{color:var(--ink2);text-decoration:none;border:1px solid var(--rule);border-radius:14px;padding:3px 10px;}
+.f-guide a:hover{color:var(--ink);border-color:var(--ink3);}
 .f-prog{height:5px;background:var(--sf2);border-radius:3px;margin-top:10px;overflow:hidden;}
 .f-prog i{display:block;height:100%;background:var(--lit);border-radius:3px;}
 .floor.locked{background:repeating-linear-gradient(135deg,var(--sf2) 0 10px,var(--sf) 10px 20px);}
@@ -444,12 +448,18 @@ function render() {
       <div class="windows">${wins}${exam}</div>
       <div class="f-prog"><i style="width:${Math.round(n / fl.refs.length * 100)}%"></i></div>
       <div class="rooms">${rooms}</div>
+      ${guideHTML(fl)}
     </div></div></div>`;
   })();
   const up = CURRICULUM[selFloor], down = CURRICULUM[selFloor - 2];
   document.getElementById('floors').innerHTML =
     `<div class="d-hint">${selFloor}층 ${CURRICULUM[selFloor - 1].name}${selFloor === cur ? ' · 지금 공사 중' : ''} — 빌딩에서 다른 층을 누르면 바로 열립니다</div>` + floorHTML +
     `<div class="f-nav">${down ? `<button class="btn btn-ghost" onclick="selectFloor(${down.f})">▼ ${down.f}층 ${down.name}</button>` : ''}${up ? `<button class="btn btn-ghost" onclick="selectFloor(${up.f})">▲ ${up.f}층 ${up.name}</button>` : ''}</div>`;
+}
+// 층별 실전 연습 — curriculum.js의 guide [이름, 탭]을 실전 가이드 탭으로 연결
+function guideHTML(fl) {
+  if (!fl.guide || !fl.guide.length) return '';
+  return `<div class="f-guide"><span>실전 연습</span>${fl.guide.map(([t, tab]) => `<a href="./부동산_실전가이드_2026.html#${tab}">${t} →</a>`).join('')}</div>`;
 }
 function selectFloor(f) {
   selFloor = f; render();

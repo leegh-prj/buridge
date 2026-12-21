@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<meta name="theme-color" content="#0C2040">
+<meta property="og:site_name" content="부릿지 BuRIDGE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="실전 가이드 | 부릿지 BuRIDGE">
+<meta property="og:description" content="단지 고르기·서류 읽기·사례로 판단하기·매도와 갈아타기·새 아파트 입주까지 — 집을 실제로 사고팔 때 필요한 실전 연습.">
+<meta property="og:url" content="https://buridge.vercel.app/부동산_실전가이드_2026.html">
+<meta property="og:image" content="https://buridge.vercel.app/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실전 가이드 | 부릿지 BuRIDGE">
+<meta name="twitter:description" content="단지 고르기·서류 읽기·사례로 판단하기·매도와 갈아타기·새 아파트 입주까지 — 집을 실제로 사고팔 때 필요한 실전 연습.">
+<meta name="twitter:image" content="https://buridge.vercel.app/og-image.svg">
+<title>실전 가이드 | 부릿지 BuRIDGE</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>button,input,select,textarea{font-family:inherit}</style>
+<style>
+:root{
+  --bg:#F0F4FB;--surface:#FFFFFF;--surface2:#F5F8FD;--surface3:#E8EFF8;
+  --border:#D8E2F0;--border2:#B8CADF;
+  --t1:#0C1A2E;--t2:#435567;--t3:#606E7C;
+  --accent:#1A4FA8;--accent-lt:#E8F0FF;
+  --green:#0B6E3A;--green-lt:#E8FAF0;
+  --red:#B91C1C;--red-lt:#FFF0F0;
+  --gold:#8B6914;--gold-lt:#FFFBEB;
+  --hl:#FFF3B0;
+  --r:10px;--shadow:0 2px 14px rgba(12,26,46,.07);
+  --font:Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1A2E;--surface:#152136;--surface2:#1A2C45;--surface3:#162845;
+  --border:#243655;--border2:#324E70;
+  --t1:#DDE8F8;--t2:#9AB2CF;--t3:#7C93AE;
+  --accent:#5B9EFF;--accent-lt:#112040;
+  --green:#34D87A;--green-lt:#082418;
+  --red:#F87171;--red-lt:#1C0808;
+  --gold:#F6D97A;--gold-lt:#1A1400;
+  --hl:#4A3F0A;
+}}
+:root[data-theme="dark"]{--bg:#0C1A2E;--surface:#152136;--surface2:#1A2C45;--surface3:#162845;--border:#243655;--border2:#324E70;--t1:#DDE8F8;--t2:#9AB2CF;--t3:#7C93AE;--accent:#5B9EFF;--accent-lt:#112040;--green:#34D87A;--green-lt:#082418;--red:#F87171;--red-lt:#1C0808;--gold:#F6D97A;--gold-lt:#1A1400;--hl:#4A3F0A;}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);font-size:.9375rem;line-height:1.7}
+a{color:var(--accent)}
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;height:50px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.nav-logo{display:flex;flex-direction:column;gap:1px;line-height:1.15;font-weight:800;font-size:.875rem;color:var(--accent);text-decoration:none;margin-right:16px;white-space:nowrap}
+.nav-logo small{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--t3)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:.75rem;color:var(--t2);text-decoration:none;padding:5px 9px;border-radius:6px;white-space:nowrap}
+.nav-links a:hover{background:var(--accent-lt);color:var(--accent)}
+.nav-links a.active{background:var(--accent);color:#fff}
+
+.hd{background:var(--surface);padding:34px 20px 8px;text-align:center}
+.hd .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--t3);margin-bottom:6px}
+.hd h1{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.25;margin-bottom:8px}
+.hd .sub{font-size:.9rem;color:var(--t2);max-width:560px;margin:0 auto}
+.band-wrap{background:var(--surface);padding:6px 16px 0}
+.band-wrap .city-band{max-width:900px;margin:0 auto}
+
+.tabs{position:sticky;top:50px;z-index:90;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 16px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);color:var(--t2);font-size:.84rem;font-weight:700;padding:7px 13px;border-radius:20px;cursor:pointer;min-height:36px}
+.tab.on{background:var(--t1);border-color:var(--t1);color:var(--surface)}
+@media(min-width:900px){.tabs{justify-content:center}}
+
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 80px}
+.pane{display:none}
+.pane.on{display:block}
+.intro{font-size:.95rem;color:var(--t2);margin:0 0 16px}
+.intro b{color:var(--t1)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:1.12rem;font-weight:800;margin-bottom:10px;line-height:1.4}
+.card h3{font-size:.98rem;font-weight:800;margin:18px 0 8px}
+.card p{margin-bottom:10px}
+.card ul,.card ol{padding-left:20px;margin-bottom:10px}
+.card li{margin-bottom:5px}
+.muted{color:var(--t3);font-size:.84rem}
+.note{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;font-size:.88rem;color:var(--t2);margin:10px 0}
+.note b{color:var(--t1)}
+.warn{background:var(--red-lt);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);border-radius:var(--r);padding:12px 14px;font-size:.88rem;margin:10px 0}
+.warn b{color:var(--red)}
+.ok{background:var(--green-lt);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);border-radius:var(--r);padding:12px 14px;font-size:.88rem;margin:10px 0}
+.ok b{color:var(--green)}
+.src{font-size:.78rem;color:var(--t3);margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.links a{font-size:.8rem;text-decoration:none;border:1px solid var(--border);border-radius:16px;padding:4px 10px;color:var(--t2);background:var(--surface)}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:8px 0 12px}
+table.t th,table.t td{border-bottom:1px solid var(--border);padding:8px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:.8rem}
+.tscroll{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 첫걸음 여정 */
+.journey{list-style:none;padding:0!important;counter-reset:j}
+.journey li{counter-increment:j;position:relative;padding:0 0 16px 44px;margin:0!important}
+.journey li::before{content:counter(j);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.journey li::after{content:'';position:absolute;left:15px;top:32px;bottom:2px;width:1px;background:var(--border)}
+.journey li:last-child::after{display:none}
+.journey li>b{display:block;font-size:.95rem}
+.journey li>span{font-size:.86rem;color:var(--t2)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.word{border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;background:var(--surface2)}
+.word b{display:block;font-size:.9rem}
+.word span{font-size:.84rem;color:var(--t2)}
+
+/* 점수표 */
+.mode{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.mode button{border:1px solid var(--border2);background:var(--surface);border-radius:18px;padding:6px 12px;font-size:.84rem;font-weight:700;color:var(--t2);cursor:pointer}
+.mode button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sc-names{display:grid;grid-template-columns:1fr 92px 92px;gap:6px;align-items:center;margin-bottom:6px}
+.sc-names input{width:100%;border:1px solid var(--border2);border-radius:8px;padding:6px 8px;font-size:.84rem;background:var(--surface);color:var(--t1);text-align:center}
+.sc-grp{font-size:.78rem;font-weight:800;color:var(--t3);letter-spacing:.04em;margin:14px 0 4px}
+.sc-row{display:grid;grid-template-columns:1fr 92px 92px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--border)}
+.sc-row .q{font-size:.88rem}
+.sc-row .q small{display:block;color:var(--t3);font-size:.76rem;line-height:1.4}
+.sc-row select{width:100%;border:1px solid var(--border2);border-radius:8px;padding:6px 4px;font-size:.84rem;background:var(--surface);color:var(--t1)}
+.sc-res{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc-box{border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center;background:var(--surface2)}
+.sc-box .n{font-size:1.6rem;font-weight:900;font-variant-numeric:tabular-nums}
+.sc-box.win{border-color:var(--accent);background:var(--accent-lt)}
+.bars{margin-top:10px;font-size:.8rem}
+.bar{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;align-items:center;margin:4px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--border2)}
+.bar i.a{background:var(--accent)}
+.bar i.b{background:var(--t3)}
+
+/* 서류 */
+.doc{border:1px solid var(--border2);border-radius:6px;overflow:hidden;margin:10px 0;font-size:.84rem;background:var(--surface)}
+.doc-h{background:var(--surface3);padding:8px 12px;font-weight:800;font-size:.85rem;display:flex;justify-content:space-between;gap:8px}
+.doc-h span{font-weight:600;color:var(--t3);font-size:.76rem}
+.doc table{width:100%;border-collapse:collapse}
+.doc th,.doc td{border-top:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+.doc th{background:var(--surface2);font-size:.76rem;color:var(--t3);font-weight:700}
+.doc tr.hit td{background:var(--hl)}
+.doc .x{text-decoration:line-through;color:var(--t3)}
+.doc .stamp{color:var(--red);font-weight:800}
+.quiz{margin:12px 0 4px}
+.quiz .qq{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:6px}
+.quiz .opts button{border:1px solid var(--border2);background:var(--surface);border-radius:8px;padding:7px 11px;font-size:.84rem;cursor:pointer;color:var(--t1);text-align:left}
+.quiz .opts button.right{border-color:var(--green);background:var(--green-lt)}
+.quiz .opts button.wrong{border-color:var(--red);background:var(--red-lt)}
+.quiz .ex{display:none;font-size:.86rem;color:var(--t2);margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface2)}
+.quiz.done .ex{display:block}
+
+/* 사례 */
+.case-pick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.case-pick button{border:1px solid var(--border2);background:var(--surface);border-radius:18px;padding:7px 12px;font-size:.84rem;font-weight:700;color:var(--t2);cursor:pointer}
+.case-pick button.on{background:var(--t1);border-color:var(--t1);color:var(--surface)}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0 14px}
+.who div{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.82rem;color:var(--t2)}
+.who b{display:block;color:var(--t1);font-size:.92rem}
+.step{border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;background:var(--surface)}
+.step .sn{font-size:.76rem;font-weight:800;color:var(--accent);margin-bottom:2px}
+.step h4{font-size:.95rem;margin-bottom:6px}
+.step .calc{font-size:.86rem;background:var(--surface2);border-radius:8px;padding:9px 11px;margin:6px 0;font-variant-numeric:tabular-nums}
+.step.hide{display:none}
+.next-btn{width:100%;border:1px dashed var(--border2);background:transparent;border-radius:var(--r);padding:11px;font-weight:700;color:var(--accent);cursor:pointer;font-size:.88rem}
+.verdict{border:2px solid var(--t1);border-radius:var(--r);padding:14px;margin-top:6px}
+.verdict .vh{font-weight:900;margin-bottom:4px}
+
+/* 체크리스트 */
+.ck-prog{display:flex;align-items:center;gap:10px;margin:4px 0 12px;font-size:.84rem;color:var(--t2)}
+.ck-prog .pb{flex:1;height:8px;background:var(--surface3);border-radius:4px;overflow:hidden}
+.ck-prog .pb i{display:block;height:100%;background:var(--green);width:0}
+.ck-grp{font-weight:800;font-size:.86rem;margin:14px 0 6px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--border);font-size:.88rem;cursor:pointer}
+.ck input{margin-top:5px;width:17px;height:17px;flex:0 0 auto;accent-color:var(--green)}
+.ck small{display:block;color:var(--t3);font-size:.78rem}
+.ck.on span{color:var(--t3);text-decoration:line-through}
+.tl{list-style:none;padding:0!important;border-left:2px solid var(--border);margin-left:6px}
+.tl li{position:relative;padding:0 0 14px 18px;margin:0!important}
+.tl li::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl li>b{display:block}
+.tl li>span{font-size:.86rem;color:var(--t2)}
+@media(max-width:560px){
+  .card{padding:18px 15px}
+  .sc-names,.sc-row{grid-template-columns:1fr 74px 74px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html"><span>부릿지</span><small>Bu<b style="color:var(--accent)">RIDGE</b></small></a>
+  <div class="nav-links">
+    <a href="부동산_일일학습_2026.html">일일학습</a>
+    <a href="부동산_학습로드맵_2026.html">학습 로드맵</a>
+    <a href="부동산_실전가이드_2026.html" class="active">실전 가이드</a>
+    <a href="부동산_내집마련플래너_2026.html">내집마련 플래너</a>
+    <a href="부동산_청약가이드_2026.html">청약 가이드</a>
+    <a href="부동산_세금가이드_2026.html">세금 가이드</a>
+    <a href="부동산_정책모음_2026.html">정책 모음</a>
+  </div>
+</nav>
+
+<div class="hd">
+  <div class="eyebrow">실전 가이드</div>
+  <h1>집을 실제로 사고팔 때</h1>
+  <p class="sub">단지 고르기, 서류 읽기, 사례로 판단하기, 팔고 갈아타기, 새 아파트 입주까지. 뉴스를 읽는 힘을 실제 결정으로 바꾸는 연습입니다.</p>
+</div>
+<div class="band-wrap"><div class="city-band" data-city="movein"></div></div>
+
+<div class="tabs" id="tabs">
+  <button class="tab" data-t="basic">첫걸음</button>
+  <button class="tab" data-t="area">입지·단지 분석</button>
+  <button class="tab" data-t="docs">서류 읽기</button>
+  <button class="tab" data-t="case">사례로 판단</button>
+  <button class="tab" data-t="sell">매도·갈아타기</button>
+  <button class="tab" data-t="move">새 아파트 입주</button>
+  <button class="tab" data-t="more">더 알아보기</button>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════════ 첫걸음 ═══════════ -->
+<section class="pane" id="p-basic">
+  <p class="intro">부동산이 처음이라면 여기서 시작하세요. <b>집 한 채를 사는 전체 순서</b>를 먼저 보고, 단계마다 필요한 강의와 도구로 넘어가면 됩니다.</p>
+
+  <div class="card">
+    <h2>집 사는 전체 순서 — 10단계</h2>
+    <ol class="journey">
+      <li><b>내 돈 파악하기</b><span>모은 돈, 소득, 이미 있는 대출. 집값이 아니라 "내가 낼 수 있는 돈"부터 셉니다. → <a href="부동산_내집마련플래너_2026.html">내집마련 플래너</a></span></li>
+      <li><b>대출 한도 확인하기</b><span>LTV(집값 대비), DSR(소득 대비), 지역별 금액 한도 중 가장 작은 값이 내 한도입니다. → <a href="부동산_일일학습_2026.html?lesson=i1">LTV·DTI·DSR 강의</a></span></li>
+      <li><b>살 수 있는 가격대 정하기</b><span>자기 돈 + 대출 − 세금·수수료 = 살 수 있는 집값. 사례 1에서 직접 계산해 봅니다. → <a href="#case" data-go="case">사례로 판단</a></span></li>
+      <li><b>지역과 단지 후보 고르기</b><span>출퇴근, 학교, 생활권으로 후보를 2~3곳 좁힙니다. → <a href="#area" data-go="area">입지·단지 분석</a></span></li>
+      <li><b>시세 확인하기</b><span>실거래가(실제 거래)와 호가(부르는 값)를 구별합니다. → <a href="부동산_일일학습_2026.html?lesson=i51">시세 조회 방법</a></span></li>
+      <li><b>임장(현장 방문)</b><span>낮과 밤, 평일과 주말에 가 보고 소음·경사·상권을 봅니다. → <a href="부동산_일일학습_2026.html?lesson=i61">임장 체크리스트</a></span></li>
+      <li><b>서류 확인하기</b><span>등기부, 건축물대장, 토지이용계획으로 집의 "법적 상태"를 봅니다. → <a href="#docs" data-go="docs">서류 읽기</a></span></li>
+      <li><b>계약하기</b><span>가계약금, 계약금(보통 10%), 특약 문구. → <a href="부동산_일일학습_2026.html?lesson=i22">매매 계약 절차</a> · <a href="부동산_일일학습_2026.html?lesson=i60">계약 전 확인 10가지</a></span></li>
+      <li><b>잔금·등기·세금</b><span>잔금 날 대출 실행, 소유권 이전 등기, 취득세 신고. → <a href="부동산_일일학습_2026.html?lesson=i43">등기 절차</a> · <a href="부동산_세금가이드_2026.html">세금 가이드</a></span></li>
+      <li><b>살면서 관리하고, 언젠가 팔기</b><span>보유세는 매년 6월 1일 기준, 팔 때는 양도세와 비과세 요건. → <a href="#sell" data-go="sell">매도·갈아타기</a></span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>처음에 꼭 알아야 할 낱말 12개</h2>
+    <div class="words">
+      <div class="word"><b>전용면적</b><span>현관 안쪽, 우리 집만 쓰는 면적. "84㎡"는 보통 전용면적입니다.</span></div>
+      <div class="word"><b>공급면적</b><span>전용 + 계단·복도 같은 공용면적. 옛날 "34평"은 공급면적 기준입니다.</span></div>
+      <div class="word"><b>실거래가</b><span>실제로 계약되어 신고된 가격. 국토부 실거래가 공개시스템에서 봅니다.</span></div>
+      <div class="word"><b>호가</b><span>집주인이 "이 가격에 팔겠다"고 내놓은 가격. 실제 거래가와 다를 수 있습니다.</span></div>
+      <div class="word"><b>공시가격</b><span>정부가 매년 정하는 세금 기준 가격. 보유세·건보료·주택연금 기준이 됩니다.</span></div>
+      <div class="word"><b>LTV</b><span>집값 대비 대출 비율. 10억 집에 LTV 40%면 최대 4억.</span></div>
+      <div class="word"><b>DSR</b><span>연소득 대비 1년 원리금 비율. 은행권은 40%까지.</span></div>
+      <div class="word"><b>전세가율</b><span>매매가 대비 전세 보증금 비율. 너무 높으면 깡통전세 위험이 커집니다.</span></div>
+      <div class="word"><b>등기부등본</b><span>집의 주인과 빚을 적은 공식 기록. 계약 전과 잔금 날 꼭 다시 봅니다.</span></div>
+      <div class="word"><b>근저당</b><span>집을 담보로 빌린 돈의 기록. 등기부 을구에 "채권최고액"으로 적힙니다.</span></div>
+      <div class="word"><b>규제지역</b><span>투기과열지구·조정대상지역. 대출·세금·청약 규칙이 더 엄격합니다.</span></div>
+      <div class="word"><b>토지거래허가구역</b><span>집을 사려면 허가를 받고 직접 살아야 하는 구역. 갭투자가 막힙니다.</span></div>
+    </div>
+    <div class="links">
+      <a href="부동산_일일학습_2026.html?lesson=i21">면적 강의</a>
+      <a href="부동산_일일학습_2026.html?lesson=i48">주택 유형 비교</a>
+      <a href="부동산_일일학습_2026.html?lesson=i69">관리비 이해</a>
+      <a href="부동산_개념학습_2026.html">용어사전 전체</a>
+      <a href="부동산_레벨테스트_2026.html">내 레벨 알아보기</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>공부 순서 추천</h2>
+    <p>① 이 페이지의 10단계를 한 번 읽고 → ② <a href="부동산_레벨테스트_2026.html">레벨테스트</a>로 시작 층을 찾고 → ③ <a href="부동산_학습로드맵_2026.html">학습 로드맵</a>을 한 층씩 올라가며 → ④ 매일 <a href="부동산_일일학습_2026.html">일일학습</a> 2강으로 지금 시장을 따라가세요. 실제로 집을 볼 때가 되면 이 페이지의 <b>사례</b>와 <b>체크리스트</b>로 돌아오면 됩니다.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 입지·단지 분석 ═══════════ -->
+<section class="pane" id="p-area">
+  <p class="intro">같은 가격이라도 집마다 가치가 다릅니다. 집을 <b>네 겹</b>으로 나눠 보면 놓치는 것이 줄어듭니다. 큰 것(입지)부터 작은 것(우리 집 한 칸)까지 순서대로 봅니다.</p>
+
+  <div class="card">
+    <h2>집을 보는 네 겹</h2>
+    <div class="tscroll"><table class="t">
+      <tr><th style="width:18%">겹</th><th>무엇을 보나</th><th style="width:34%">어디서 확인하나</th></tr>
+      <tr><td><b>1. 입지</b><br><span class="muted">바꿀 수 없음</span></td><td>큰 일자리(업무지구)까지 걸리는 시간, 지하철역까지 걸어서 몇 분인지, 앞으로 생길 교통(착공했는지 계획뿐인지)</td><td>지도 앱 출퇴근 시간 검색, 국토부·지자체 교통 계획 발표</td></tr>
+      <tr><td><b>2. 생활</b></td><td>배정 초등학교(단지 안이나 길 건너지 않고 가는지), 학원가, 마트·병원, 공원, 소음(큰길·철길·비행 경로)</td><td>학교알리미, 임장, 지도 앱</td></tr>
+      <tr><td><b>3. 단지</b></td><td>세대수(많을수록 거래가 많아 시세가 분명), 지은 해(연식), 주차 대수, 커뮤니티 시설, <b>대지지분·용적률</b>(재건축 여지)</td><td>단지 정보 앱, 등기부 표제부, 건축물대장</td></tr>
+      <tr><td><b>4. 우리 집</b></td><td>동 위치(소음·조망), 향(남향 등), 층, 평면(판상형·타워형, 방 배치), 내부 상태(수리 필요 여부)</td><td>임장, 매물 사진, 평면도</td></tr>
+    </table></div>
+    <div class="note"><b>순서가 중요한 이유</b> — 4번(수리 상태)은 돈으로 고칠 수 있지만 1번(입지)은 바꿀 수 없습니다. 인테리어가 예쁜 집에 끌려 입지를 양보하지 않도록 큰 겹부터 점수를 매기세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>대지지분 — 내 몫의 땅</h2>
+    <p>아파트는 땅을 여러 세대가 나눠 가집니다. 그중 <b>우리 집 몫의 땅</b>이 대지지분입니다. 오래된 아파트는 나중에 재건축할 때 이 땅이 가치의 바탕이 됩니다.</p>
+    <h3>어디서 보나</h3>
+    <p>등기부등본 <b>표제부</b>의 "대지권의 표시"에 <b>대지권비율</b>이 "24,000분의 42.5"처럼 적혀 있습니다. 앞 숫자는 단지 전체 땅 면적(㎡), 뒤 숫자가 우리 집 몫(㎡)입니다.</p>
+    <div class="note"><b>계산 예시</b> — 대지권비율 24,000분의 42.5 → 우리 집 대지지분 <b>42.5㎡</b> = 42.5 ÷ 3.3058 ≈ <b>12.9평</b>. 같은 전용 84㎡라도 용적률이 낮은 오래된 단지는 대지지분이 크고, 고층 신축은 작습니다.</div>
+    <p>용적률(땅 면적 대비 건물 바닥면적 합)이 낮을수록 다시 지을 때 더 높이 지을 여유가 있습니다. 다만 재건축은 안전진단·조합·분담금까지 긴 과정이라, 대지지분만 보고 "곧 오른다"고 판단하면 안 됩니다.</p>
+    <div class="links">
+      <a href="부동산_일일학습_2026.html?lesson=i32">용적률·건폐율 강의</a>
+      <a href="부동산_일일학습_2026.html?lesson=i28">교통 호재 읽기</a>
+      <a href="부동산_일일학습_2026.html?lesson=i61">임장 체크리스트</a>
+      <a href="부동산_지도분석_2026.html">지역별 지도 분석</a>
+    </div>
+  </div>
+
+  <div class="card" id="scorecard">
+    <h2>두 단지 비교 점수표</h2>
+    <p class="muted">후보 두 곳을 같은 기준으로 1~5점 매겨 보세요. 목적에 따라 항목별 무게가 달라집니다. 입력한 값은 이 기기에만 저장됩니다.</p>
+    <div class="mode" id="sc-mode">
+      <button data-m="live" class="on">실거주 중심</button>
+      <button data-m="kid">아이 키우는 집</button>
+      <button data-m="inv">나중에 팔 때 중심</button>
+    </div>
+    <div class="sc-names"><span class="muted">항목</span><input id="sc-na" value="A 단지" aria-label="첫째 단지 이름"><input id="sc-nb" value="B 단지" aria-label="둘째 단지 이름"></div>
+    <div id="sc-rows"></div>
+    <div class="sc-res" id="sc-res"></div>
+    <div class="bars" id="sc-bars"></div>
+    <div class="note" id="sc-msg"></div>
+  </div>
+</section>
+
+<!-- ═══════════ 서류 읽기 ═══════════ -->
+<section class="pane" id="p-docs">
+  <p class="intro">집의 <b>법적 상태</b>는 눈으로 봐서는 알 수 없습니다. 세 가지 서류만 읽을 줄 알면 전세사기와 불법 건축물 같은 큰 사고 대부분을 미리 걸러낼 수 있습니다. 아래 서류는 연습용 <b>견본</b>입니다.</p>
+
+  <div class="card">
+    <h2>세 가지 서류, 어디서 떼나</h2>
+    <div class="tscroll"><table class="t">
+      <tr><th>서류</th><th>알 수 있는 것</th><th>어디서</th></tr>
+      <tr><td><b>등기부등본</b></td><td>주인이 누구인지, 집에 걸린 빚(근저당·가압류)</td><td>대법원 인터넷등기소 (유료, 주소만 알면 누구나)</td></tr>
+      <tr><td><b>건축물대장</b></td><td>건물 용도(주택인지 상가인지), 면적, 불법 증축 여부</td><td>정부24 (무료)</td></tr>
+      <tr><td><b>토지이용계획확인원</b></td><td>용도지역, 토지거래허가구역 같은 땅의 규제</td><td>토지이음 (무료)</td></tr>
+    </table></div>
+    <div class="warn"><b>등기부는 두 번 봅니다.</b> 계약하기 직전에 한 번, 잔금 치르는 날 아침에 한 번 더. 그 사이에 새 대출이나 가압류가 들어올 수 있습니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>① 등기부등본 — 표제부 · 갑구 · 을구</h2>
+    <p><b>표제부</b>는 집의 주소와 면적, 대지권(땅 몫). <b>갑구</b>는 소유권에 관한 기록(누가 주인인지, 압류·가압류). <b>을구</b>는 소유권 말고 다른 권리(근저당·전세권). 기록은 순위번호 순서대로 쌓이고, 지워진 기록은 줄이 그어집니다.</p>
+
+    <div class="doc">
+      <div class="doc-h">【 표 제 부 】 (전유부분의 건물의 표시) <span>견본 · 서울 ○○구 부릿지아파트 101동 1203호</span></div>
+      <table>
+        <tr><th style="width:15%">표시번호</th><th>건물내역</th><th style="width:40%">대지권의 표시</th></tr>
+        <tr id="d1-p"><td>1</td><td>철근콘크리트구조 84.97㎡</td><td>대지권 종류: 소유권대지권<br>대지권비율: 24,000분의 42.5</td></tr>
+      </table>
+    </div>
+    <div class="doc">
+      <div class="doc-h">【 갑 구 】 (소유권에 관한 사항)</div>
+      <table>
+        <tr><th style="width:12%">순위</th><th style="width:22%">등기목적</th><th style="width:20%">접수</th><th>권리자 및 기타사항</th></tr>
+        <tr id="d1-g1"><td>1</td><td>소유권보존</td><td>2015년 3월</td><td>소유자 (주)부릿지건설</td></tr>
+        <tr id="d1-g2"><td>2</td><td>소유권이전</td><td>2018년 6월</td><td>소유자 김○○ · 거래가액 금 650,000,000원 · 원인 매매</td></tr>
+        <tr id="d1-g3"><td>3</td><td class="x">가압류</td><td class="x">2025년 3월</td><td class="x">청구금액 금 30,000,000원 · 채권자 ○○카드</td></tr>
+        <tr id="d1-g4"><td>4</td><td>3번가압류등기말소</td><td>2025년 9월</td><td>원인 해제</td></tr>
+      </table>
+    </div>
+    <div class="doc">
+      <div class="doc-h">【 을 구 】 (소유권 이외의 권리에 관한 사항)</div>
+      <table>
+        <tr><th style="width:12%">순위</th><th style="width:22%">등기목적</th><th style="width:20%">접수</th><th>권리자 및 기타사항</th></tr>
+        <tr id="d1-e1"><td>1</td><td>근저당권설정</td><td>2018년 6월</td><td>채권최고액 금 480,000,000원 · 채무자 김○○ · 근저당권자 ○○은행</td></tr>
+        <tr id="d1-e2"><td>2</td><td>근저당권설정</td><td>2024년 2월</td><td>채권최고액 금 120,000,000원 · 채무자 김○○ · 근저당권자 ○○캐피탈</td></tr>
+      </table>
+    </div>
+
+    <div class="quiz" data-q='{"q":"지금 이 집의 주인은 누구일까요?","o":["(주)부릿지건설","김○○","○○은행"],"a":1,"hl":["d1-g2"],"e":"갑구에서 가장 마지막 <b>소유권이전</b>(2번)의 소유자가 현재 주인입니다. 계약은 반드시 이 사람(또는 위임장을 가진 대리인)과 해야 하고, 신분증과 등기부 이름을 맞춰 봅니다."}'></div>
+    <div class="quiz" data-q='{"q":"지금 살아 있는 가압류가 있을까요?","o":["있다 — 3번 가압류 3,000만 원","없다 — 4번에서 지워졌다"],"a":1,"hl":["d1-g3","d1-g4"],"e":"3번 가압류는 줄이 그어져 있고, 4번 \"3번가압류등기말소\"로 지워졌습니다. 지워진 기록은 효력이 없습니다. 다만 최근에 가압류가 있었다면 집주인 형편이 어려웠다는 신호일 수 있어 참고합니다."}'></div>
+    <div class="quiz" data-q='{"q":"이 집 시세가 10억 원이고, 보증금 5억 원에 전세로 들어간다면?","o":["안전 — 보증금이 시세의 절반","위험 — 앞선 빚과 보증금을 합치면 시세를 넘는다"],"a":1,"hl":["d1-e1","d1-e2"],"e":"을구 채권최고액 4억8,000만 + 1억2,000만 = <b>6억 원</b>이 내 보증금보다 앞섭니다. 여기에 보증금 5억을 더하면 11억으로 시세 10억을 넘습니다. 집이 경매로 넘어가면 은행이 먼저 받아 가 보증금을 다 못 돌려받을 수 있습니다. 부릿지 기준(선순위 채권최고액 + 보증금 ≤ 시세의 70%)으로는 7억 이하여야 합니다. 이런 집은 <b>잔금 때 대출을 갚고 근저당을 지우는 조건</b>을 특약에 넣지 않으면 피합니다."}'></div>
+    <div class="quiz" data-q='{"q":"이 집의 대지지분은 약 몇 평일까요?","o":["약 12.9평","약 25.7평","약 84평"],"a":0,"hl":["d1-p"],"e":"표제부 대지권비율 24,000분의 42.5 → 42.5㎡ ÷ 3.3058 ≈ <b>12.9평</b>입니다. 84.97㎡는 전용면적(건물)이고 땅 몫이 아닙니다."}'></div>
+    <p class="src">채권최고액은 실제 빌린 돈보다 크게(보통 원금의 120~130%) 잡힙니다. 그래도 안전을 따질 때는 채권최고액 기준으로 계산하는 것이 보수적입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>② 건축물대장 — 주택인지, 불법 증축은 없는지</h2>
+    <p>빌라·다가구를 볼 때 특히 중요합니다. 겉모습이 집이어도 서류상 <b>근린생활시설</b>(상가·사무실)이면 주택이 아닙니다. 이런 "근생빌라"는 주택 대출과 전세보증보험이 막히거나 원상복구 명령을 받을 수 있습니다.</p>
+    <div class="doc">
+      <div class="doc-h"><span class="stamp">위반건축물</span> 일반건축물대장(갑) <span>견본 · 서울 ○○구 ○○동 다세대</span></div>
+      <table>
+        <tr><th style="width:14%">구분</th><th style="width:14%">층별</th><th style="width:22%">구조</th><th>용도</th><th style="width:16%">면적(㎡)</th></tr>
+        <tr><td>주1</td><td>1층</td><td>철근콘크리트</td><td>필로티(주차장)</td><td class="num">28.5</td></tr>
+        <tr><td>주1</td><td>2층</td><td>철근콘크리트</td><td>다세대주택</td><td class="num">165.2</td></tr>
+        <tr><td>주1</td><td>3층</td><td>철근콘크리트</td><td>다세대주택</td><td class="num">165.2</td></tr>
+        <tr id="d2-4"><td>주1</td><td>4층</td><td>철근콘크리트</td><td>제2종근린생활시설(사무소)</td><td class="num">160.8</td></tr>
+        <tr id="d2-v"><td colspan="5">변동사항: 옥상 무단 증축(조립식 패널 30㎡) — 위반건축물 표기</td></tr>
+      </table>
+    </div>
+    <div class="quiz" data-q='{"q":"4층에 방 3개짜리 \"집\"이 전세로 나왔습니다. 무엇이 문제일까요?","o":["문제없다 — 같은 건물이다","서류상 사무소라 주택이 아니다"],"a":1,"hl":["d2-4"],"e":"4층 용도가 <b>제2종근린생활시설(사무소)</b>입니다. 주거용으로 고쳐 쓰고 있어도 법적으로는 주택이 아니어서 전세대출·전세보증보험이 거절될 수 있고, 적발되면 원상복구 대상입니다."}'></div>
+    <div class="quiz" data-q='{"q":"대장 맨 위 \"위반건축물\" 표시는 무엇을 뜻할까요?","o":["오래된 건물이라는 뜻","허가 없이 증축하는 등 법을 어긴 부분이 있다"],"a":1,"hl":["d2-v"],"e":"옥상 무단 증축이 적발돼 <b>위반건축물</b>로 표기됐습니다. 고칠 때까지 이행강제금이 나올 수 있고, 대출·보증보험이 막히기도 합니다. 매수·전세 모두 피하거나, 해소 조건을 특약에 넣어야 합니다."}'></div>
+  </div>
+
+  <div class="card">
+    <h2>③ 토지이용계획확인원 — 땅에 걸린 규제</h2>
+    <p>재건축·재개발 가능성, 토지거래허가 여부, 지을 수 있는 건물 높이를 알려 줍니다.</p>
+    <div class="doc">
+      <div class="doc-h">토지이용계획확인원 <span>견본 · 서울 ○○구 ○○동 123</span></div>
+      <table>
+        <tr><th style="width:36%">구분</th><th>내용</th></tr>
+        <tr id="d3-a"><td>「국토의 계획 및 이용에 관한 법률」에 따른 지역·지구 등</td><td>제2종일반주거지역(7층이하) · 지구단위계획구역</td></tr>
+        <tr id="d3-b"><td>다른 법령 등에 따른 지역·지구 등</td><td>토지거래계약에관한허가구역 · 과밀억제권역</td></tr>
+      </table>
+    </div>
+    <div class="quiz" data-q='{"q":"이 땅에 있는 아파트를 산다면 먼저 챙겨야 할 것은?","o":["허가를 받고 직접 들어가 살 계획","아무것도 필요 없다"],"a":0,"hl":["d3-b"],"e":"<b>토지거래계약에관한허가구역</b>이 적혀 있습니다. 구청 허가를 받아야 하고, 허가 후 4개월 안에 입주해 2년을 직접 살아야 합니다. 전세를 끼고 사는 방식은 안 됩니다. 서울 전역은 2027년 6월 30일까지 지정돼 있습니다(2026.12.18 연장 발표)."}'></div>
+    <div class="quiz" data-q='{"q":"\"제2종일반주거지역(7층이하)\"는 무엇을 알려 줄까요?","o":["건물을 지을 수 있는 높이·밀도의 한계","집값 수준"],"a":0,"hl":["d3-a"],"e":"용도지역은 지을 수 있는 건물 종류와 용적률 범위를 정합니다. 서울시 조례 기준 용적률은 제1종일반주거 150%, 제2종 200%, 제3종 250% 이하입니다. \"7층이하\"처럼 층수 제한이 붙으면 재건축 때 높이 짓기가 더 어렵습니다."}'></div>
+    <div class="links">
+      <a href="부동산_일일학습_2026.html?lesson=i43">등기 절차 강의</a>
+      <a href="부동산_일일학습_2026.html?lesson=i62">전세사기 방지 체크리스트</a>
+      <a href="부동산_일일학습_2026.html?lesson=i47">전세사기 유형</a>
+      <a href="부동산_규제지도_2026.html">규제지역 지도</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 사례로 판단 ═══════════ -->
+<section class="pane" id="p-case">
+  <p class="intro">지식은 따로따로 있을 때보다 <b>한 사람의 결정</b> 안에서 묶일 때 쓸모가 생깁니다. 가상의 다섯 사람이 실제로 결정하는 과정을 단계별로 따라가 보세요. 계산은 부릿지 플래너와 같은 규칙(2026.11 기준)을 씁니다.</p>
+  <div class="case-pick" id="case-pick"></div>
+  <div class="card" id="case-body"></div>
+  <p class="muted">숫자는 연습용 가정입니다. 실제 대출 한도는 은행·신용도·물건에 따라 다르니, 내 숫자는 <a href="부동산_내집마련플래너_2026.html">내집마련 플래너</a>로 다시 계산하세요.</p>
+</section>
+
+<!-- ═══════════ 매도·갈아타기 ═══════════ -->
+<section class="pane" id="p-sell">
+  <p class="intro">사는 것보다 <b>파는 것</b>에서 세금 차이가 훨씬 큽니다. 언제, 어떤 순서로 팔지 미리 정해 두면 수천만 원이 달라집니다.</p>
+
+  <div class="card">
+    <h2>팔기 전에 확인할 세 가지 시점</h2>
+    <h3>① 세금 시점 — 비과세 요건을 채웠나</h3>
+    <ul>
+      <li><b>1세대 1주택 비과세</b>: 2년 이상 보유(취득할 때 조정대상지역이었다면 2년 거주도 필요). 양도가 <b>12억 원 이하</b>면 양도세가 없고, 12억 초과분에만 세금이 붙습니다.</li>
+      <li>보유·거주 기간이 몇 달 모자라면, 그 몇 달을 기다리는 것이 가장 큰 절세일 수 있습니다.</li>
+    </ul>
+    <h3>② 보유세 시점 — 6월 1일</h3>
+    <p>재산세·종부세는 <b>6월 1일</b>에 집을 가진 사람이 1년 치를 냅니다. 잔금일이 5월 31일이면 산 사람이, 6월 2일이면 판 사람이 그해 보유세를 냅니다. 그래서 "6월 전에 절세 매물이 나온다"는 말이 나옵니다.</p>
+    <h3>③ 시장 시점 — 매물과 거래량</h3>
+    <p>매물이 쌓이고 거래가 줄면 사는 사람이 가격을 정합니다. 급하게 팔아야 하는 상황을 만들지 않는 것이 가장 좋은 전략입니다.</p>
+    <div class="links">
+      <a href="부동산_일일학습_2026.html?lesson=253">253강 보유세 기준일 6월 1일</a>
+      <a href="부동산_일일학습_2026.html?lesson=249">249강 거래는 줄고 매물은 쌓일 때</a>
+      <a href="부동산_일일학습_2026.html?lesson=144">양도세 완전 정복 1강</a>
+      <a href="부동산_세금가이드_2026.html">양도세 계산기</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>일시적 2주택 — 갈아탈 때의 시간 제한</h2>
+    <p>새 집을 먼저 사고 기존 집을 나중에 팔면 잠시 2주택이 됩니다. 기한 안에 기존 집을 팔면 1주택처럼 대우받습니다.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>세금</th><th>기한</th><th>놓치면</th></tr>
+      <tr><td><b>취득세</b> (새 집 살 때)</td><td>새 집 취득 후 <b>3년 안</b>에 기존 집 처분</td><td>조정대상지역 2주택 중과(8%) 차액을 추징</td></tr>
+      <tr><td><b>양도세 비과세</b> (기존 집 팔 때)</td><td>두 집이 <b>모두 조정대상지역이면 2년</b>(2026.10.1 시행, 2026.8.3까지 취득·계약금 지급분은 3년), 그 밖에는 3년</td><td>비과세가 사라지고 양도세 과세</td></tr>
+    </table></div>
+    <div class="warn"><b>서울은 전역이 조정대상지역</b>입니다(2026.12.18 유지 결정). 서울 안에서 갈아타면 새 집 계약 시점에 따라 2년 기한이 적용될 수 있습니다. 기존 집도 1세대 1주택 비과세 요건(보유·거주)을 따로 채워야 합니다.</div>
+    <p>대출도 시간 제한이 있습니다. 수도권·규제지역에서 1주택자가 주담대를 받으려면 <b>기존 집을 처분하겠다는 약정</b>을 하고, 대출 후 6개월 안에 새 집에 전입해야 합니다. 처분 기한은 은행 약정서로 확인하세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>먼저 팔까, 먼저 살까</h2>
+    <div class="tscroll"><table class="t">
+      <tr><th style="width:18%">순서</th><th>좋은 점</th><th>위험</th><th style="width:26%">맞는 사람</th></tr>
+      <tr><td><b>먼저 팔기</b></td><td>자금이 확정돼 무리한 대출을 피함. 2주택 기한 걱정 없음</td><td>산 집 값이 그사이 오르면 손해. 잠시 머물 곳(전세·월세) 필요</td><td>집값이 내리는 흐름, 자금 여유가 적을 때</td></tr>
+      <tr><td><b>먼저 사기</b></td><td>원하는 집을 놓치지 않음</td><td>기존 집이 안 팔리면 기한·이자 부담. 급매로 싸게 팔 수 있음</td><td>집값이 오르는 흐름, 기존 집이 잘 팔리는 단지일 때</td></tr>
+      <tr><td><b>같은 날 맞추기</b></td><td>이사 한 번, 공백 없음</td><td>한쪽 잔금이 밀리면 연쇄로 꼬임</td><td>매수인·매도인 일정이 확실할 때</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>파는 과정 — 계약부터 신고까지</h2>
+    <ol class="tl">
+      <li><b>시세 확인</b><span>최근 실거래가와 같은 단지 매물 호가를 함께 봅니다. 호가만 보고 가격을 정하면 오래 안 팔립니다.</span></li>
+      <li><b>중개 의뢰</b><span>중개수수료는 법정 상한 안에서 협의합니다. → <a href="부동산_일일학습_2026.html?lesson=i23">중개수수료 강의</a></span></li>
+      <li><b>가계약금·계약</b><span>가계약금을 받으면 계약이 성립한 것으로 볼 수 있습니다. 계약 해제 조건(배액 배상)을 이해하고 받습니다. → <a href="부동산_일일학습_2026.html?lesson=i42">계약 해제·해지</a></span></li>
+      <li><b>잔금 날</b><span>받은 돈으로 내 대출을 갚고 근저당을 지웁니다. 관리비·선수관리비(관리비 예치금)·장기수선충당금은 날짜 기준으로 정산합니다.</span></li>
+      <li><b>양도세 신고</b><span>양도일(보통 잔금일)이 속한 달의 말일부터 2개월 안에 예정신고합니다. 비과세라도 12억 초과 고가주택이면 신고가 필요합니다.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ 새 아파트 입주 ═══════════ -->
+<section class="pane" id="p-move">
+  <p class="intro">청약 당첨은 시작일 뿐입니다. 계약부터 입주까지 2~3년 동안 <b>돈이 나가는 순서</b>와 <b>하자를 잡는 순서</b>를 미리 알아 두세요.</p>
+
+  <div class="card">
+    <h2>당첨부터 입주까지</h2>
+    <ol class="tl">
+      <li><b>계약 — 계약금</b><span>보통 분양가의 10%. 당첨 직후라 현금이 필요합니다.</span></li>
+      <li><b>중도금 — 공사 기간</b><span>보통 분양가의 60%를 여러 번 나눠 냅니다. 대부분 중도금 집단대출로 내고, 이자는 단지마다 다릅니다(이자후불제 등).</span></li>
+      <li><b>사전점검(사전방문)</b><span>입주지정기간이 시작되기 <b>45일 전까지</b> 사업주체가 2일 이상 진행합니다. 여기서 지적한 하자는 원칙적으로 <b>입주 전까지</b> 보수해야 합니다.</span></li>
+      <li><b>입주지정기간 — 잔금</b><span>잔금(보통 30%)을 내고 열쇠를 받습니다. 대부분 잔금대출로 중도금 대출을 갚습니다. 이때 시세·소득 기준으로 대출이 다시 심사됩니다.</span></li>
+      <li><b>소유권 이전 등기·취득세</b><span>취득세는 취득일(보통 잔금일)부터 60일 안에 신고·납부합니다.</span></li>
+      <li><b>전입신고</b><span>이사한 날부터 14일 안에. 대출 약정(6개월 안 전입)이 있다면 그 기한도 지킵니다.</span></li>
+    </ol>
+    <div class="warn"><b>잔금 때 대출이 줄어들 수 있습니다.</b> 계약할 때와 잔금 때 사이에 대출 규제·금리·내 소득이 바뀌면 잔금대출이 예상보다 적게 나옵니다. 계약 때부터 "대출이 덜 나오면 얼마를 더 마련할 수 있나"를 계산해 두세요. 아래 사례 5에서 연습합니다.</div>
+  </div>
+
+  <div class="card" id="checklist">
+    <h2>사전점검 체크리스트</h2>
+    <p class="muted">점검 날 휴대폰으로 열고 하나씩 체크하세요. 이 기기에 저장됩니다.</p>
+    <div class="ck-prog"><div class="pb"><i id="ck-bar"></i></div><span id="ck-n">0 / 0</span><button style="margin:0;border:0;background:none;color:var(--t3);cursor:pointer;font-size:.8rem;text-decoration:underline" id="ck-reset">처음부터</button></div>
+    <div id="ck-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>하자가 남았을 때</h2>
+    <ul>
+      <li>사전점검에서 지적한 하자는 사업주체가 입주 전까지 보수하는 것이 원칙입니다. 지적 내용은 사진과 함께 남겨 두세요.</li>
+      <li>입주 후에 발견한 하자도 공사 종류별 <b>담보책임기간(2~10년)</b> 안이면 보수를 청구할 수 있습니다.</li>
+      <li>시공사가 응하지 않으면 국토교통부 <b>하자심사·분쟁조정위원회</b>에 신청할 수 있습니다.</li>
+    </ul>
+    <h3>입주 때 함께 정리할 돈</h3>
+    <ul>
+      <li><b>선수관리비(관리비 예치금)</b>: 첫 입주 때 소유자가 냅니다. 나중에 팔 때 매수인에게 받아 정산합니다.</li>
+      <li><b>장기수선충당금</b>: 소유자가 부담하는 돈입니다. 세입자가 관리비로 냈다면 이사 나갈 때 집주인에게 돌려받을 수 있습니다.</li>
+    </ul>
+    <p class="src">사전방문 시기·하자 보수 원칙: 국토교통부 보도자료, 주택법 제48조의2. 담보책임기간: 공동주택관리법 제36조.</p>
+    <div class="links">
+      <a href="부동산_청약가이드_2026.html">청약 가이드</a>
+      <a href="부동산_일일학습_2026.html?lesson=i71">분양권과 입주권</a>
+      <a href="부동산_일일학습_2026.html?lesson=i69">관리비 이해</a>
+      <a href="부동산_일일학습_2026.html?lesson=154">공공택지부터 입주까지</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 더 알아보기 ═══════════ -->
+<section class="pane" id="p-more">
+  <p class="intro">아파트 매매 말고도 알아 두면 좋은 주제입니다. <b>부모님 세대의 집</b>, 그리고 <b>함정이 많은 상품</b>들입니다.</p>
+
+  <div class="card">
+    <h2>주택연금 — 집에 살면서 매달 연금 받기</h2>
+    <p>집을 담보로 맡기고 평생(또는 정한 기간) 매달 돈을 받는 제도입니다. 한국주택금융공사(HF)가 보증합니다. 살던 집에서 계속 살 수 있다는 점이 집을 팔고 작은 집으로 옮기는 것과 가장 큰 차이입니다.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th style="width:26%">요건</th><th>내용</th></tr>
+      <tr><td>나이</td><td>부부 중 한 명이 만 55세 이상</td></tr>
+      <tr><td>집값</td><td>부부 합산 공시가격 <b>12억 원 이하</b> (2023.10.12 신규 신청분부터 9억 → 12억으로 확대). 다주택자도 합산 12억 이하면 가능</td></tr>
+      <tr><td>월 지급금</td><td>가입할 때 나이와 집값(시세·감정가 등)으로 정해집니다. 나이가 많을수록, 집값이 높을수록 많습니다</td></tr>
+    </table></div>
+    <div class="note"><b>판단 포인트</b> — 주택연금은 "집을 자녀에게 물려줄지, 내 노후에 쓸지"의 선택입니다. 부부가 모두 세상을 떠난 뒤 집을 처분해 정산하고, 남는 돈은 상속인에게 갑니다. 가입 전 HF 누리집의 예상 월 지급금 조회로 다운사이징(작은 집으로 옮겨 차액 쓰기)과 비교해 보세요.</div>
+    <p class="src">출처: 한국주택금융공사 주택연금 가입요건 안내. 세부 조건은 바뀔 수 있으니 신청 전 HF에서 확인하세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>상속과 증여 — 집을 물려줄 때의 기본</h2>
+    <ul>
+      <li><b>증여</b>는 살아 있을 때, <b>상속</b>은 세상을 떠난 뒤 넘기는 것입니다. 세율은 둘 다 10~50%입니다.</li>
+      <li>증여는 <b>10년 단위로 합산</b>합니다. 10년 동안 공제되는 금액: 배우자 6억 원, 성인 자녀 5,000만 원, 미성년 자녀 2,000만 원.</li>
+      <li>집값이 낮을 때 증여하면 세금이 줄지만, 증여받은 집에도 취득세가 붙고 받은 사람의 주택 수가 늘어 대출·청약에 영향을 줍니다.</li>
+      <li>상속은 일괄공제 5억 원(배우자가 있으면 더 큼)이 있어, 집 한 채만 있는 경우 상속세가 없거나 적은 경우가 많습니다.</li>
+    </ul>
+    <div class="links"><a href="부동산_일일학습_2026.html?lesson=i36">상속·증여 절세법 강의</a><a href="부동산_세금가이드_2026.html">세금 가이드</a></div>
+  </div>
+
+  <div class="card">
+    <h2>오피스텔 · 생활숙박시설 · 지식산업센터 — 함정 비교</h2>
+    <p>아파트보다 싸 보이거나 수익률이 높아 보이지만, <b>법적 용도</b> 때문에 생기는 함정이 있습니다.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th style="width:17%">상품</th><th>법적 성격</th><th>주의할 점</th></tr>
+      <tr><td><b>오피스텔</b></td><td>업무시설. 주거용으로 쓰면 세금에서는 주택으로 봄</td><td>취득세 4.6%(아파트 1~3%보다 높음) · 주거용이면 주택 수에 들어가 다른 집 세금에 영향 · 전용률이 낮아 같은 면적이라도 실제 공간이 좁음 · 아파트보다 시세가 덜 오르는 경향</td></tr>
+      <tr><td><b>생활숙박시설</b><br><span class="muted">(레지던스)</span></td><td>숙박시설. <b>주거용으로 쓸 수 없음</b></td><td>숙박업 신고나 오피스텔 용도변경 없이 살면 이행강제금 대상. 정부는 2025년 9월까지 숙박업 예비신청·용도변경을 신청한 소유자에 한해 이행강제금 부과를 <b>2027년 말까지 유예</b>. 용도변경은 주차·소방 기준 때문에 어려운 곳이 많음</td></tr>
+      <tr><td><b>지식산업센터</b></td><td>공장·사무실 성격. <b>주거 불가</b></td><td>입주할 수 있는 업종이 정해져 있어 아무 사업자나 쓸 수 없음 · 분양계약만으로 입주 자격이 보장되지 않음 · 공실이 많은 지역이 있어 임대가 안 될 위험</td></tr>
+    </table></div>
+    <div class="warn"><b>"수익률 6%", "임대 보장"</b> 같은 광고는 분양가가 비쌀 때 흔히 붙습니다. 주변 실제 임대료와 공실, 되팔 때 시세를 직접 확인하세요.</div>
+    <p class="src">생활숙박시설: 국토교통부 생활숙박시설 합법사용 지원방안(2024.10). 지식산업센터: 산업집적법상 입주 업종 제한.</p>
+    <div class="links"><a href="부동산_일일학습_2026.html?lesson=i30">오피스텔 투자 분석</a><a href="부동산_일일학습_2026.html?lesson=i48">주택 유형 비교</a></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+// ─── 탭: #basic 같은 주소로 바로 열기 ───
+(function () {
+  var TABS = ['basic', 'area', 'docs', 'case', 'sell', 'move', 'more'];
+  function show(t, push) {
+    if (TABS.indexOf(t) < 0) t = 'basic';
+    document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + t); });
+    if (push) { history.replaceState(null, '', '#' + t); window.scrollTo({ top: document.getElementById('tabs').offsetTop - 50, behavior: 'smooth' }); }
+  }
+  document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest('.tab'); if (b) show(b.dataset.t, true); });
+  document.addEventListener('click', function (e) { var a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); show(a.dataset.go, true); } });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+  show(location.hash.slice(1), false);
+})();
+
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+// ─── 서류 퀴즈 ───
+document.querySelectorAll('.quiz').forEach(function (el) {
+  var d = JSON.parse(el.dataset.q);
+  el.innerHTML = '<div class="qq">Q. ' + d.q + '</div><div class="opts">' +
+    d.o.map(function (o, i) { return '<button data-i="' + i + '">' + o + '</button>'; }).join('') + '</div><div class="ex">' + d.e + '</div>';
+  el.querySelectorAll('button').forEach(function (b) {
+    b.onclick = function () {
+      var i = +b.dataset.i;
+      el.querySelectorAll('button').forEach(function (x) { x.classList.remove('right', 'wrong'); });
+      b.classList.add(i === d.a ? 'right' : 'wrong');
+      el.querySelectorAll('button')[d.a].classList.add('right');
+      el.classList.add('done');
+      (d.hl || []).forEach(function (id) { var r = document.getElementById(id); if (r) r.classList.add('hit'); });
+    };
+  });
+});
+
+// ─── 두 단지 비교 점수표 ───
+(function () {
+  var ITEMS = [
+    ['입지', 'job', '직장·업무지구까지 시간', '대중교통 기준 출퇴근 시간'],
+    ['입지', 'sub', '지하철역 거리', '걸어서 10분 안이면 높게'],
+    ['입지', 'fut', '앞으로의 교통·개발', '착공한 것만 점수에 넣기'],
+    ['생활', 'sch', '학교·학원가', '배정 초등학교까지 안전하게 걸어가는지'],
+    ['생활', 'life', '생활 편의', '마트·병원·공원'],
+    ['생활', 'quiet', '조용함·쾌적함', '큰길·철길 소음, 경사'],
+    ['단지', 'size', '단지 규모', '세대수가 많으면 거래가 많고 시세가 분명'],
+    ['단지', 'age', '연식·관리 상태', '신축일수록, 관리가 잘될수록 높게'],
+    ['단지', 'park', '주차·커뮤니티', '세대당 주차 대수'],
+    ['단지', 'land', '대지지분·용적률', '재건축 여지 (오래된 단지에서 중요)'],
+    ['우리 집', 'unit', '동·향·층', '남향, 막힘 없는 동, 중간층 이상'],
+    ['우리 집', 'plan', '평면·내부 상태', '판상형·방 배치, 수리 필요 정도']
+  ];
+  var W = {
+    live: { job: 3, sub: 3, fut: 1, sch: 2, life: 3, quiet: 3, size: 1, age: 2, park: 2, land: 1, unit: 2, plan: 3 },
+    kid:  { job: 2, sub: 2, fut: 1, sch: 3, life: 2, quiet: 3, size: 2, age: 2, park: 2, land: 1, unit: 2, plan: 2 },
+    inv:  { job: 3, sub: 3, fut: 2, sch: 2, life: 2, quiet: 1, size: 3, age: 2, park: 1, land: 3, unit: 2, plan: 1 }
+  };
+  var MODE_LABEL = { live: '실거주 중심', kid: '아이 키우는 집', inv: '나중에 팔 때 중심' };
+  var GRP_KEY = { '입지': 'loc', '생활': 'life', '단지': 'cx', '우리 집': 'unit' };
+  var S = store.get('buridge-guide-score', { m: 'live', a: {}, b: {}, na: 'A 단지', nb: 'B 단지' });
+  var opt = function (v) { return '<option value="">-</option>' + [1, 2, 3, 4, 5].map(function (n) { return '<option' + (v == n ? ' selected' : '') + '>' + n + '</option>'; }).join(''); };
+  var g = '';
+  document.getElementById('sc-rows').innerHTML = ITEMS.map(function (it) {
+    var head = it[0] !== g ? '<div class="sc-grp">' + it[0] + '</div>' : ''; g = it[0];
+    return head + '<div class="sc-row"><div class="q">' + it[2] + '<small>' + it[3] + '</small></div>' +
+      '<select data-s="a" data-k="' + it[1] + '" aria-label="' + it[2] + ' 첫째 단지">' + opt(S.a[it[1]]) + '</select>' +
+      '<select data-s="b" data-k="' + it[1] + '" aria-label="' + it[2] + ' 둘째 단지">' + opt(S.b[it[1]]) + '</select></div>';
+  }).join('');
+  var na = document.getElementById('sc-na'), nb = document.getElementById('sc-nb');
+  na.value = S.na; nb.value = S.nb;
+  function calc() {
+    var w = W[S.m], tot = { a: 0, b: 0 }, max = 0, filled = 0, grp = {};
+    ITEMS.forEach(function (it) {
+      var k = it[1], gk = it[0];
+      grp[gk] = grp[gk] || { a: 0, b: 0, m: 0 };
+      grp[gk].m += 5 * w[k]; max += 5 * w[k];
+      ['a', 'b'].forEach(function (s) { var v = +S[s][k] || 0; if (v) filled++; tot[s] += v * w[k]; grp[gk][s] += v * w[k]; });
+    });
+    var pa = Math.round(tot.a / max * 100), pb = Math.round(tot.b / max * 100);
+    document.getElementById('sc-res').innerHTML =
+      '<div class="sc-box' + (pa > pb ? ' win' : '') + '"><div class="muted">' + esc(S.na) + '</div><div class="n">' + pa + '</div><div class="muted">100점 만점</div></div>' +
+      '<div class="sc-box' + (pb > pa ? ' win' : '') + '"><div class="muted">' + esc(S.nb) + '</div><div class="n">' + pb + '</div><div class="muted">100점 만점</div></div>';
+    document.getElementById('sc-bars').innerHTML = Object.keys(grp).map(function (k) {
+      var x = grp[k];
+      return '<div class="bar"><span>' + k + '</span><i class="a" style="width:' + Math.round(x.a / x.m * 100) + '%"></i><i class="b" style="width:' + Math.round(x.b / x.m * 100) + '%"></i></div>';
+    }).join('') + '<div class="muted" style="margin-top:4px">파란 막대 ' + esc(S.na) + ' · 회색 막대 ' + esc(S.nb) + '</div>';
+    var msg;
+    if (filled < ITEMS.length * 2) msg = '<b>' + MODE_LABEL[S.m] + '</b> 기준입니다. 두 단지의 모든 항목(' + (ITEMS.length * 2 - filled) + '칸 남음)을 채우면 비교가 정확해집니다.';
+    else if (Math.abs(pa - pb) <= 3) msg = '점수가 거의 같습니다. 이럴 때는 <b>가격</b>이 결정합니다. 같은 돈이면 입지(바꿀 수 없는 것) 점수가 높은 쪽을 고르세요.';
+    else {
+      var win = pa > pb ? S.na : S.nb, lose = pa > pb ? S.nb : S.na;
+      var locA = grp['입지'].a, locB = grp['입지'].b, winLoc = pa > pb ? locA >= locB : locB >= locA;
+      msg = '<b>' + esc(win) + '</b>이(가) ' + MODE_LABEL[S.m] + ' 기준으로 앞섭니다. ' + (winLoc ? '입지에서도 앞서 있어 가격 차이가 크지 않다면 좋은 선택입니다.' : '다만 <b>입지 점수는 ' + esc(lose) + '이(가) 더 높습니다.</b> 내부 상태처럼 돈으로 고칠 수 있는 항목 때문에 이긴 것은 아닌지 확인하세요.') + ' 점수 차이만큼 가격 차이가 나는지도 함께 보세요.';
+    }
+    document.getElementById('sc-msg').innerHTML = msg;
+    store.set('buridge-guide-score', S);
+  }
+  function esc(s) { return String(s).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); }
+  document.getElementById('sc-rows').addEventListener('change', function (e) { var t = e.target; if (t.dataset.s) { S[t.dataset.s][t.dataset.k] = t.value; calc(); } });
+  na.oninput = function () { S.na = na.value || 'A 단지'; calc(); };
+  nb.oninput = function () { S.nb = nb.value || 'B 단지'; calc(); };
+  var modeEl = document.getElementById('sc-mode');
+  modeEl.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === S.m); });
+  modeEl.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.m = b.dataset.m; modeEl.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); calc(); };
+  calc();
+})();
+
+// ─── 사례 — 계산 규칙은 내집마련 플래너와 같음 (2026.11 기준) ───
+var DSR_CAP = 0.40, TERM = 30;
+function pmtF(r, n) { if (r <= 0) return 1 / n; return r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1); }
+function dsrLoan(income, existRepay, rate, addStress) { var maxMo = income * DSR_CAP / 12 - existRepay; return maxMo <= 0 ? 0 : maxMo / pmtF((rate + addStress) / 12, TERM * 12); }
+function capOf(price) { return price <= 15e8 ? 6e8 : price <= 25e8 ? 4e8 : 2e8; } // 수도권·규제지역 주담대 금액 한도 (10·15 대책)
+function acqTax(price, firstHome) { // 1주택 일반세율 + 지방교육세(세율의 10%), 생애최초 12억 이하 최대 200만 원 감면
+  var rate = price <= 6e8 ? 0.01 : price <= 9e8 ? (price * 2 / 3e8 - 3) / 100 : 0.03;
+  var base = price * rate, tax = base * 1.1;
+  if (firstHome && price <= 12e8) tax -= Math.min(base, 2e6);
+  return tax;
+}
+function agentFee(price) { if (price < 2e8) return Math.min(price * 0.005, 8e5); if (price < 9e8) return price * 0.004; if (price < 12e8) return price * 0.005; if (price < 15e8) return price * 0.006; return price * 0.007; }
+function regCost(price) { return Math.max(15e5, price * 0.0012); }
+function won(v) { // 1억 2,345만 원
+  var neg = v < 0; v = Math.abs(Math.round(v / 1e4)); var e = Math.floor(v / 1e4), m = v % 1e4;
+  return (neg ? '−' : '') + (e ? e + '억' + (m ? ' ' : '') : '') + (m ? m.toLocaleString() + '만' : '') + (e || m ? ' 원' : '0원');
+}
+
+var CASES = [
+  { k: 1, name: '첫 집 — 서울 12억', build: function () {
+    var price = 12e8, own = 4e8, inc = 1e8, rate = 0.054, st = 0.03;
+    var ltv = price * 0.7, cap = capOf(price), dsr = dsrLoan(inc, 0, rate, st), loan = Math.min(ltv, cap, dsr);
+    var tax = acqTax(price, true), fee = agentFee(price), reg = regCost(price), need = price - loan + tax + fee + reg;
+    // 자기 돈 4억으로 살 수 있는 최대 가격 (DSR이 한도를 정하는 구간)
+    var lo = 3e8, hi = 15e8; for (var i = 0; i < 50; i++) { var p = (lo + hi) / 2, l = Math.min(p * 0.7, capOf(p), dsr); if (p - l + acqTax(p, true) + agentFee(p) + regCost(p) <= own) lo = p; else hi = p; }
+    var dsr44 = dsrLoan(inc, 0, 0.044, st);
+    return {
+      who: [['맞벌이 부부', '30대, 무주택, 생애최초'], [won(inc), '부부 합산 연소득'], [won(own), '모은 돈'], ['서울 아파트 12억', '규제지역·토허구역']],
+      steps: [
+        ['LTV로 본 한도', '서울은 규제지역이라 LTV 40%지만, <b>생애최초는 70%</b>입니다.', '12억 × 70% = <b>' + won(ltv) + '</b>'],
+        ['금액 한도', '수도권·규제지역은 집값 15억 이하면 주담대가 <b>최대 6억</b>입니다(10·15 대책).', '한도 = <b>' + won(cap) + '</b>'],
+        ['DSR로 본 한도', '연소득의 40%까지만 1년 원리금으로 쓸 수 있습니다. 한도 계산 때는 금리에 <b>스트레스 금리 3.0%p</b>를 더합니다(변동금리 기준).', '금리 5.4% + 3.0%p = 8.4%로 30년 원리금균등 → <b>' + won(dsr) + '</b>'],
+        ['실제 한도 = 셋 중 가장 작은 값', 'LTV ' + won(ltv) + ', 금액 한도 ' + won(cap) + ', DSR ' + won(dsr) + ' 중 가장 작은 값이 실제 한도입니다. 이 부부는 <b>소득(DSR)</b>이 발목을 잡습니다.', '대출 가능액 ≈ <b>' + won(loan) + '</b>'],
+        ['필요한 현금', '집값에서 대출을 빼고, 취득세(생애최초 200만 원 감면 반영)·중개수수료(상한)·등기비를 더합니다.', '12억 − ' + won(loan) + ' + 취득세 ' + won(tax) + ' + 수수료 ' + won(fee) + ' + 등기 약 ' + won(reg) + ' = <b>' + won(need) + '</b><br>모은 돈 4억 → <b>' + won(need - own) + ' 부족</b>']
+      ],
+      verdict: ['지금은 12억 집이 어렵습니다', '이 조건으로 살 수 있는 집값은 약 <b>' + won(lo) + '</b>까지입니다. 방법은 세 가지입니다. ① 가격대를 낮추거나 ② 금리가 낮은 대출을 찾거나(같은 소득에 금리 4.4%면 DSR 한도 ' + won(dsr44) + ') ③ 고정형 대출처럼 스트레스 금리가 덜 붙는 상품을 비교합니다. <b>교훈: 소득이 한도를 정하는 경우가 많습니다. 집값보다 DSR을 먼저 계산하세요.</b>']
+    };
+  } },
+  { k: 2, name: '전세 살까, 살까', build: function () {
+    var price = 9e8, dep = 5e8, rate = 0.044, opp = 0.03, hold = 2e6;
+    var loan = price - dep, interest = loan * rate, oppBuy = dep * opp, buyYear = interest + oppBuy + hold, rentYear = dep * opp;
+    var once = acqTax(price, false) + agentFee(price) + regCost(price), gap = buyYear - rentYear, be = gap / price * 100;
+    var be5 = (gap + once / 5) / price * 100;
+    return {
+      who: [['직장인 부부', '전세 5억에 사는 중'], ['보증금 5억', '돌려받아 집 사는 데 쓸 돈'], ['같은 단지 매매 9억', '대출 4억 필요'], ['대출 금리 4.4%', '예금 금리는 3%로 가정']],
+      steps: [
+        ['전세의 1년 비용', '전세는 공짜가 아닙니다. 보증금 5억을 예금에 넣었다면 받았을 이자가 비용입니다(기회비용).', '5억 × 3% = <b>' + won(rentYear) + '</b> / 년'],
+        ['매수의 1년 비용', '대출 이자 + 내 돈 5억의 기회비용 + 보유세(이 집은 연 200만 원으로 가정).', '이자 ' + won(interest) + ' + 기회비용 ' + won(oppBuy) + ' + 보유세 ' + won(hold) + ' = <b>' + won(buyYear) + '</b> / 년'],
+        ['한 번만 드는 돈', '살 때 한 번 내는 취득세·중개수수료·등기비도 있습니다.', '취득세 + 수수료 + 등기 ≈ <b>' + won(once) + '</b>'],
+        ['본전이 되는 집값 상승률', '매수가 매년 더 내는 돈만큼 집값이 올라야 본전입니다.', '1년 차이 ' + won(gap) + ' ÷ 9억 = 연 <b>' + be.toFixed(1) + '%</b><br>한 번 드는 돈까지 5년에 나눠 넣으면 연 <b>' + be5.toFixed(1) + '%</b>']
+      ],
+      verdict: ['집값이 연 ' + be5.toFixed(1) + '% 넘게 오를 거라 보면 매수, 아니면 전세', '돈만 보면 이렇게 정리됩니다. 돈 말고도 따질 것이 있습니다. 매수는 2년마다 이사·보증금 걱정이 없고, 전세는 집값이 내릴 때 손실이 없습니다. 반대로 전세는 <b>보증금을 떼일 위험</b>(서류 읽기 탭)이 있고, 매수는 집값이 내리면 손실이 납니다. <b>교훈: "전세는 돈이 안 든다"가 아니라, 두 선택의 1년 비용을 같은 기준으로 비교하세요.</b>']
+    };
+  } },
+  { k: 3, name: '갈아타기 — 9억 → 15억', build: function () {
+    var nw = 15e8, heavy = nw * (0.08 + 0.004), normal = acqTax(nw, false);
+    return {
+      who: [['40대 1주택자', '서울 9억 아파트 보유'], ['새 집 15억', '서울, 2026년 12월 계약'], ['기존 집', '10년 보유·거주'], ['두 집 모두', '조정대상지역']],
+      steps: [
+        ['대출 — 처분 약정', '수도권·규제지역 1주택자는 <b>기존 집을 팔겠다는 약정</b>을 해야 주담대를 받을 수 있습니다. LTV 40%, 15억 이하 금액 한도 6억.', '15억 × 40% = <b>' + won(nw * 0.4) + '</b> (금액 한도 6억 이내) — DSR도 따로 확인'],
+        ['취득세 — 3년 안에 팔면 일반세율', '새 집을 사는 순간 일시적 2주택입니다. <b>3년 안</b>에 기존 집을 팔면 중과 없이 일반세율(3%대)입니다.', '일반세율 ≈ <b>' + won(normal) + '</b> vs 중과 8% ≈ <b>' + won(heavy) + '</b><br>차이 <b>' + won(heavy - normal) + '</b>'],
+        ['양도세 비과세 — 이 경우 2년', '두 집 모두 조정대상지역이고 2026.10.1 이후 계약이라, 기존 집을 <b>새 집 취득 후 2년 안</b>에 팔아야 비과세입니다.', '기존 집 9억 ≤ 12억 → 기한 안에 팔면 <b>양도세 0원</b>'],
+        ['순서 정하기', '집값이 내리는 흐름(2026.12 서울 3주 연속 하락)에서는 기존 집이 안 팔릴 위험이 큽니다. 먼저 팔고 사는 것이 안전하지만, 원하는 집을 놓칠 수 있습니다.', '먼저 사기 → 2년 기한 + 처분 약정 기한 관리 필수']
+      ],
+      verdict: ['기한을 달력에 적어 두고 움직이세요', '이 사람이 가장 조심할 것은 <b>세 개의 기한</b>입니다. 양도세 비과세 2년, 취득세 3년, 은행 처분 약정 기한. 가장 짧은 기한에 맞춰 기존 집 매도를 시작해야 합니다. <b>교훈: 갈아타기는 "얼마에 사나"보다 "언제까지 파나"가 세금을 정합니다.</b>']
+    };
+  } },
+  { k: 4, name: '빌라 전세 계약 직전', build: function () {
+    var mkt = 3.2e8, max = 1.2e8, dep = 2e8, sum = max + dep, safe = mkt * 0.7;
+    return {
+      who: [['20대 사회초년생', '첫 독립'], ['빌라 전세 2억', '역 가까움, 신축 느낌'], ['비슷한 빌라 매매', '약 3억2,000만 원'], ['등기부 을구', '근저당 채권최고액 1억2,000만 원']],
+      steps: [
+        ['등기부 — 앞선 빚', '을구의 근저당 채권최고액이 1억2,000만 원입니다. 경매가 되면 은행이 나보다 먼저 받아 갑니다.', '선순위 ' + won(max)],
+        ['내 보증금까지 합치면', '앞선 빚 + 내 보증금을 시세와 비교합니다.', won(max) + ' + ' + won(dep) + ' = <b>' + won(sum) + '</b> → 시세의 <b>' + Math.round(sum / mkt * 100) + '%</b>'],
+        ['안전 기준과 비교', '부릿지 기준은 선순위 채권최고액 + 보증금이 시세의 70% 이하입니다.', '시세 70% = ' + won(safe) + ' → <b>' + won(sum - safe) + ' 초과</b>'],
+        ['건축물대장도 확인', '같은 건물 대장을 떼 보니 이 호실이 <b>제2종근린생활시설(사무소)</b>로 되어 있다면? 주택이 아니라서 전세대출·전세보증보험이 거절될 수 있습니다.', '용도 확인 → 근생이면 계약하지 않음']
+      ],
+      verdict: ['이 집은 계약하지 않는 것이 맞습니다', '보증금을 다 돌려받지 못할 위험이 큽니다. 꼭 들어가고 싶다면 <b>보증금을 크게 낮추거나</b>, 잔금 때 근저당을 갚고 지우는 조건을 특약에 넣고, 전세보증보험 가입이 되는지 먼저 확인합니다. <b>교훈: 전세는 "집"이 아니라 "집주인의 빚"을 보고 계약합니다.</b>']
+    };
+  } },
+  { k: 5, name: '청약 당첨 후 잔금', build: function () {
+    var price = 8e8, down = price * 0.1, mid = price * 0.6, rest = price * 0.3, inc = 0.8e8, rate = 0.054, st = 0.03;
+    var dsr = dsrLoan(inc, 0, rate, st), ltv = price * 0.7, loan = Math.min(ltv, capOf(price), dsr);
+    var needAtEnd = price - down - loan, tax = acqTax(price, true);
+    var dsrUp = dsrLoan(inc, 0, rate + 0.01, st);
+    return {
+      who: [['30대 신혼부부', '수도권 규제지역 청약 당첨'], ['분양가 8억', '생애최초'], [won(inc), '부부 합산 연소득'], ['잔금까지', '약 2년 6개월']],
+      steps: [
+        ['계약금 — 현금', '당첨 직후 분양가의 10%를 현금으로 냅니다.', '8억 × 10% = <b>' + won(down) + '</b>'],
+        ['중도금 — 집단대출', '공사 기간에 60%를 나눠 냅니다. 대부분 중도금 집단대출로 냅니다.', '8억 × 60% = <b>' + won(mid) + '</b> (대출)'],
+        ['잔금 — 대출을 다시 받는다', '입주 때 잔금 30%를 내고, <b>잔금대출로 중도금 대출을 갚습니다.</b> 이때 LTV·DSR을 다시 심사합니다.', 'LTV 70% ' + won(ltv) + ' · 금액 한도 ' + won(capOf(price)) + ' · DSR ' + won(dsr) + ' → 잔금대출 <b>' + won(loan) + '</b>'],
+        ['잔금 날 필요한 현금', '분양가 − 계약금(이미 냄) − 잔금대출. 취득세도 함께 준비합니다.', '8억 − ' + won(down) + ' − ' + won(loan) + ' = <b>' + won(needAtEnd) + '</b> + 취득세 약 ' + won(tax)],
+        ['금리가 1%p 오르면?', '2년 반 사이 금리가 오르면 DSR 한도가 줄어듭니다.', '금리 6.4% 가정 → DSR 한도 <b>' + won(dsrUp) + '</b>, 필요한 현금 <b>' + won(dsr - dsrUp) + '</b> 더']
+      ],
+      verdict: ['잔금 날 현금 ' + won(needAtEnd + tax) + ' + 여유분을 2년 반 동안 준비', '청약은 당첨보다 <b>잔금</b>이 어렵습니다. 계약금만 있으면 시작할 수 있지만, 잔금 때 대출이 예상보다 적게 나오면 웃돈을 받고 팔거나(전매 제한 확인) 계약금을 잃을 수 있습니다. <b>교훈: 청약 넣기 전에 "잔금 날 필요한 현금"을 먼저 계산하세요.</b>']
+    };
+  } }
+];
+(function () {
+  var pick = document.getElementById('case-pick'), body = document.getElementById('case-body');
+  pick.innerHTML = CASES.map(function (c, i) { return '<button data-i="' + i + '">사례 ' + c.k + ' · ' + c.name + '</button>'; }).join('');
+  function open(i) {
+    var c = CASES[i], d = c.build(), shown = 1;
+    pick.querySelectorAll('button').forEach(function (b, j) { b.classList.toggle('on', j === i); });
+    body.innerHTML = '<h2>사례 ' + c.k + ' · ' + c.name + '</h2><div class="who">' + d.who.map(function (w) { return '<div><b>' + w[0] + '</b>' + w[1] + '</div>'; }).join('') + '</div>' +
+      d.steps.map(function (s, j) { return '<div class="step' + (j ? ' hide' : '') + '"><div class="sn">' + (j + 1) + '단계</div><h4>' + s[0] + '</h4><div>' + s[1] + '</div><div class="calc">' + s[2] + '</div></div>'; }).join('') +
+      '<button class="next-btn" id="case-next">다음 단계 보기 →</button>' +
+      '<div class="verdict" id="case-v" style="display:none"><div class="vh">판단: ' + d.verdict[0] + '</div><div>' + d.verdict[1] + '</div></div>';
+    var steps = body.querySelectorAll('.step'), nx = document.getElementById('case-next');
+    nx.onclick = function () {
+      if (shown < steps.length) { steps[shown].classList.remove('hide'); shown++; if (shown === steps.length) nx.textContent = '판단 보기 →'; }
+      else { document.getElementById('case-v').style.display = ''; nx.style.display = 'none'; }
+    };
+  }
+  pick.onclick = function (e) { var b = e.target.closest('button'); if (b) open(+b.dataset.i); };
+  open(0);
+})();
+
+// ─── 사전점검 체크리스트 ───
+(function () {
+  var L = [
+    ['준비물', ['마스킹테이프·포스트잇 (하자 위치 표시)', '수평계 앱·줄자', '휴대폰 충전기 (콘센트 확인용)', '손전등', '도면·옵션 계약서']],
+    ['현관·거실', ['현관문 잠금장치·도어클로저 작동', '바닥재 들뜸·찍힘·이음새', '벽지 들뜸·오염·이음새', '걸레받이·몰딩 마감', '콘센트·스위치 전부 작동']],
+    ['방', ['방문 여닫힘·닫힌 뒤 틈', '붙박이장 문·서랍 수평', '창틀 실리콘·방충망']],
+    ['주방', ['싱크대 상판·문짝 수평과 흠집', '수전 물 새는지, 배수 빠짐', '후드·인덕션 등 옵션 작동', '타일 들뜸 (두드려서 빈 소리)']],
+    ['욕실', ['배수구 물 고임 (물 부어 보기)', '변기·세면대 고정과 누수', '타일 금·줄눈 빠짐', '환풍기 작동', '욕조·샤워부스 실리콘']],
+    ['발코니·창호', ['샷시 열고 닫기, 잠금', '결로·누수 흔적 (천장 모서리)', '배수구 위치·경사', '실외기실 루버 작동']],
+    ['설비', ['보일러 작동·온수', '월패드·인터폰·환기장치', '분전반 차단기 표시', '전기·수도·가스 계량기 위치']]
+  ];
+  var S = store.get('buridge-guide-ck', {}), total = 0;
+  var html = L.map(function (g, gi) {
+    return '<div class="ck-grp">' + g[0] + '</div>' + g[1].map(function (t, ti) { total++; var id = gi + '-' + ti; return '<label class="ck' + (S[id] ? ' on' : '') + '"><input type="checkbox" data-id="' + id + '"' + (S[id] ? ' checked' : '') + '><span>' + t + '</span></label>'; }).join('');
+  }).join('');
+  var list = document.getElementById('ck-list'); list.innerHTML = html;
+  function upd() { var n = Object.keys(S).filter(function (k) { return S[k]; }).length; document.getElementById('ck-n').textContent = n + ' / ' + total; document.getElementById('ck-bar').style.width = (n / total * 100) + '%'; }
+  list.addEventListener('change', function (e) { var c = e.target; if (!c.dataset.id) return; S[c.dataset.id] = c.checked; c.parentNode.classList.toggle('on', c.checked); store.set('buridge-guide-ck', S); upd(); });
+  document.getElementById('ck-reset').onclick = function () { S = {}; store.set('buridge-guide-ck', S); list.querySelectorAll('input').forEach(function (c) { c.checked = false; c.parentNode.classList.remove('on'); }); upd(); };
+  upd();
+})();
+</script>
+<script src="font-size.js"></script>
+<script src="search.js"></script>
+<script src="city-art.js"></script>
+</body>
+</html>
