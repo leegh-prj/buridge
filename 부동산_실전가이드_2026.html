@@ -170,6 +170,24 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
 .verdict{border:2px solid var(--t1);border-radius:var(--r);padding:14px;margin-top:6px}
 .verdict .vh{font-weight:900;margin-bottom:4px}
 
+/* 계산기 */
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.fm label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:var(--t2)}
+.fm label small{font-weight:500;color:var(--t3)}
+.fm input{border:1px solid var(--border2);border-radius:8px;padding:9px 10px;font-size:.95rem;background:var(--surface);color:var(--t1);font-variant-numeric:tabular-nums;width:100%}
+.res{border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;background:var(--surface2);font-size:.88rem;font-variant-numeric:tabular-nums}
+.res .big{font-size:1.15rem;font-weight:900;margin-bottom:4px}
+.res .big.ok{color:var(--green)}.res .big.mid{color:var(--gold)}.res .big.bad{color:var(--red)}
+.gauge{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--green) 0 70%,var(--gold) 70% 80%,var(--red) 80% 100%);opacity:.85;margin:10px 0 4px}
+.gauge i{position:absolute;top:-4px;width:3px;height:18px;background:var(--t1);border-radius:2px;transform:translateX(-50%)}
+.gl{display:flex;justify-content:space-between;font-size:.72rem;color:var(--t3)}
+.dl{list-style:none;padding:0!important;margin:0}
+.dl li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.88rem}
+.dl li:last-child{border-bottom:0}
+.dl li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dl li span small{display:block;color:var(--t3);font-size:.78rem}
+.dd{font-size:.74rem;color:var(--t3);font-weight:600;margin-left:4px}
+
 /* 체크리스트 */
 .ck-prog{display:flex;align-items:center;gap:10px;margin:4px 0 12px;font-size:.84rem;color:var(--t2)}
 .ck-prog .pb{flex:1;height:8px;background:var(--surface3);border-radius:4px;overflow:hidden}
@@ -499,6 +517,15 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
     <p class="src">등기 신청 기한: 부동산등기특별조치법 제2조. 거래신고: 부동산거래신고법 제3조.</p>
   </div>
 
+  <div class="card" id="calc-pay">
+    <h2>잔금 일정표</h2>
+    <p class="muted">잔금일(=이사일로 가정)을 넣으면 놓치면 안 되는 날짜를 한 번에 보여 줍니다.</p>
+    <div class="fm">
+      <label>잔금일<input type="date" id="py-d"></label>
+    </div>
+    <div class="res" id="py-r">잔금일을 넣으세요.</div>
+  </div>
+
   <div class="card">
     <h2>확인 문제</h2>
     <div class="quiz" data-q='{"q":"집주인과 문자로 \"10억, 계약금 1억, 잔금 3월 31일\"까지 정하고 가계약금 500만 원을 보냈습니다. 다음 날 매도인이 \"다른 사람이 더 준대서\" 그만두겠다고 합니다. 매도인은 얼마를 물어야 할까요?","o":["500만 원만 돌려주면 끝","1,000만 원 (받은 돈의 두 배)","약정한 계약금 1억 원을 기준으로 배액을 다툴 수 있다"],"a":2,"e":"주요 내용이 정해졌다면 계약이 성립한 것으로 볼 수 있습니다. 판례는 계약금 일부만 받은 경우에도 해약금 기준을 <b>약정한 계약금</b>으로 봅니다. 실제 금액은 사정에 따라 다투게 되니, 처음부터 가계약 조건을 문자로 분명히 남기는 것이 가장 좋습니다."}'></div>
@@ -632,6 +659,19 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
     <div class="note"><b>순서가 전부입니다.</b> 경매에서는 날짜가 빠른 사람부터 돈을 받습니다. 계약 전에 등기부의 근저당(을구)과 앞선 세입자 보증금을 확인하는 이유입니다. → <a href="#docs" data-go="docs">서류 읽기</a> · <a href="부동산_심화학습_2026.html">심화학습 — 최우선변제</a></div>
   </div>
 
+  <div class="card" id="calc-safe">
+    <h2>전세 안전도 계산기</h2>
+    <p class="muted">등기부 을구의 채권최고액, 다가구라면 앞선 세입자 보증금을 넣습니다. 단위는 만 원입니다.</p>
+    <div class="fm">
+      <label>집 시세<small>최근 실거래 기준</small><input type="number" id="sf-p" inputmode="numeric" placeholder="예: 30000"></label>
+      <label>앞선 빚<small>채권최고액 합계</small><input type="number" id="sf-d" inputmode="numeric" placeholder="예: 6000"></label>
+      <label>앞선 세입자 보증금<small>다가구·다세대 일부</small><input type="number" id="sf-o" inputmode="numeric" placeholder="없으면 0"></label>
+      <label>내 보증금<small>계약하려는 금액</small><input type="number" id="sf-m" inputmode="numeric" placeholder="예: 18000"></label>
+    </div>
+    <div class="res" id="sf-r">시세와 내 보증금을 넣으면 결과가 나옵니다.</div>
+    <p class="src">부릿지 기준: (앞선 빚 + 앞선 보증금 + 내 보증금) ÷ 시세가 70% 이하면 비교적 안전, 80%를 넘으면 위험으로 봅니다. 법이나 보증기관의 기준이 아니라 공부용 어림 기준이니, 반환보증 가입 가능 여부는 보증기관에서 따로 확인하세요.</p>
+  </div>
+
   <div class="card">
     <h2>이사 날 — 순서대로</h2>
     <ol class="tl">
@@ -659,6 +699,17 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
       <li><b>나갈 생각이라면</b> 2개월 전까지 문자나 내용증명으로 "계약 만료일에 나가겠습니다"라고 알리고, 답장이나 수신 기록을 남겨 둡니다. 보증금 분쟁과 보증보험 청구에서 가장 먼저 필요한 증거입니다.</li>
     </ul>
     <p class="src">주택임대차보호법 제6조(묵시적 갱신), 제6조의2(해지), 제6조의3(계약갱신요구), 제7조(증액 제한).</p>
+  </div>
+
+  <div class="card" id="calc-date">
+    <h2>계약 날짜 계산기</h2>
+    <p class="muted">계약이 끝나는 날을 넣으면 갱신을 요구하거나 나간다고 알려야 하는 기간을 계산합니다.</p>
+    <div class="fm">
+      <label>계약 만료일<input type="date" id="dt-e"></label>
+      <label>해지를 알리는 날<small>묵시적 갱신·갱신요구 후 중간에 나갈 때</small><input type="date" id="dt-n"></label>
+    </div>
+    <div class="res" id="dt-r">계약 만료일을 넣으세요.</div>
+    <p class="src">기간 계산은 달력 기준 어림입니다. 끝나는 날이 주말·공휴일이거나 날짜가 애매하면 여유 있게 하루 이틀 앞서 알리세요.</p>
   </div>
 
   <div class="card">
@@ -1030,6 +1081,70 @@ var CASES = [
   }
   pick.onclick = function (e) { var b = e.target.closest('button'); if (b) open(+b.dataset.i); };
   open(0);
+})();
+
+// ─── 계산기: 전세 안전도 · 계약 날짜 · 잔금 일정표 ───
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var WD = '일월화수목금토';
+  function man(v) { v = Math.round(v); var e = Math.floor(v / 10000), m = v % 10000; return (e ? e + '억' : '') + (m ? (e ? ' ' : '') + m.toLocaleString() + '만' : (e ? '' : '0만')) + ' 원'; }
+  function pd(s) { if (!s) return null; var a = s.split('-'); return new Date(+a[0], a[1] - 1, +a[2]); }
+  function fd(d) { return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + '(' + WD[d.getDay()] + ')'; }
+  function addM(d, n) { var r = new Date(d.getFullYear(), d.getMonth() + n, 1), last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate(); r.setDate(Math.min(d.getDate(), last)); return r; }
+  function addD(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function dd(d) { var x = Math.round((d - today()) / 864e5); return '<span class="dd">' + (x > 0 ? 'D-' + x : x === 0 ? '오늘' : (-x) + '일 지남') + '</span>'; }
+  function row(label, d, note) { return '<li data-t="' + (+d) + '"><span>' + label + (note ? '<small>' + note + '</small>' : '') + '</span><b>' + fd(d) + dd(d) + '</b></li>'; }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+  // 전세 안전도
+  function safe() {
+    var p = +$('sf-p').value, d = +$('sf-d').value || 0, o = +$('sf-o').value || 0, m = +$('sf-m').value, r = $('sf-r');
+    if (!(p > 0) || !(m > 0)) { r.innerHTML = '시세와 내 보증금을 넣으면 결과가 나옵니다.'; return; }
+    var tot = d + o + m, pct = tot / p * 100, cls = pct <= 70 ? 'ok' : pct <= 80 ? 'mid' : 'bad';
+    var word = pct <= 70 ? '비교적 안전' : pct <= 80 ? '주의' : pct <= 100 ? '위험' : '매우 위험 — 집을 팔아도 보증금을 다 못 돌려받는 구조';
+    var cap = p * 0.7 - d - o;
+    r.innerHTML = '<div class="big ' + cls + '">' + pct.toFixed(1) + '% · ' + word + '</div>' +
+      '<div class="gauge"><i style="left:' + Math.min(pct, 100) + '%"></i></div><div class="gl"><span>0%</span><span>70%</span><span>80%</span><span>100%</span></div>' +
+      '<ul class="dl" style="margin-top:8px">' +
+      '<li><span>내 보증금보다 앞서는 돈</span><b>' + man(d + o) + '</b></li>' +
+      '<li><span>전세가율 (내 보증금 ÷ 시세)</span><b>' + (m / p * 100).toFixed(1) + '%</b></li>' +
+      '<li><span>70% 기준 안전한 보증금 한도<small>시세 × 70% − 앞서는 돈</small></span><b>' + (cap > 0 ? man(cap) : '없음') + '</b></li></ul>' +
+      (pct > 70 ? '<p style="margin-top:8px">앞선 빚을 <b>잔금 때 갚고 말소</b>하는 특약을 넣거나, 보증금을 낮추고 일부를 월세로 돌리는 방법을 검토하세요. → <a href="#deal" data-go="deal">특약 문구</a></p>' : '');
+  }
+  ['sf-p', 'sf-d', 'sf-o', 'sf-m'].forEach(function (id) { $(id).oninput = safe; });
+
+  // 계약 날짜
+  function dates() {
+    var e = pd($('dt-e').value), r = $('dt-r');
+    if (!e) { r.innerHTML = '계약 만료일을 넣으세요.'; return; }
+    var h = '<ul class="dl">' +
+      row('갱신 요구·통지 기간 시작', addM(e, -6), '이날부터 세입자는 갱신을 요구할 수 있고, 집주인도 거절·조건 변경을 알릴 수 있음') +
+      row('통지 기간 마감', addM(e, -2), '세입자는 이날까지 갱신 요구나 "나가겠다"는 통지를 해야 함. 둘 다 아무 말이 없으면 묵시적 갱신') +
+      row('계약 만료', e) + '</ul>';
+    var n = pd($('dt-n').value);
+    if (n) h += '<ul class="dl" style="margin-top:6px;border-top:1px solid var(--border)">' + row('중간 해지 효력 (통지 후 3개월)', addM(n, 3), '묵시적 갱신이나 갱신요구권으로 연장된 계약에서 세입자가 해지를 알린 경우. 이날 보증금을 돌려받을 수 있음') + '</ul>';
+    r.innerHTML = h;
+  }
+  $('dt-e').oninput = dates; $('dt-n').oninput = dates; $('dt-n').value = iso(today());
+
+  // 잔금 일정표
+  function pay() {
+    var d = pd($('py-d').value), r = $('py-r');
+    if (!d) { r.innerHTML = '잔금일을 넣으세요.'; return; }
+    var y = d.getFullYear(), jun = new Date(y, 5, 1), buyerPays = d <= jun;
+    var tax = buyerPays ? y + '년 보유세(재산세·종부세)는 <b>매수인</b>이 냄 — 6월 1일에 이미 내 집' : y + '년 보유세는 <b>매도인</b>이 냄. 나는 ' + (y + 1) + '년부터';
+    var rows = [
+      row('전입신고 마감', addD(d, 14), '이사한 날부터 14일 안'),
+      row('취득세 신고·납부 마감', addD(d, 60), '취득일(보통 잔금일)부터 60일 안. 보통 등기 신청 때 함께 냄'),
+      row('소유권 이전 등기 신청 마감', addD(d, 60), '잔금일부터 60일 안 (보통 잔금 당일 법무사가 신청)'),
+      row('대출 전입 의무 마감', addM(d, 6), '수도권·규제지역 주담대를 받았다면 6개월 안 전입 (약정서 확인)'),
+      row('보유세 기준일', buyerPays ? jun : new Date(y + 1, 5, 1), tax),
+      row('2년 보유 (1주택 비과세 요건)', addM(d, 24), '취득할 때 조정대상지역이었다면 2년 거주도 필요')];
+    rows.sort(function (a, b) { return +a.match(/data-t="(\d+)"/)[1] - +b.match(/data-t="(\d+)"/)[1]; });
+    r.innerHTML = '<ul class="dl">' + rows.join('') + '</ul>';
+  }
+  $('py-d').oninput = pay;
 })();
 
 // ─── 특약 문구 복사 ───
