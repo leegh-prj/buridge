@@ -1,5 +1,5 @@
 # 부릿지 데일리 자동 업데이트 — 매일 06:15·07:45·08:30 KST 시작 (GitHub 서버에서 실행, PC 꺼져 있어도 됨)
-# - Claude가 .claude/daily-update.md 절차대로 5개 파일을 수정
+# - Claude가 .claude/daily-update.md 절차대로 6개 파일을 수정
 # - 이 워크플로가 verify.mjs로 검증하고, 사이트 검색 색인(search-index.js)을 다시 만든 뒤 커밋·push → Vercel 자동 배포
 # - 필요한 시크릿: CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`으로 발급)
 name: Daily update
@@ -79,10 +79,10 @@ jobs:
             Run today's BuRIDGE daily site update. Today in Asia/Seoul is ${{ steps.day.outputs.day }}.
             Read .claude/daily-update.md in this repository from start to finish and follow it exactly:
             research with WebSearch and use only facts confirmed in articles, add 2 daily lessons, today's issue section in the trends page,
-            the TOP 7 news popup, home page numbers and og-image. Write all site text in Korean for beginners.
+            the TOP 7 news popup, home page numbers, og-image and one article-reading quiz in article-quiz.js. Write all site text in Korean for beginners.
             Use $RUNNER_TEMP (not /tmp) for the temporary lessons file.
             Run node .claude/scripts/verify.mjs ${{ steps.day.outputs.day }} and fix failures until it passes.
-            Change only the 5 files listed in the runbook. Do NOT run git commit or git push — this workflow commits and pushes after verification.
+            Change only the 6 files listed in the runbook. Do NOT run git commit or git push — this workflow commits and pushes after verification.
             Finish with a short report in Korean: lessons added, TOP 7 titles, key numbers changed, items you could not confirm, source URLs.
           claude_args: >-
             --model claude-opus-5-5
@@ -96,9 +96,9 @@ jobs:
         run: |
           node .claude/scripts/verify.mjs "$DAY"
           node .claude/scripts/build_search_index.mjs # 새 강의·뉴스를 사이트 검색에 반영
-          FILES="index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js search-index.js"
+          FILES="index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js article-quiz.js search-index.js"
           OTHER=$(git status --porcelain -- . $(for f in $FILES; do printf ":(exclude)%s " "$f"; done))
-          if [ -n "$OTHER" ]; then echo "5개 파일 외 변경이 있어 push하지 않습니다:"; echo "$OTHER"; exit 1; fi
+          if [ -n "$OTHER" ]; then echo "6개 파일 외 변경이 있어 push하지 않습니다:"; echo "$OTHER"; exit 1; fi
           git config user.name "leegh911-1848"
           git config user.email "leegh911@gmail.com"
           git add $FILES

@@ -56,7 +56,17 @@ ok(home.includes(`<span class="hd-date">${dotted} 기준</span>`), '홈 hd-date�
 ok(home.includes(`일일학습 ${maxNum}강</span>`), `홈 cert-tag가 ${maxNum}강이 아님`);
 ok(read('og-image.svg').includes(`일일학습 ${maxNum}강`), `og-image가 ${maxNum}강이 아님`);
 
-// 5) 흔한 사실 오류 방지
+// 5) 기사 읽기 연습: 오늘 문제 1개가 맨 끝에
+let AQ = [];
+try { const w = {}; new Function('window', read('article-quiz.js'))(w); AQ = w.ARTICLE_QUIZ || []; }
+catch (e) { fails.push('article-quiz.js 문법 오류: ' + e.message); }
+const aq = AQ[AQ.length - 1] || {};
+ok(aq.date === day, `기사 읽기 연습 맨 끝 문제가 오늘(${day})이 아님`);
+ok(AQ.filter(x => x.date === day).length <= 1, '기사 읽기 연습 오늘 문제 중복');
+ok(aq.quote && aq.src && aq.q && aq.e && Array.isArray(aq.o) && aq.o.length === 3 && aq.a >= 0 && aq.a < 3, '기사 읽기 연습 오늘 문제 형식 오류 (quote·src·q·o[3]·a·e)');
+ok(!aq.lesson || nums.includes(Number(aq.lesson)), `기사 읽기 연습 lesson ${aq.lesson}강이 없음`);
+
+// 6) 흔한 사실 오류 방지
 ok(!/파월 의장/.test(pop + trends.slice(0, 20000)), '연준 의장은 케빈 워시 — "파월 의장" 표기 금지');
 
 if (fails.length) { console.error('검증 실패:\n - ' + fails.join('\n - ')); process.exit(1); }

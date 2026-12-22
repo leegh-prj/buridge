@@ -81,17 +81,23 @@ TZ=Asia/Seoul date '+%Y-%m-%d %a'   # Windows Git Bash에서는 TZ가 무시되�
 ### 2-5. `og-image.svg`
 - `일일학습 N강` 숫자만 갱신
 
+### 2-6. `article-quiz.js` — 기사 읽기 연습 1문제
+배열 `window.ARTICLE_QUIZ` **맨 끝에** 그날 문제 1개를 추가합니다(기존 문제는 고치지 않음).
+- 필드: `date: 'DAY'`, `quote`(오늘 TOP 7 중 한 기사의 제목·문장 — 확인된 숫자만, 기사 표현 그대로에 가깝게), `src`(`매체명 M.DD`), `q`("이 기사에서 먼저 확인할 것은?" 같은 읽는 법 질문), `o`(보기 **3개**), `a`(정답 0~2 — 날마다 위치를 바꿀 것), `e`(해설 2~3문장, `<b>` 허용), `lesson`(오늘 강의 번호 문자열, 없으면 `''`)
+- 주제는 **기사를 읽는 법**: 기준 시점, 비교 대상(전주·전월·전년), 잠정치·확정치, 평균·중위·지수, %·%p, 한 건·여러 건, 통계마다 다른 숫자, 정책의 실제 적용 대상 등. 시장 전망을 맞히는 문제는 내지 않습니다.
+- 오답 보기는 초보자가 흔히 하는 오해로 쓰고, 정답은 기사 안의 사실로 확인할 수 있어야 합니다.
+
 ## 3. 검증 (통과하지 못하면 push 금지)
 
 ```bash
 node .claude/scripts/verify.mjs DAY
 ```
-실패 항목을 고친 뒤 다시 실행합니다. 추가로 `git diff --stat`으로 위 5개 파일(`lessons.js`, `news-popup.js`, `부동산_최신동향_2026.html`, `index.html`, `og-image.svg`)만 바뀌었는지 확인합니다. `부동산_일일학습_2026.html`은 매일 고칠 필요가 없습니다.
+실패 항목을 고친 뒤 다시 실행합니다. 추가로 `git diff --stat`으로 위 6개 파일(`lessons.js`, `news-popup.js`, `부동산_최신동향_2026.html`, `index.html`, `og-image.svg`, `article-quiz.js`)만 바뀌었는지 확인합니다. `부동산_일일학습_2026.html`은 매일 고칠 필요가 없습니다.
 
 ## 4. 커밋·배포
 
 ```bash
-git add index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js
+git add index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js article-quiz.js
 git commit -m "YYYY.MM.DD 업데이트 — N강·N+1강 · 핵심 이슈 요약 · M.DD 이슈 섹션 · 데일리 TOP 7
 
 - N강: ...

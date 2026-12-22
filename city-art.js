@@ -130,6 +130,16 @@
       return o + shadow(236, 26) + box(222, 78, 28, 26, 6, M.stone2) + win(226, 83, 3, 2, 4.2, 5, 3, 3.4, 9, .25) +
         tree(96, 1.1) + cypress(262, .9) + tree(56, .9);
     },
+    // 신문 가판대 — 기사 읽기 연습 (줄무늬 차양 아래 신문 진열대, 뒤로 낮은 상가)
+    kiosk: function () {
+      var o = shadow(208, 44) + box(176, 48, 62, 56, 8, M.stone) + win(182, 56, 5, 3, 7, 6, 4.4, 4.4, 31, .25, '#fff') + R(198, 90, 16, 14, '#2E3A4F');
+      o += shadow(132, 40) + R(102, 66, 60, 38, '#2C5F5B') + R(102, 66, 60, 38, u('f'));
+      for (var i = 0; i < 6; i++) o += P('M' + (98 + i * 11.3) + ' 58 h11.3 v8 q-5.65 4 -11.3 0 Z', i % 2 ? '#F6F4F0' : '#B9735A');
+      o += R(96, 56, 70, 3, INK) + R(108, 72, 48, 18, '#F4EFE5');
+      [[110, 74], [126, 74], [142, 74]].forEach(function (p) { o += R(p[0], p[1], 12, 14, '#FDFCFA') + L('M' + (p[0] + 2) + ' ' + (p[1] + 3) + ' h8 M' + (p[0] + 2) + ' ' + (p[1] + 6) + ' h6 M' + (p[0] + 2) + ' ' + (p[1] + 9) + ' h8', '#8A93A3', .9); });
+      o += R(108, 92, 48, 12, '#1C2D4B') + R(110, 94, 44, 8, u('g'));
+      return o + L('M76 104 V64', '#8A93A3', 1.2) + C(76, 62, 4, GOLD) + tree(262, 1.1) + cypress(48, .9) + tree(290, .8);
+    },
     // 다리 — 홈 (부릿지: 도시에서 내 집으로 건너가는 현수교)
     bridge: function () {
       var o = shadow(78, 34) + box(56, 66, 20, 38, 6, M.slate) + win(59, 71, 3, 5, 3.4, 4.2, 2.2, 2.6, 5, .25) +
@@ -238,7 +248,7 @@
     library: ['#EFE6D6', '#FAF6EF'], school: ['#F1E2D8', '#FBF5F0'], lab: ['#DCEBEA', '#F4F8F8'], clock: ['#E5E1EF', '#F7F5FA'],
     exchange: ['#DCE4F0', '#F3F6FA'], house: ['#F0E6D7', '#FAF7F1'], model: ['#EFE7D6', '#FAF8F2'], taxoffice: ['#DFE4ED', '#F4F6F9'],
     cityhall: ['#DEE6F1', '#F4F7FA'], airport: ['#D9E8EE', '#F3F8FA'], exam: ['#E5E0EE', '#F7F5FA'], tower: ['#DCE4F0', '#F3F6FA'],
-    observatory: ['#E0EADF', '#F5F8F3'], notebook: ['#F1E4DA', '#FBF6F1'], district: ['#DAE9E7', '#F3F8F7'], news: ['#DFE4ED', '#F4F6F9']
+    observatory: ['#E0EADF', '#F5F8F3'], notebook: ['#F1E4DA', '#FBF6F1'], kiosk: ['#DDE9E6', '#F4F8F7'], district: ['#DAE9E7', '#F3F8F7'], news: ['#DFE4ED', '#F4F6F9']
   };
   function lg(id, x2, y2, stops) {
     return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + x2 + '" y2="' + y2 + '">' + stops.map(function (s) {

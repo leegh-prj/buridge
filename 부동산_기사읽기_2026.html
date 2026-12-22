@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<meta name="theme-color" content="#0C2040">
+<meta property="og:site_name" content="부릿지 BuRIDGE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기사 읽기 연습 | 부릿지 BuRIDGE">
+<meta property="og:description" content="매일 그날 기사 한 문장으로 푸는 문제 — 기준 시점, 비교 대상, 잠정치, 평균과 중위, %와 %p, 한 건과 여러 건을 가려 읽는 연습.">
+<meta property="og:url" content="https://buridge.vercel.app/부동산_기사읽기_2026.html">
+<meta property="og:image" content="https://buridge.vercel.app/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기사 읽기 연습 | 부릿지 BuRIDGE">
+<meta name="twitter:description" content="매일 그날 기사 한 문장으로 푸는 문제 — 기준 시점, 비교 대상, 잠정치, 평균과 중위, %와 %p, 한 건과 여러 건을 가려 읽는 연습.">
+<meta name="twitter:image" content="https://buridge.vercel.app/og-image.svg">
+<title>기사 읽기 연습 | 부릿지 BuRIDGE</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>button,input,select,textarea{font-family:inherit}</style>
+<style>
+:root{
+  --bg:#F0F4FB;--surface:#FFFFFF;--surface2:#F5F8FD;--surface3:#E8EFF8;
+  --border:#D8E2F0;--border2:#B8CADF;
+  --t1:#0C1A2E;--t2:#435567;--t3:#606E7C;
+  --accent:#1A4FA8;--accent-lt:#E8F0FF;
+  --green:#0B6E3A;--green-lt:#E8FAF0;
+  --red:#B91C1C;--red-lt:#FFF0F0;
+  --gold:#8B6914;--gold-lt:#FFFBEB;
+  --hl:#FFF3B0;
+  --r:10px;--shadow:0 2px 14px rgba(12,26,46,.07);
+  --font:Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1A2E;--surface:#152136;--surface2:#1A2C45;--surface3:#162845;
+  --border:#243655;--border2:#324E70;
+  --t1:#DDE8F8;--t2:#9AB2CF;--t3:#7C93AE;
+  --accent:#5B9EFF;--accent-lt:#112040;
+  --green:#34D87A;--green-lt:#082418;
+  --red:#F87171;--red-lt:#1C0808;
+  --gold:#F6D97A;--gold-lt:#1A1400;
+  --hl:#4A3F0A;
+}}
+:root[data-theme="dark"]{--bg:#0C1A2E;--surface:#152136;--surface2:#1A2C45;--surface3:#162845;--border:#243655;--border2:#324E70;--t1:#DDE8F8;--t2:#9AB2CF;--t3:#7C93AE;--accent:#5B9EFF;--accent-lt:#112040;--green:#34D87A;--green-lt:#082418;--red:#F87171;--red-lt:#1C0808;--gold:#F6D97A;--gold-lt:#1A1400;--hl:#4A3F0A;}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);font-size:.9375rem;line-height:1.7}
+a{color:var(--accent)}
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;height:50px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.nav-logo{display:flex;flex-direction:column;gap:1px;line-height:1.15;font-weight:800;font-size:.875rem;color:var(--accent);text-decoration:none;margin-right:16px;white-space:nowrap}
+.nav-logo small{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--t3)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:.75rem;color:var(--t2);text-decoration:none;padding:5px 9px;border-radius:6px;white-space:nowrap}
+.nav-links a:hover{background:var(--accent-lt);color:var(--accent)}
+.nav-links a.active{background:var(--accent);color:#fff}
+
+.hd{background:var(--surface);padding:34px 20px 8px;text-align:center}
+.hd .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--t3);margin-bottom:6px}
+.hd h1{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.25;margin-bottom:8px}
+.hd .sub{font-size:.9rem;color:var(--t2);max-width:560px;margin:0 auto}
+.band-wrap{background:var(--surface);padding:6px 16px 0}
+.band-wrap .city-band{max-width:900px;margin:0 auto}
+
+.tabs{position:sticky;top:50px;z-index:90;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 16px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);color:var(--t2);font-size:.84rem;font-weight:700;padding:7px 13px;border-radius:20px;cursor:pointer;min-height:36px}
+.tab.on{background:var(--t1);border-color:var(--t1);color:var(--surface)}
+@media(min-width:900px){.tabs{justify-content:center}}
+
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 80px}
+.pane{display:none}
+.pane.on{display:block}
+.intro{font-size:.95rem;color:var(--t2);margin:0 0 16px}
+.intro b{color:var(--t1)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:1.12rem;font-weight:800;margin-bottom:10px;line-height:1.4}
+.card h3{font-size:.98rem;font-weight:800;margin:18px 0 8px}
+.card p{margin-bottom:10px}
+.card ul,.card ol{padding-left:20px;margin-bottom:10px}
+.card li{margin-bottom:5px}
+.muted{color:var(--t3);font-size:.84rem}
+.note{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;font-size:.88rem;color:var(--t2);margin:10px 0}
+.note b{color:var(--t1)}
+.warn{background:var(--red-lt);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);border-radius:var(--r);padding:12px 14px;font-size:.88rem;margin:10px 0}
+.warn b{color:var(--red)}
+.ok{background:var(--green-lt);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);border-radius:var(--r);padding:12px 14px;font-size:.88rem;margin:10px 0}
+.ok b{color:var(--green)}
+.src{font-size:.78rem;color:var(--t3);margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.links a{font-size:.8rem;text-decoration:none;border:1px solid var(--border);border-radius:16px;padding:4px 10px;color:var(--t2);background:var(--surface)}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:8px 0 12px}
+table.t th,table.t td{border-bottom:1px solid var(--border);padding:8px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:.8rem}
+.tscroll{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.quiz{margin:12px 0 4px}
+.quiz .qq{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:6px}
+.quiz .opts button{border:1px solid var(--border2);background:var(--surface);border-radius:8px;padding:7px 11px;font-size:.84rem;cursor:pointer;color:var(--t1);text-align:left}
+.quiz .opts button.right{border-color:var(--green);background:var(--green-lt)}
+.quiz .opts button.wrong{border-color:var(--red);background:var(--red-lt)}
+.quiz .ex{display:none;font-size:.86rem;color:var(--t2);margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface2)}
+.quiz.done .ex{display:block}
+.tl{list-style:none;padding:0!important;border-left:2px solid var(--border);margin-left:6px}
+.tl li{position:relative;padding:0 0 14px 18px;margin:0!important}
+.tl li::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl li>b{display:block}
+.tl li>span{font-size:.86rem;color:var(--t2)}
+.eyebrow2{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.04em;margin-bottom:8px}
+.aq blockquote{border-left:3px solid var(--t1);background:var(--surface2);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;font-size:.95rem;font-weight:700;line-height:1.55;margin:4px 0 10px}
+.aq.big blockquote{font-size:1.05rem}
+.aq cite{display:block;font-style:normal;font-weight:500;font-size:.78rem;color:var(--t3);margin-top:6px}
+.aq-d{font-size:.78rem;font-weight:700;color:var(--t3);margin-bottom:4px}
+#past .aq{padding:14px 0;border-bottom:1px dashed var(--border)}
+#past .aq:last-child{border-bottom:0}
+@media(max-width:560px){.card{padding:18px 15px}}
+</style>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html"><span>부릿지</span><small>Bu<b style="color:var(--accent)">RIDGE</b></small></a>
+  <div class="nav-links">
+    <a href="부동산_일일학습_2026.html">일일학습</a>
+    <a href="부동산_학습로드맵_2026.html">학습 로드맵</a>
+    <a href="부동산_실전가이드_2026.html">실전 가이드</a>
+    <a href="부동산_내집마련플래너_2026.html">내집마련 플래너</a>
+    <a href="부동산_청약가이드_2026.html">청약 가이드</a>
+    <a href="부동산_세금가이드_2026.html">세금 가이드</a>
+    <a href="부동산_정책모음_2026.html">정책 모음</a>
+  </div>
+</nav>
+
+<div class="hd">
+  <div class="eyebrow">기사 읽기 연습</div>
+  <h1>기사 한 줄, 무엇을 확인할까</h1>
+  <p class="sub">매일 아침 그날 기사에서 한 문장을 골라 문제를 냅니다. 언제 숫자인지, 무엇과 비교했는지, 확정된 값인지. 뉴스를 읽는 눈을 하루 한 문제씩 기릅니다.</p>
+</div>
+<div class="band-wrap"><div class="city-band" data-city="kiosk"></div></div>
+
+<div class="wrap">
+  <div class="card" id="today"></div>
+
+  <div class="card">
+    <h2>기사를 읽을 때 늘 묻는 여섯 가지</h2>
+    <ol class="tl">
+      <li><b>언제 숫자인가</b><span>발표일과 기준 시점이 다를 수 있습니다. 12월에 나온 "10월 지수"처럼. → <a href="부동산_일일학습_2026.html?lesson=256">256강</a></span></li>
+      <li><b>무엇과 비교했나</b><span>지난주, 지난달, 1년 전 중 무엇과 비교했는지에 따라 같은 시장도 다르게 보입니다. → <a href="부동산_일일학습_2026.html?lesson=254">254강</a></span></li>
+      <li><b>확정치인가 잠정치인가</b><span>실거래는 계약 후 30일 안에 신고하므로 최근 숫자는 나중에 늘어납니다. → <a href="부동산_일일학습_2026.html?lesson=249">249강</a></span></li>
+      <li><b>평균인가, 중위·지수인가</b><span>평균은 비싼 거래 몇 건에 끌려갑니다. → <a href="부동산_일일학습_2026.html?lesson=246">246강</a></span></li>
+      <li><b>%인가 %p인가</b><span>비율이 45.7%에서 48.1%가 되면 2.4%p 오른 것이지 2.4% 오른 것이 아닙니다. → <a href="부동산_일일학습_2026.html?lesson=255">255강</a></span></li>
+      <li><b>한 건인가 여러 건인가</b><span>신고가 한 건은 층·향·급매 여부에 따라 크게 달라집니다. → <a href="부동산_일일학습_2026.html?lesson=257">257강</a></span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>지난 문제</h2>
+    <p class="muted" id="aq-stat"></p>
+    <div id="past"></div>
+  </div>
+</div>
+
+<script src="article-quiz.js"></script>
+<script src="wrong-note.js"></script>
+<script>
+(function () {
+  var Q = (window.ARTICLE_QUIZ || []).slice(), KEY = 'buridge-article', WD = '일월화수목금토';
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function fd(s) { var a = s.split('-'), d = new Date(+a[0], a[1] - 1, +a[2]); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WD[d.getDay()] + ')'; }
+  function quiz(x, big) {
+    var done = S[x.date] != null;
+    return '<div class="aq' + (big ? ' big' : '') + '" data-d="' + x.date + '">' +
+      (big ? '' : '<div class="aq-d">' + fd(x.date) + '</div>') +
+      '<blockquote>' + x.quote + '<cite>' + x.src + '</cite></blockquote>' +
+      '<div class="quiz' + (done ? ' done' : '') + '"><div class="qq">Q. ' + x.q + '</div><div class="opts">' +
+      x.o.map(function (o, i) { var c = done ? (i === x.a ? ' right' : i === S[x.date] ? ' wrong' : '') : ''; return '<button data-i="' + i + '" class="' + c + '">' + o + '</button>'; }).join('') +
+      '</div><div class="ex">' + x.e + (x.lesson ? ' <a href="부동산_일일학습_2026.html?lesson=' + x.lesson + '">' + x.lesson + '강에서 자세히 →</a>' : '') + '</div></div></div>';
+  }
+  function stat() {
+    var n = 0, ok = 0; Q.forEach(function (x) { if (S[x.date] != null) { n++; if (S[x.date] === x.a) ok++; } });
+    document.getElementById('aq-stat').textContent = '푼 문제 ' + n + ' / ' + Q.length + ' · 맞힌 문제 ' + ok;
+  }
+  if (!Q.length) { document.getElementById('today').innerHTML = '<p class="muted">아직 문제가 없습니다.</p>'; return; }
+  var last = Q[Q.length - 1];
+  document.getElementById('today').innerHTML = '<div class="eyebrow2">오늘의 문제 · ' + fd(last.date) + '</div>' + quiz(last, true);
+  document.getElementById('past').innerHTML = Q.slice(0, -1).reverse().map(function (x) { return quiz(x, false); }).join('') || '<p class="muted">지난 문제가 아직 없습니다.</p>';
+  stat();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.aq .opts button'); if (!b) return;
+    var box = b.closest('.aq'), qz = box.querySelector('.quiz'); if (qz.classList.contains('done')) return;
+    var x = Q.filter(function (y) { return y.date === box.dataset.d; })[0], i = +b.dataset.i;
+    S[x.date] = i; save();
+    b.classList.add(i === x.a ? 'right' : 'wrong'); qz.querySelectorAll('.opts button')[x.a].classList.add('right'); qz.classList.add('done');
+    if (i !== x.a && window.BuWrong) BuWrong.miss({ id: 'A' + x.date, q: x.q + ' — "' + x.quote + '"', o: x.o, a: x.a, e: x.e, src: '기사 읽기 · ' + fd(x.date), url: '부동산_기사읽기_2026.html' });
+    stat();
+  });
+})();
+</script>
+<script src="font-size.js"></script>
+<script src="search.js"></script>
+<script src="city-art.js"></script>
+</body>
+</html>
