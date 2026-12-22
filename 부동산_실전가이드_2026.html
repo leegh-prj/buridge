@@ -170,6 +170,17 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
 .verdict{border:2px solid var(--t1);border-radius:var(--r);padding:14px;margin-top:6px}
 .verdict .vh{font-weight:900;margin-bottom:4px}
 
+/* 내 상황 진단 */
+.dq{margin:12px 0}
+.dq>b{display:block;font-size:.88rem;margin-bottom:6px}
+.dq .mode{margin:0}
+.path{list-style:none;padding:0!important;margin:14px 0 0;counter-reset:p}
+.path li{counter-increment:p;position:relative;padding:10px 12px 10px 44px;border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px!important;background:var(--surface)}
+.path li::before{content:counter(p);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--t1);color:var(--surface);font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.path li a{font-weight:700;text-decoration:none}
+.path li span{display:block;font-size:.84rem;color:var(--t2)}
+.card{scroll-margin-top:110px}
+
 /* 계산기 */
 .fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
 .fm label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:var(--t2)}
@@ -253,7 +264,17 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
 <section class="pane" id="p-basic">
   <p class="intro">부동산이 처음이라면 여기서 시작하세요. <b>집 한 채를 사는 전체 순서</b>를 먼저 보고, 단계마다 필요한 강의와 도구로 넘어가면 됩니다.</p>
 
-  <div class="card">
+  <div class="card" id="diag">
+    <h2>내 상황 진단 — 무엇부터 볼까</h2>
+    <p class="muted">네 가지만 고르면 지금 나에게 맞는 공부·도구 순서를 알려 드립니다. 고른 답은 이 기기에 저장됩니다.</p>
+    <div class="dq" data-k="h"><b>1. 지금 집은?</b><div class="mode"><button data-v="rent">무주택 · 전세나 월세</button><button data-v="family">무주택 · 가족과 함께</button><button data-v="one">1주택</button><button data-v="multi">2주택 이상</button></div></div>
+    <div class="dq" data-k="g"><b>2. 가장 하고 싶은 것은?</b><div class="mode"><button data-v="buy">첫 집 사기</button><button data-v="lease">전세·월세 구하기</button><button data-v="sub">청약 당첨</button><button data-v="swap">더 나은 집으로 갈아타기</button><button data-v="invest">임대·투자</button><button data-v="study">아직은 공부만</button></div></div>
+    <div class="dq" data-k="w"><b>3. 언제쯤?</b><div class="mode"><button data-v="soon">6개월 안</button><button data-v="mid">1~2년 안</button><button data-v="later">정하지 않음</button></div></div>
+    <div class="dq" data-k="k"><b>4. 부동산 지식은?</b><div class="mode"><button data-v="new">거의 처음</button><button data-v="basic">기본 낱말은 앎</button></div></div>
+    <div id="dg-r"></div>
+  </div>
+
+  <div class="card" id="journey">
     <h2>집 사는 전체 순서 — 10단계</h2>
     <ol class="journey">
       <li><b>내 돈 파악하기</b><span>모은 돈, 소득, 이미 있는 대출. 집값이 아니라 "내가 낼 수 있는 돈"부터 셉니다. → <a href="부동산_내집마련플래너_2026.html">내집마련 플래너</a></span></li>
@@ -775,7 +796,7 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
     <div class="warn"><b>숫자를 읽을 때의 함정</b> — 가족 간 직거래처럼 시세와 동떨어진 거래가 섞입니다. 같은 단지라도 층·향·동에 따라 수천만 원씩 다릅니다. 거래가 몇 건 안 되는 달의 "평균 가격"은 쉽게 흔들립니다.</div>
   </div>
 
-  <div class="card">
+  <div class="card" id="landlord">
     <h2>집주인이 됐을 때 — 세입자를 받을 때</h2>
     <ul>
       <li><b>정보 제시 의무</b>: 계약할 때 세입자에게 확정일자 부여 현황(앞선 세입자 보증금)과 <b>납세증명서</b>를 보여 줘야 합니다. 보여 주기 어렵다면 세입자가 직접 체납을 열람하도록 동의해 줄 수 있습니다(2023.4.18 시행).</li>
@@ -867,7 +888,13 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
     if (push) { history.replaceState(null, '', '#' + t); window.scrollTo({ top: document.getElementById('tabs').offsetTop - 50, behavior: 'smooth' }); }
   }
   document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest('.tab'); if (b) show(b.dataset.t, true); });
-  document.addEventListener('click', function (e) { var a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); show(a.dataset.go, true); } });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-go]'); if (!a) return;
+    e.preventDefault(); show(a.dataset.go, true);
+    if (a.dataset.case) { var cb = document.querySelectorAll('#case-pick button')[+a.dataset.case - 1]; if (cb) cb.click(); }
+    var at = a.dataset.at && document.getElementById(a.dataset.at), top = document.querySelector('.wrap').offsetTop - 110;
+    setTimeout(function () { if (at) at.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' }); }, 30);
+  });
   window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
   show(location.hash.slice(1), false);
 })();
@@ -1148,6 +1175,80 @@ var CASES = [
     r.innerHTML = '<ul class="dl">' + rows.join('') + '</ul>';
   }
   $('py-d').oninput = pay;
+})();
+
+// ─── 내 상황 진단: 고른 답에 맞는 공부·도구 순서 ───
+(function () {
+  var S = store.get('buridge-diag', {}), box = document.getElementById('dg-r');
+  // [이름, 이유, 주소] — 주소가 '#탭' 또는 '#탭@카드id' 또는 '#case:번호'면 이 페이지 안에서 이동
+  var I = {
+    basic: ['집 사는 전체 순서 10단계', '전체 흐름과 처음 알아야 할 낱말 12개부터', '#basic@journey'],
+    level: ['레벨테스트', '지금 내 수준을 10분 만에 확인', '부동산_레벨테스트_2026.html'],
+    road: ['학습 로드맵', '1층부터 순서대로 쌓는 기본 개념', '부동산_학습로드맵_2026.html'],
+    daily: ['일일학습', '하루 2개, 그날 뉴스로 배우는 강의', '부동산_일일학습_2026.html'],
+    wrong: ['오답노트', '틀린 문제를 며칠 뒤 다시 풀기', '부동산_오답노트_2026.html'],
+    plan: ['내집마련 플래너', '내 돈 + 대출 한도로 살 수 있는 집값 계산', '부동산_내집마련플래너_2026.html'],
+    case1: ['사례 1 · 첫 집 대출 한도', '규제 아래에서 한도가 어떻게 정해지는지 따라 하기', '#case:1'],
+    case2: ['사례 2 · 전세 살까, 살까', '집값이 얼마나 올라야 매수가 본전인지', '#case:2'],
+    case3: ['사례 3 · 갈아타기', '세금·대출 기한 세 개를 한 번에', '#case:3'],
+    case4: ['사례 4 · 빌라 전세 계약 직전', '앞선 빚과 보증금으로 위험 판단', '#case:4'],
+    case5: ['사례 5 · 청약 당첨 후 잔금', '잔금 날 필요한 현금 계산', '#case:5'],
+    area: ['두 단지 비교 점수표', '후보 단지를 같은 기준으로 비교', '#area'],
+    data: ['숫자 직접 찾기 실습', '실거래가·공시가격·전세가율을 10분 안에', '#data'],
+    docs: ['서류 읽기', '등기부·건축물대장·토지이용계획 견본 퀴즈', '#docs'],
+    deal: ['계약·잔금 날', '가계약금, 특약 문구, 잔금 날 순서', '#deal'],
+    pay: ['잔금 일정표', '취득세·등기·전입·보유세 기준일 날짜 한 번에', '#deal@calc-pay'],
+    tax: ['세금 가이드', '취득세·양도세 계산기', '부동산_세금가이드_2026.html'],
+    tenant: ['세입자 지키기', '대항력·확정일자·갱신요구권', '#tenant'],
+    safe: ['전세 안전도 계산기', '앞선 빚 + 보증금이 시세의 몇 %인지', '#tenant@calc-safe'],
+    cdate: ['계약 날짜 계산기', '갱신 요구·나간다는 통지 마감일', '#tenant@calc-date'],
+    sell: ['매도·갈아타기', '일시적 2주택 기한, 먼저 팔까 먼저 살까', '#sell'],
+    sub: ['청약 가이드', '내 가점 계산과 특별공급 자격', '부동산_청약가이드_2026.html'],
+    move: ['새 아파트 입주', '계약금부터 사전점검 체크리스트까지', '#move'],
+    land: ['집주인 실전·임대소득세', '세입자 받을 때 의무와 세금', '#data@landlord'],
+    policy: ['정책 모음', '지금 시행 중인 대출·세금·규제지역 규칙', '부동산_정책모음_2026.html'],
+    more: ['오피스텔·생숙·지산 함정', '수익형 상품의 법적 함정', '#more']
+  };
+  var PATH = {
+    buy: ['plan', 'case1', 'area', 'data', 'docs', 'deal', 'pay', 'tax'],
+    lease: ['tenant', 'docs', 'safe', 'deal', 'cdate', 'case4', 'case2'],
+    sub: ['sub', 'case5', 'plan', 'move', 'pay'],
+    swap: ['sell', 'case3', 'tax', 'plan', 'area', 'pay'],
+    invest: ['data', 'land', 'policy', 'tax', 'more', 'road'],
+    study: ['level', 'road', 'daily', 'wrong']
+  };
+  function link(k) {
+    var it = I[k], h = it[2], a;
+    if (h.charAt(0) === '#') {
+      var m = h.slice(1).split(/[@:]/), go = m[0], extra = '';
+      if (h.indexOf('@') > 0) extra = ' data-at="' + m[1] + '"';
+      if (h.indexOf(':') > 0) { go = 'case'; extra = ' data-case="' + m[1] + '"'; }
+      a = '<a href="#' + go + '" data-go="' + go + '"' + extra + '>' + it[0] + ' →</a>';
+    } else a = '<a href="' + h + '">' + it[0] + ' →</a>';
+    return '<li>' + a + '<span>' + it[1] + '</span></li>';
+  }
+  function render() {
+    document.querySelectorAll('#diag .dq').forEach(function (q) {
+      q.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', S[q.dataset.k] === b.dataset.v); });
+    });
+    if (!S.h || !S.g || !S.w || !S.k) { box.innerHTML = ''; return; }
+    var g = S.g, notes = [];
+    if (g === 'buy' && (S.h === 'one' || S.h === 'multi')) { g = 'swap'; notes.push('이미 집이 있으면 새 집을 사는 일은 <b>갈아타기</b>로 봐야 합니다. 대출 처분 약정과 일시적 2주택 기한이 붙습니다.'); }
+    var ks = PATH[g].slice();
+    if (S.k === 'new' && g !== 'study') ks = ['basic'].concat(ks);
+    if (S.h === 'multi') { if (ks.indexOf('policy') < 0) ks.push('policy'); notes.push('2주택 이상은 대출·취득세·양도세 규칙이 1주택과 다릅니다. 계산 전에 정책 모음과 세금 가이드의 다주택 기준을 먼저 보세요.'); }
+    if (S.h === 'rent' && (g === 'buy' || g === 'sub')) notes.push('지금 전세 보증금이 집 살 돈이라면, 계약 만료일과 잔금일을 맞춰야 합니다. → <a href="#tenant" data-go="tenant" data-at="calc-date">계약 날짜 계산기</a>');
+    if (S.w === 'later' && g !== 'study') ks = ks.concat(['daily', 'wrong']);
+    var when = { soon: '6개월 안이라면 <b>1~3번을 이번 주 안에</b> 끝내고, 계약 전에 서류 읽기와 특약을 꼭 연습하세요.', mid: '1~2년이면 지금은 순서대로 개념을 익히고, 마음에 둔 단지의 숫자를 한 달에 한 번씩 찾아 기록해 두세요.', later: '시기가 정해지지 않았다면 매일 강의 2개와 오답노트로 꾸준히 쌓아 두는 것이 가장 좋습니다.' }[S.w];
+    box.innerHTML = '<ol class="path">' + ks.map(link).join('') + '</ol>' +
+      notes.map(function (n) { return '<div class="note">' + n + '</div>'; }).join('') +
+      '<p class="muted" style="margin-top:8px">' + when + '</p>';
+  }
+  document.getElementById('diag').addEventListener('click', function (e) {
+    var b = e.target.closest('.dq button'); if (!b) return;
+    S[b.closest('.dq').dataset.k] = b.dataset.v; store.set('buridge-diag', S); render();
+  });
+  render();
 })();
 
 // ─── 특약 문구 복사 ───
