@@ -878,6 +878,7 @@ var store = {
 };
 
 // ─── 서류 퀴즈 ───
+function qid(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 document.querySelectorAll('.quiz').forEach(function (el) {
   var d = JSON.parse(el.dataset.q);
   el.innerHTML = '<div class="qq">Q. ' + d.q + '</div><div class="opts">' +
@@ -890,6 +891,8 @@ document.querySelectorAll('.quiz').forEach(function (el) {
       el.querySelectorAll('button')[d.a].classList.add('right');
       el.classList.add('done');
       (d.hl || []).forEach(function (id) { var r = document.getElementById(id); if (r) r.classList.add('hit'); });
+      var pane = el.closest('.pane');
+      if (i !== d.a && window.BuWrong) BuWrong.miss({ id: 'G' + qid(d.q), q: d.q, o: d.o, a: d.a, e: d.e, src: '실전 가이드 · ' + (pane ? document.querySelector('.tab[data-t="' + pane.id.slice(2) + '"]').textContent : ''), url: '부동산_실전가이드_2026.html' + (pane ? '#' + pane.id.slice(2) : '') });
     };
   });
 });
@@ -1180,5 +1183,6 @@ document.querySelectorAll('.tk').forEach(function (el) {
 <script src="font-size.js"></script>
 <script src="search.js"></script>
 <script src="city-art.js"></script>
+<script src="wrong-note.js"></script>
 </body>
 </html>

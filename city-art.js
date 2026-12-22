@@ -120,6 +120,16 @@
       return o + L('M58 104 V70', '#8A93A3', 1.2) + C(58, 66, 6, GOLD) + C(58, 66, 2.4, '#fff') +
         L('M58 72 v10 m0 -4 h3 m-3 4 h3', GOLD, 1.6) + tree(266, 1.1) + cypress(36, .9);
     },
+    // 공부방 — 오답노트 (스프링 노트 간판과 체크 표시가 붙은 작은 공부방)
+    notebook: function () {
+      var o = shadow(160, 62) + box(118, 50, 84, 54, 9, M.terra) + win(124, 70, 6, 3, 7, 6, 4.4, 4.2, 23, .3, '#fff') +
+        R(150, 90, 20, 14, '#2E3A4F') + R(148, 88, 24, 2, INK) + P('M114 52 L160 30 L206 52 Z', '#2E3A4F');
+      o += R(134, 6, 52, 34, '#FDFCFA', ' rx="2"') + R(134, 6, 52, 34, 'none', ' rx="2" stroke="#C7B99F"');
+      for (var i = 0; i < 6; i++) o += C(140 + i * 8, 6, 2, 'none', ' stroke="' + INK + '" stroke-width="1.2"');
+      o += L('M141 18 h28 M141 25 h22 M141 32 h26', '#B9C4D2', 1.4) + L('M170 24 l4 4 l8 -9', '#3E7C77', 2.4, ' stroke-linecap="round" stroke-linejoin="round"');
+      return o + shadow(236, 26) + box(222, 78, 28, 26, 6, M.stone2) + win(226, 83, 3, 2, 4.2, 5, 3, 3.4, 9, .25) +
+        tree(96, 1.1) + cypress(262, .9) + tree(56, .9);
+    },
     // 다리 — 홈 (부릿지: 도시에서 내 집으로 건너가는 현수교)
     bridge: function () {
       var o = shadow(78, 34) + box(56, 66, 20, 38, 6, M.slate) + win(59, 71, 3, 5, 3.4, 4.2, 2.2, 2.6, 5, .25) +
@@ -228,7 +238,7 @@
     library: ['#EFE6D6', '#FAF6EF'], school: ['#F1E2D8', '#FBF5F0'], lab: ['#DCEBEA', '#F4F8F8'], clock: ['#E5E1EF', '#F7F5FA'],
     exchange: ['#DCE4F0', '#F3F6FA'], house: ['#F0E6D7', '#FAF7F1'], model: ['#EFE7D6', '#FAF8F2'], taxoffice: ['#DFE4ED', '#F4F6F9'],
     cityhall: ['#DEE6F1', '#F4F7FA'], airport: ['#D9E8EE', '#F3F8FA'], exam: ['#E5E0EE', '#F7F5FA'], tower: ['#DCE4F0', '#F3F6FA'],
-    observatory: ['#E0EADF', '#F5F8F3'], district: ['#DAE9E7', '#F3F8F7'], news: ['#DFE4ED', '#F4F6F9']
+    observatory: ['#E0EADF', '#F5F8F3'], notebook: ['#F1E4DA', '#FBF6F1'], district: ['#DAE9E7', '#F3F8F7'], news: ['#DFE4ED', '#F4F6F9']
   };
   function lg(id, x2, y2, stops) {
     return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + x2 + '" y2="' + y2 + '">' + stops.map(function (s) {

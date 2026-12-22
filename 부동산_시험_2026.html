@@ -786,6 +786,7 @@ function submitTest(){
     var pm=state.perm[qi],si=state.ans[qi],ok;
     if(q.tp==='mc'){
       ok=si!==undefined&&pm[si]===q.ans;
+      if(!ok&&window.BuWrong)BuWrong.miss({id:'X'+state.tid+'-'+qi,q:q.q,o:q.opts,a:q.ans,e:q.exp,src:'시험 센터 · '+TESTS.find(function(x){return x.id===state.tid;}).title,url:'부동산_시험_2026.html'});
       results.push({q:q,ok:ok,pm:pm,your:si!==undefined?MK[si]+' '+q.opts[pm[si]]:'미답변'});
     } else {
       ok=checkSA(q,state.savals[qi]||'');
@@ -825,6 +826,7 @@ function renderResult(score,results){
   html+='<div style="margin-top:8px"><div class="ring-sub">'+t.title+' 결과</div><span class="grade-badge '+gc+'">등급 '+grade+'</span></div>';
   html+='<div style="font-size:.77rem;color:var(--ink3);margin-top:10px;max-width:320px;margin-left:auto;margin-right:auto;">'+msg+'</div></div>';
   html+='<div class="rmeta"><div class="rm"><div class="rm-v" style="color:var(--ok)">'+ok+'문제</div><div class="rm-l">정답</div></div><div class="rm"><div class="rm-v" style="color:var(--ng)">'+(results.length-ok)+'문제</div><div class="rm-l">오답</div></div><div class="rm"><div class="rm-v">'+Math.round(ok/results.length*100)+'%</div><div class="rm-l">정답률</div></div></div>';
+  if(ok<results.length)html+='<p style="text-align:center;font-size:.82rem;margin:-4px 0 16px"><a href="부동산_오답노트_2026.html" style="color:var(--accent)">틀린 객관식 문제는 오답노트에 모였습니다. 며칠 뒤 다시 풀어 보세요 →</a></p>';
   html+='<div class="rev-hd">문제별 해설</div>';
   results.forEach(function(r,i){
     var q=r.q;
@@ -847,5 +849,6 @@ function renderResult(score,results){
 renderHome();
 </script>
 <script src="city-art.js"></script>
+<script src="wrong-note.js"></script>
 </body>
 </html>

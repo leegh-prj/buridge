@@ -504,6 +504,7 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
 </main>
 
 <script src="lessons.js"></script>
+<script src="wrong-note.js"></script>
 <script>
 // 강의 본문 마크다운: **굵게** + | a | b | 표 (첫 줄 = 머리글, |---| 구분선은 건너뜀)
 // pre=true면 줄바꿈을 <br>로 바꾸지 않음(white-space:pre-wrap 영역용)
@@ -719,7 +720,7 @@ function renderLesson() {
           `).join('')}
         </div>
         <div class="quiz-explain ${qDone !== undefined ? 'show' : ''}" id="quizExplain">
-          ${qDone === lesson.quiz.ans ? '✓ 정답입니다. ' : '✗ 오답입니다. '}${lesson.quiz.explain}
+          ${qDone === lesson.quiz.ans ? '✓ 정답입니다. ' : '✗ 오답입니다. '}${lesson.quiz.explain}${qDone !== undefined && qDone !== lesson.quiz.ans ? ' <a href="부동산_오답노트_2026.html" style="color:var(--accent);white-space:nowrap">오답노트에서 다시 풀기 →</a>' : ''}
         </div>
       </div>
     </div>
@@ -742,6 +743,11 @@ function renderLesson() {
 function answerQuiz(selected, correct, dk) {
   state.quizResults[dk] = selected;
   saveState();
+  const ql = lessonForKey(dk);
+  if (window.BuWrong && ql && ql.quiz && selected !== correct) BuWrong.miss({
+    id: 'L' + (ql.num || dk), q: ql.quiz.q, o: ql.quiz.opts, a: ql.quiz.ans, e: ql.quiz.explain,
+    src: '일일학습 ' + (ql.num ? ql.num + '강' : ''), url: '부동산_일일학습_2026.html' + (ql.num ? '?lesson=' + ql.num : '')
+  });
   renderLesson();
 }
 
