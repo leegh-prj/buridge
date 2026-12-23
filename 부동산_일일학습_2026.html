@@ -689,7 +689,7 @@ function renderLesson() {
   // 강의를 쓴 뒤 바뀐 규칙·숫자 (lesson-notes.js)
   const noteKey = lesson.num ? String(lesson.num) : 'i' + idx;
   const notesHTML = (window.LESSON_NOTES || []).filter(n => n.lessons.includes(noteKey) && n.date <= todayStr).map(n =>
-    `<div class="later-note"><b>이후 바뀜 · ${n.date.replace(/-/g, '.')}</b> ${n.text}${n.lesson ? ` <a href="?lesson=${n.lesson}">${n.lesson}강 보기 →</a>` : ''}${n.link ? ` <a href="${n.link}">정책 모음 →</a>` : ''}</div>`).join('');
+    `<div class="later-note"><b>${n.label || '이후 바뀜'} · ${n.date.replace(/-/g, '.')}</b> ${n.text}${n.lesson ? ` <a href="?lesson=${n.lesson}">${n.lesson}강 보기 →</a>` : ''}${n.link ? ` <a href="${n.link}">${n.linkLabel || '정책 모음'} →</a>` : ''}</div>`).join('');
 
   document.getElementById('lessonCard').innerHTML = `
     ${pickHTML}
