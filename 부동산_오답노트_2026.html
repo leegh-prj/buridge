@@ -177,8 +177,10 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
       <button data-f="all" class="on">전체</button><button data-f="wait">복습 대기</button><button data-f="done">익힘</button>
     </div>
     <div id="list"></div>
-    <p class="src">기록은 이 기기의 브라우저에만 저장됩니다. 다른 기기나 브라우저에서는 따로 쌓입니다.</p>
+    <p class="src">기록은 이 기기의 브라우저에만 저장됩니다. 다른 기기로 옮기려면 아래 '내 기록 옮기기'를 쓰세요.</p>
   </div>
+
+  <div class="card" id="backup"></div>
 </div>
 
 <script src="wrong-note.js"></script>
@@ -254,6 +256,7 @@ table.t th{background:var(--surface2);font-weight:700;color:var(--t2);font-size:
   stats(); review(); list();
 })();
 </script>
+<script src="backup.js"></script>
 <script src="font-size.js"></script>
 <script src="search.js"></script>
 <script src="city-art.js"></script>
