@@ -2,6 +2,7 @@
 # - Claude가 .claude/daily-update.md 절차대로 6개 파일을 수정
 # - 이 워크플로가 verify.mjs로 검증하고, 사이트 검색 색인(search-index.js)을 다시 만든 뒤 커밋·push → Vercel 자동 배포
 # - 필요한 시크릿: CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`으로 발급)
+# - 예비 시작: Vercel 예약(vercel.json → api/trigger-daily.js)이 06시대·08시대 KST에 이 워크플로를 직접 실행 (GitHub 예약 지연 대비)
 name: Daily update
 
 on:
