@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="부동산 시험 | 부릿지 BuRIDGE">
 <meta name="twitter:description" content="부동산 핵심 개념 종합 테스트. 내 실력을 확인해보세요.">
 <meta name="twitter:image" content="https://buridge.vercel.app/og-image.svg">
-<title>부동산 시험센터 2026</title>
+<title>부동산 시험센터 | 부릿지 BuRIDGE</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>button,input,select,textarea{font-family:inherit}/* 모바일 터치 영역 — 손가락으로 누르기 쉽게 버튼·링크 높이 확보 */
@@ -435,8 +435,8 @@ t5:[
    ans:0,exp:'12.2 국회 통과안: 1주택 실거주자 기본공제 12억 → 14억 원, 비거주자는 12억 원 유지(정부안에 있던 9억 하향은 철회). 거주와 관계없이 공시가격 14억 원 이하는 종부세를 내지 않습니다. 세부담 상한 150% 유지, 공정시장가액비율 법정 하한 60% → 70%. 2027년 과세분부터 적용합니다.',
    core:'종부세 1주택 공제 실거주 14억·비거주 12억(2027~)'},
   {tp:'mc',q:'2026년분 종부세 고지세액이 1,000만 원입니다. 분납에 대한 설명으로 옳은 것은?',
-   opts:['500만 원까지 내년 6월 15일에 이자 없이 낼 수 있다','300만 원을 넘지 않는 부분만 나눠 낼 수 있다','분납하면 연 3.1% 이자가 붙는다','만 60세 이상만 분납할 수 있다'],
-   ans:0,exp:'농어촌특별세를 포함한 세액이 300만 원을 넘으면 분납할 수 있습니다. 300만~600만 원은 300만 원을 넘는 부분, 600만 원 초과는 세액의 절반까지 내년 6월 15일에 이자 없이 냅니다. 1,000만 원이면 500만 원입니다. 연 3.1% 이자상당액이 붙는 것은 고령·장기보유 1주택자 납부유예입니다(국세청 2026.11.26 발표).',
+   opts:['500만 원까지 다음 해 6월 15일에 이자 없이 낼 수 있다','300만 원을 넘지 않는 부분만 나눠 낼 수 있다','분납하면 연 3.1% 이자가 붙는다','만 60세 이상만 분납할 수 있다'],
+   ans:0,exp:'농어촌특별세를 포함한 세액이 300만 원을 넘으면 분납할 수 있습니다. 300만~600만 원은 300만 원을 넘는 부분, 600만 원 초과는 세액의 절반까지 다음 해 6월 15일에 이자 없이 냅니다. 1,000만 원이면 500만 원입니다. 연 3.1% 이자상당액이 붙는 것은 고령·장기보유 1주택자 납부유예입니다(국세청 2026.11.26 발표).',
    core:'분납 = 이자 없음, 납부유예 = 이자 3.1%'},
   {tp:'mc',q:'12.2 국회를 통과한 양도세 장기보유특별공제 개편 내용으로 옳은 것은?',
    opts:['보유분 공제는 2029년 없애고 거주분 공제는 연 8%로 늘린다','보유·거주 공제를 모두 없앤다','보유분 공제를 연 8%로 늘린다','공제 한도를 50억 원으로 높인다'],
@@ -686,7 +686,7 @@ function renderHome(){
   var done=loadDone();
   var cnt=Object.keys(done).length;
   var avg=cnt?Math.round(Object.values(done).reduce(function(a,b){return a+b;},0)/cnt):0;
-  var html='<div class="hero"><h1>부동산 시험센터<br>2026</h1><p>입문부터 전문가까지 — 난이도별 10단계 테스트로 실력을 확인하세요</p></div>';
+  var html='<div class="hero"><h1>부동산 시험센터</h1><p>입문부터 전문가까지 — 난이도별 10단계 테스트로 실력을 확인하세요</p></div>';
   html+='<div class="hstats">';
   html+='<div class="hs"><div class="hs-v">'+cnt+'<span style="font-size:1rem;color:var(--ink3)">/10</span></div><div class="hs-l">완료 테스트</div></div>';
   html+='<div class="hs"><div class="hs-v">'+Object.keys(QS).reduce(function(n,k){return n+QS[k].length;},0)+'</div><div class="hs-l">총 문제 수</div></div>';
