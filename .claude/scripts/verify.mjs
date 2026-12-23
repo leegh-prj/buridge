@@ -16,7 +16,7 @@ const daily = read('부동산_일일학습_2026.html');
 for (const m of daily.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
   try { new Function(m[1]); } catch (e) { fails.push('일일학습 스크립트 문법 오류: ' + e.message); }
 }
-ok(daily.includes('<script src="lessons.js"></script>'), '일일학습 페이지가 lessons.js를 불러오지 않음');
+ok(daily.includes('<script src="lessons-lite.js"></script>'), '일일학습 페이지가 lessons-lite.js를 불러오지 않음');
 let L = [];
 try { L = new Function(read('lessons.js') + '\nreturn LESSONS;')(); }
 catch (e) { fails.push('lessons.js 문법 오류: ' + e.message); }
@@ -31,6 +31,13 @@ const nums = L.filter(l => l.num).map(l => l.num);
 ok(new Set(nums).size === nums.length, '강의 번호 중복');
 const maxNum = Math.max(...nums);
 ok(L.length && L[L.length - 1].num === maxNum && L[L.length - 1].date === day, '오늘 강의가 lessons.js 맨 끝에 있지 않음 (새 강의는 끝에만 추가)');
+
+// 1-2) 페이지가 받는 강의 파일(lessons-lite.js·lessons-body/)이 lessons.js와 같은지
+{
+  const { build } = await import('./build_lessons.mjs');
+  const stale = Object.entries(build()).filter(([f, t]) => { try { return read(f).replace(/\r\n/g, '\n') !== t; } catch (e) { return true; } }).map(([f]) => f);
+  ok(!stale.length, `강의 파일이 lessons.js와 다름(${stale.slice(0, 3).join(', ')}) — node .claude/scripts/build_lessons.mjs 실행`);
+}
 
 // 2) 팝업 뉴스
 const pop = read('news-popup.js');

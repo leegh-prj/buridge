@@ -97,9 +97,10 @@ jobs:
           DAY: ${{ steps.day.outputs.day }}
         run: |
           node .claude/scripts/sync_roadmap_count.mjs # 로드맵 "N개 강의" 숫자 맞추기
+          node .claude/scripts/build_lessons.mjs # 페이지용 강의 파일(lessons-lite.js·lessons-body/) 다시 만들기
           node .claude/scripts/verify.mjs "$DAY"
           node .claude/scripts/build_search_index.mjs # 새 강의·뉴스를 사이트 검색에 반영
-          FILES="index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js article-quiz.js curriculum.js 부동산_학습로드맵_2026.html search-index.js"
+          FILES="index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js lessons-lite.js lessons-body article-quiz.js curriculum.js 부동산_학습로드맵_2026.html search-index.js"
           OTHER=$(git status --porcelain -- . $(for f in $FILES; do printf ":(exclude)%s " "$f"; done))
           if [ -n "$OTHER" ]; then echo "정해진 파일 외 변경이 있어 push하지 않습니다:"; echo "$OTHER"; exit 1; fi
           git config user.name "leegh911-1848"

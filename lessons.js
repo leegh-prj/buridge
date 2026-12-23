@@ -1,4 +1,5 @@
-// 부릿지 일일학습 강의 데이터 — 부동산_일일학습_2026.html과 부동산_학습로드맵_2026.html이 함께 씀
+// 부릿지 일일학습 강의 데이터(원본) — 페이지는 이 파일을 직접 받지 않고, 여기서 만든 lessons-lite.js·lessons-body/를 받음
+// - 고친 뒤 node .claude/scripts/build_lessons.mjs 실행(verify.mjs가 확인)
 // - 새 강의는 배열 끝에만 추가합니다(.claude/scripts/add_lessons.py). 순서를 바꾸면 로드맵·딥링크의 'i인덱스' 연결이 어긋납니다.
 // - date가 있는 날은 그날 첫 강의가 기본 강의, 없는 날은 2026-01-01부터 순서대로 돌아가며 보여 줍니다.
 const LESSONS = [

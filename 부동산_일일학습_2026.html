@@ -503,7 +503,7 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
   </div>
 </main>
 
-<script src="lessons.js"></script>
+<script src="lessons-lite.js"></script>
 <script src="wrong-note.js"></script>
 <script>
 // 강의 본문 마크다운: **굵게** + | a | b | 표 (첫 줄 = 머리글, |---| 구분선은 건너뜀)
@@ -617,6 +617,16 @@ function renderLesson() {
   document.getElementById('btnToday').hidden = isToday;
   document.getElementById('btnPrev').disabled = false;
   document.getElementById('btnNext').disabled = isToday || isFuture;
+
+  // 본문은 lessons-body/에서 필요할 때 받음 — 받은 뒤 다시 그림
+  if (!LessonBody.has(idx)) {
+    const card = document.getElementById('lessonCard');
+    card.innerHTML = '<div style="padding:56px 0;text-align:center;color:var(--ink2)">강의를 불러오는 중…</div>';
+    LessonBody.load(idx).then(renderLesson, () => {
+      card.innerHTML = '<div style="padding:56px 0;text-align:center;color:var(--ink2)">강의를 불러오지 못했습니다. 인터넷 연결을 확인하고 <a href="javascript:location.reload()">새로 고침</a> 해 주세요.</div>';
+    });
+    return;
+  }
 
   const catColors = {
     market: 'cat-market', finance: 'cat-finance', tax: 'cat-tax',
@@ -910,6 +920,13 @@ function onSearch(val) {
 
 function _runSearch(kw) {
   const panel = document.getElementById('searchPanel');
+  if (!LessonBody.all) {   // 본문 검색은 강의 본문 전체가 있어야 함 — 처음 검색할 때 한 번 받음
+    panel.innerHTML = '<div class="sp-empty">강의 내용을 불러오는 중…</div>';
+    _showSearchMode(true);
+    LessonBody.loadAll().then(() => { LessonBody.all = true; if (panel.style.display !== 'none') _runSearch(kw); },
+      () => { panel.innerHTML = '<div class="sp-empty">강의 내용을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</div>'; });
+    return;
+  }
   const dateMap = _lessonDateMap();
   const catColors = {
     market:'cat-market', finance:'cat-finance', tax:'cat-tax',
