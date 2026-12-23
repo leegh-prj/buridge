@@ -1,0 +1,79 @@
+# 부릿지 주간 점검 — 매주 일요일 10:00 KST 시작 (GitHub 예약은 늦어질 수 있음)
+# - Claude가 .claude/weekly-check.md 절차대로 손으로 고치는 페이지(정책모음·경제분석·해외분석·세금가이드·규제지도·지도분석 등)를
+#   지난 한 주 뉴스와 대조해, 바뀐 규칙·기준 숫자가 확인되면 고치고 내용 확인일(page-checked.js)을 갱신
+# - verify-weekly.mjs 통과 시에만 커밋·push → Vercel 자동 배포. 데일리 업데이트와 같은 순서 대기열을 써서 겹치지 않음
+name: Weekly check
+
+on:
+  schedule:
+    - cron: '0 1 * * 0' # 일요일 10:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 오늘 날짜·이미 했는지 확인
+        id: day
+        run: |
+          DAY=$(date +%F)
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          if grep -q "^## $DAY" .claude/weekly-log.md; then echo "done=true" >> "$GITHUB_OUTPUT"; else echo "done=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Claude로 주간 점검
+        if: ${{ steps.day.outputs.done == 'false' }}
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Run this week's BuRIDGE manual-page check. Today in Asia/Seoul is ${{ steps.day.outputs.day }}.
+            Read .claude/weekly-check.md in this repository from start to finish and follow it exactly:
+            research the past 7 days with WebSearch, use only facts confirmed in articles or official announcements,
+            fix changed rules and reference numbers on every listed page, add lesson-notes.js entries for older lessons when needed,
+            update page-checked.js dates, and add this week's entry at the top of .claude/weekly-log.md. Write all site text in Korean for beginners.
+            Run node .claude/scripts/build_search_index.mjs and node .claude/scripts/verify-weekly.mjs ${{ steps.day.outputs.day }} and fix failures until it passes.
+            Do NOT edit lessons.js or any daily-update file. Do NOT run git commit or git push — this workflow commits and pushes after verification.
+            Finish with a short report in Korean: what changed (with sources), what was confirmed unchanged, what could not be confirmed.
+          claude_args: >-
+            --model claude-opus-5-5
+            --max-turns 120
+            --allowedTools "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+
+      - name: 검증 후 커밋·push
+        if: ${{ steps.day.outputs.done == 'false' }}
+        env:
+          DAY: ${{ steps.day.outputs.day }}
+        run: |
+          node .claude/scripts/build_search_index.mjs
+          node .claude/scripts/verify-weekly.mjs "$DAY"
+          FILES="page-checked.js lesson-notes.js search-index.js .claude/weekly-log.md 부동산_정책모음_2026.html 부동산_경제분석_2026.html 부동산_해외분석_2026.html 부동산_세금가이드_2026.html 부동산_규제지도_2026.html 부동산_지도분석_2026.html 부동산_청약가이드_2026.html 부동산_내집마련플래너_2026.html 부동산_실전가이드_2026.html 부동산_백서_2026.html 부동산_개념학습_2026.html 부동산_시험_2026.html"
+          OTHER=$(git status --porcelain -- . $(for f in $FILES; do printf ":(exclude)%s " "$f"; done))
+          if [ -n "$OTHER" ]; then echo "정해진 파일 외 변경이 있어 push하지 않습니다:"; echo "$OTHER"; exit 1; fi
+          git config user.name "leegh911-1848"
+          git config user.email "leegh911@gmail.com"
+          git add $FILES
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "${DAY//-/.} 주간 점검 — 손으로 고치는 페이지 최신 기사 대조 · 주간 자동 점검" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          git pull --rebase origin master
+          node .claude/scripts/verify-weekly.mjs "$DAY"
+          git push origin HEAD:master
