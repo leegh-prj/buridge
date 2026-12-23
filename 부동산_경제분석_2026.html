@@ -65,7 +65,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 .kpi-v{font-size:1.2rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
 .kpi-l{font-size:.75rem;font-weight:600;color:#758CA6;margin-top:2px;}
 .kv-up{color:#40D078;} .kv-dn{color:#FF7070;} .kv-wn{color:#F0A020;} .kv-nt{color:#90B0D0;}
-@media(max-width:640px){.kpi-row{grid-template-columns:1fr 1fr;}.kpi{border-bottom:1px solid #1A3254;}}
+@media(max-width:640px){.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));}.kpi{border-bottom:1px solid #1A3254;}}
 
 /* ─ 알림 배너 ─ */
 .alert-bar{background:#1A3254;border-bottom:2px solid #2A6090;padding:9px 20px;display:flex;align-items:center;gap:8px;font-size:.75rem;color:#90C0E0;}
@@ -81,10 +81,10 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 .sh::after{content:'';flex:1;height:1px;background:var(--rule);}
 
 /* ─ 카드 그리드 ─ */
-.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
 .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-@media(max-width:800px){.cards-2,.cards-3{grid-template-columns:1fr;}}
-@media(min-width:801px) and (max-width:1000px){.cards-3{grid-template-columns:1fr 1fr;}}
+@media(max-width:800px){.cards-2,.cards-3{grid-template-columns:minmax(0,1fr);}}
+@media(min-width:801px) and (max-width:1000px){.cards-3{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 /* ─ 뉴스 카드 ─ */
 .nc{background:var(--sf);border:1px solid var(--rule);border-radius:6px;padding:18px;position:relative;overflow:hidden;}
@@ -180,8 +180,8 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 .tl-body b{font-weight:700;color:var(--ink);}
 
 /* ─ 인구 차트 ─ */
-.pop-chart{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
-@media(max-width:600px){.pop-chart{grid-template-columns:1fr;}}
+.pop-chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;}
+@media(max-width:600px){.pop-chart{grid-template-columns:minmax(0,1fr);}}
 .pop-bar-item{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
 .pop-bar-lbl{font-size:.75rem;font-weight:600;color:var(--ink2);width:70px;flex-shrink:0;}
 .pop-bar-track{flex:1;height:8px;background:#EEF2F8;border-radius:4px;overflow:hidden;}
@@ -441,7 +441,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
   <div class="nc neutral" style="margin-bottom:28px;">
     <div class="nc-cat neutral">경기 국면별 부동산 전략</div>
     <div class="nc-ttl">4분면 투자 매트릭스 — 경기 국면 × 금리 방향</div>
-    <div class="nc-body" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+    <div class="nc-body" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px;">
       <div style="padding:12px;background:#F0F4FA;border-radius:5px;border-left:3px solid var(--up);">
         <div style="font-size:.75rem;font-weight:700;color:var(--up);margin-bottom:4px;">경기↑ + 금리↓ — 최고 환경</div>
         <div style="font-size:.75rem;color:var(--ink2);line-height:1.6;">경기 회복 + 통화 완화. 부동산 강세장. <b>최적 매수 타이밍.</b> 2021년 상반기, 2024년 하반기 유사.</div>

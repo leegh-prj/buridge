@@ -67,7 +67,7 @@ a{color:inherit;}
 /* ─ 히어로 ─ */
 .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);padding:28px 20px 24px;}
 .hero-in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:end;}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;}}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr);}}
 .hero-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4A78A8;margin-bottom:10px;}
 .hero h1{font-size:1.55rem;font-weight:900;color:#D0E4F8;letter-spacing:-.03em;line-height:1.35;margin-bottom:8px;}
 .hero-sub{font-size:.8rem;color:#7F9CBC;line-height:1.7;max-width:560px;}
@@ -172,7 +172,7 @@ a{color:inherit;}
 .d-hint{font-size:.75rem;color:var(--ink3);margin:0 0 8px;font-weight:700;}
 .f-nav{display:flex;gap:8px;margin-top:12px;}
 .f-nav .btn{flex:1;}
-@media(max-width:760px){.site{grid-template-columns:1fr;gap:14px;}.tower-wrap{position:static;padding-top:18px;}.tower{gap:3px;padding:4px;}.t-fl{min-height:31px;padding:4px 8px;}.detail .f-row{grid-template-columns:1fr;}.detail .f-no{display:none;}}
+@media(max-width:760px){.site{grid-template-columns:minmax(0,1fr);gap:14px;}.tower-wrap{position:static;padding-top:18px;}.tower{gap:3px;padding:4px;}.t-fl{min-height:31px;padding:4px 8px;}.detail .f-row{grid-template-columns:minmax(0,1fr);}.detail .f-no{display:none;}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:14px 0 4px;font-size:.75rem;color:var(--ink3);}
 .legend span{display:inline-flex;align-items:center;gap:6px;}
 .legend i{width:16px;height:13px;border-radius:3px;border:2px solid var(--rule);background:var(--sf2);display:inline-block;}
@@ -180,7 +180,7 @@ a{color:inherit;}
 .legend i.l-next{border-color:var(--accent);background:var(--blue-lt);}
 
 .intro{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;}
-@media(max-width:760px){.intro{grid-template-columns:1fr;}}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);}}
 .intro div{background:var(--sf);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;}
 .intro h3{font-size:.84rem;font-weight:800;margin-bottom:4px;}
 .intro p{font-size:.75rem;color:var(--ink2);line-height:1.65;}

@@ -32,9 +32,11 @@
   apply(idx());   // 화면이 그려지기 전에 바로 적용 (깜빡임 방지)
 
   // 가독성: 한국어 낱말이 줄 끝에서 둘로 쪼개지지 않게(긴 숫자·주소는 필요할 때만 끊음)
+  // 모바일: 브라우저 글자 자동 확대 끄기, 긴 낱말은 필요할 때만 줄바꿈,
+  //         넘치는 것은 잘라 화면이 축소되어 보이지 않게(clip은 sticky 머리말을 깨지 않음)
   (function () {
     var r = document.createElement('style'); r.id = 'bfs-read';
-    r.textContent = 'body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}';
+    r.textContent = 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}';
     (document.head || root).appendChild(r);
   })();
 

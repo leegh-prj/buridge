@@ -25,7 +25,9 @@ window.PAGE_CHECKED = {
       return;
     }
     var h = document.querySelector('h1, .hd-title'); if (!h) return;
-    var inline = h.tagName === 'SPAN', s = document.createElement(inline ? 'span' : 'div');
+    var inline = h.tagName === 'SPAN';
+    if (inline && innerWidth < 640) return; // 좁은 화면의 한 줄 머리말에는 넣지 않음
+    var s = document.createElement(inline ? 'span' : 'div');
     s.id = 'page-checked';
     s.textContent = '내용 확인 ' + d.replace(/-/g, '.') + (inline ? '' : ' · 매주 최신 기사와 대조');
     s.style.cssText = 'font-size:.75rem;font-weight:500;opacity:.7;letter-spacing:0;' + (inline ? 'margin-left:8px;white-space:nowrap;color:#9FB4CC;opacity:1' : 'margin-top:6px');

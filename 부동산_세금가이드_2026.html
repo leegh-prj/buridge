@@ -59,10 +59,10 @@
 body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;}
 
 /* ─ 헤더 ─ */
-.hd{background:var(--navy);height:50px;display:flex;align-items:center;padding:0 20px;gap:10px;}
+.hd{background:var(--navy);min-height:50px;display:flex;align-items:center;padding:0 20px;gap:10px;}
 .hd-back{color:#7AA0C8;font-size:.75rem;text-decoration:none;}.hd-back:hover{color:#C0D8F0;}
 .hd-sep{color:#2A4870;}
-.hd-title{font-size:.9rem;font-weight:700;color:#D0E0F0;}
+.hd-title{font-size:.9rem;font-weight:700;color:#D0E0F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .hd-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
 .hd-badge{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:3px;background:#0A1628;border:1px solid #1A3460;color:#70A0D0;}
 
@@ -96,8 +96,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:10
 .ci-purple{background:var(--purple-lt);}
 .calc-ttl{font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
 .calc-sub{font-size:.75rem;color:var(--ink3);margin-top:2px;}
-.calc-body{padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-@media(max-width:700px){.calc-body{grid-template-columns:1fr;}}
+.calc-body{padding:20px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+@media(max-width:700px){.calc-body{grid-template-columns:minmax(0,1fr);}}
 .calc-inputs{}
 .calc-result{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:16px;}
 
@@ -154,8 +154,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:10
 
 /* ─ 정보 카드 ─ */
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
-@media(max-width:800px){.info-grid{grid-template-columns:1fr 1fr;}}
-@media(max-width:500px){.info-grid{grid-template-columns:1fr;}}
+@media(max-width:800px){.info-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.info-grid{grid-template-columns:minmax(0,1fr);}}
 .info-card{background:var(--sf);border:1px solid var(--rule);border-radius:7px;padding:16px;position:relative;overflow:hidden;}
 .info-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
 .ic-blue::before{background:var(--blue-mid);}
@@ -187,8 +187,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:10
 .tl-body b{font-weight:700;color:var(--ink);}
 
 /* ─ 절세 전략 ─ */
-.strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-@media(max-width:640px){.strategy-grid{grid-template-columns:1fr;}}
+.strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+@media(max-width:640px){.strategy-grid{grid-template-columns:minmax(0,1fr);}}
 .strat-card{background:var(--sf);border:1px solid var(--rule);border-radius:7px;padding:16px 18px;}
 .sc-num{font-size:.75rem;font-weight:900;letter-spacing:.05em;color:var(--accent);margin-bottom:6px;}
 .sc-ttl{font-size:.88rem;font-weight:800;color:var(--ink);margin-bottom:6px;}

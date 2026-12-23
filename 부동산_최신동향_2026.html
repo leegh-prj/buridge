@@ -102,15 +102,15 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 /* ─ 섹션 헤더 ─ */
 .sh{display:flex;align-items:center;gap:10px;margin-bottom:18px;margin-top:36px;}
 .sh:first-child{margin-top:0;}
-.sh-label{font-size:.85rem;font-weight:700;letter-spacing:-.01em;line-height:1.5;text-transform:uppercase;color:var(--ink2);}
+.sh-label{font-size:.85rem;font-weight:700;letter-spacing:-.01em;line-height:1.5;text-transform:uppercase;color:var(--ink2);min-width:0;}
 .sh::after{content:'';flex:1;height:1px;background:var(--rule);}
 .sh-date{font-size:.75rem;color:var(--ink3);background:var(--surface2);padding:2px 7px;border:1px solid var(--rule);border-radius:3px;}
 
 /* ─ 뉴스 카드 그리드 ─ */
-.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
 .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-@media(max-width:800px){.cards-2,.cards-3{grid-template-columns:1fr;}}
-@media(min-width:801px) and (max-width:1000px){.cards-3{grid-template-columns:1fr 1fr;}}
+@media(max-width:800px){.cards-2,.cards-3{grid-template-columns:minmax(0,1fr);}}
+@media(min-width:801px) and (max-width:1000px){.cards-3{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 /* ─ 뉴스 카드 ─ */
 .nc{background:var(--sf);border:1px solid var(--rule);border-radius:8px;padding:20px;position:relative;overflow:hidden;transition:box-shadow .2s;}
@@ -183,7 +183,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 
 /* ─ 주요 지수 요약 바 ─ */
 .summary-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;}
-@media(max-width:600px){.summary-strip{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .ss-item{background:var(--sf);border:1px solid var(--rule);border-radius:8px;padding:14px 14px;text-align:center;}
 .ss-v{font-size:1.38rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
 .ss-l{font-size:.75rem;color:var(--ink3);margin-top:4px;font-weight:500;}

@@ -68,10 +68,10 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 .cc-in{background:#200A30;border-color:#4A1A70;color:#A060D0;}
 
 /* ─ 개념 카드 ─ */
-.card-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.card-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px;}
 .card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
-@media(max-width:780px){.card-grid-2,.card-grid-3{grid-template-columns:1fr;}}
-@media(min-width:781px) and (max-width:1000px){.card-grid-3{grid-template-columns:1fr 1fr;}}
+@media(max-width:780px){.card-grid-2,.card-grid-3{grid-template-columns:minmax(0,1fr);}}
+@media(min-width:781px) and (max-width:1000px){.card-grid-3{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 .concept-card{background:var(--sf);border:1px solid var(--rule);border-radius:6px;overflow:hidden;}
 .cc-head{padding:14px 16px 10px;border-bottom:1px solid var(--rule);cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;}
@@ -102,8 +102,8 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 /* ─ 계산기 ─ */
 .calc-wrap{background:var(--sf);border:1px solid var(--rule);border-radius:6px;padding:20px;margin-bottom:20px;}
 .calc-ttl{font-size:.78rem;font-weight:800;color:var(--ink);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--rule);}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+@media(max-width:600px){.calc-grid{grid-template-columns:minmax(0,1fr);}}
 .calc-field{display:flex;flex-direction:column;gap:4px;}
 .calc-field label{font-size:.75rem;font-weight:700;color:var(--ink3);}
 .calc-field input,.calc-field select{border:1px solid var(--rule);border-radius:4px;padding:7px 10px;font-size:.8rem;font-family:var(--font);background:var(--paper);color:var(--ink);width:100%;}
@@ -159,7 +159,7 @@ html,body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 
 /* ─ 공식 카드 모음 ─ */
 .formula-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;}
-@media(max-width:600px){.formula-cards{grid-template-columns:1fr;}}
+@media(max-width:600px){.formula-cards{grid-template-columns:minmax(0,1fr);}}
 .fc{background:var(--sf);border:1px solid var(--rule);border-radius:5px;padding:14px 15px;}
 .fc-name{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;}
 .fc-formula{font-size:.82rem;font-weight:700;color:var(--blue);font-family:var(--font);font-variant-numeric:tabular-nums;display:block;background:var(--blue-lt);padding:5px 8px;border-radius:3px;margin-bottom:6px;}

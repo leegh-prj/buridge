@@ -113,8 +113,8 @@ tr:nth-child(even) td{background:var(--sf2);}
 .td-ng{color:var(--ng);font-weight:600;}
 .td-acc{color:var(--accent);font-weight:600;}
 /* Calc panel */
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-@media(max-width:520px){.calc-grid{grid-template-columns:1fr;}}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+@media(max-width:520px){.calc-grid{grid-template-columns:minmax(0,1fr);}}
 .ccard{background:var(--sf);border:1px solid var(--rule);border-radius:var(--r);padding:16px;}
 .ccard-title{font-size:.86rem;font-weight:800;color:var(--ink);margin-bottom:3px;letter-spacing:-.02em;}
 .ccard-sub{font-size:.75rem;color:var(--ink3);margin-bottom:12px;}

@@ -84,8 +84,8 @@ nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20
 .step-chip{background:var(--accent);color:#fff;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:12px;}
 
 /* INPUT GRID */
-.ig{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-@media(max-width:580px){.ig{grid-template-columns:1fr;}}
+.ig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+@media(max-width:580px){.ig{grid-template-columns:minmax(0,1fr);}}
 .field{display:flex;flex-direction:column;gap:5px;}
 .field label{font-size:0.75rem;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:4px;}
 .fw{position:relative;display:flex;align-items:center;}
@@ -121,8 +121,8 @@ select:focus{border-color:var(--accent);}
 
 /* RESULT GRID */
 .rg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
-.rg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
-@media(max-width:500px){.rg3,.rg2{grid-template-columns:1fr 1fr;}}
+.rg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+@media(max-width:500px){.rg3,.rg2{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .ri{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
 .ri .rl{font-size:0.75rem;font-weight:700;color:var(--t3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;}
 .ri .rv{font-size:1.0625rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;}
@@ -172,7 +172,7 @@ select:focus{border-color:var(--accent);}
 
 /* APPRECIATION */
 .appr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
-@media(max-width:480px){.appr-grid{grid-template-columns:1fr;}}
+@media(max-width:480px){.appr-grid{grid-template-columns:minmax(0,1fr);}}
 .appr-card{border-radius:8px;padding:14px;border:1.5px solid;}
 .appr-card.safe{background:var(--green-lt);border-color:var(--green-bd);}
 .appr-card.warn{background:var(--orange-lt);border-color:var(--orange-bd);}
@@ -190,7 +190,7 @@ select:focus{border-color:var(--accent);}
 
 /* TIMELINE GRID */
 .tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
-@media(max-width:480px){.tl-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.tl-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .tl-card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;}
 .tl-card .tc-save{font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:4px;}
 .tl-card .tc-time{font-size:1rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--t1);}
@@ -210,8 +210,8 @@ select:focus{border-color:var(--accent);}
 .cost-row.total .cr-l,.cost-row.total .cr-v{color:var(--accent);}
 
 /* ALTERNATIVE */
-.alt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
-@media(max-width:500px){.alt-grid{grid-template-columns:1fr;}}
+.alt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;}
+@media(max-width:500px){.alt-grid{grid-template-columns:minmax(0,1fr);}}
 .alt-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;}
 .alt-card .alt-icon{font-size:1.375rem;margin-bottom:8px;}
 .alt-card .alt-title{font-size:0.8125rem;font-weight:800;margin-bottom:4px;color:var(--t1);}
@@ -337,7 +337,7 @@ footer a{color:var(--accent);text-decoration:none;}
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:12px;">
     <div class="field">
       <label>현재 주택 보유 수</label>
       <div class="rg">
