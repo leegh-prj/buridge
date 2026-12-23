@@ -165,6 +165,9 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
   overflow: hidden;
   margin-bottom: 20px;
 }
+.later-note { border-left: 3px solid var(--orange); background: var(--surface2); border-radius: 0 8px 8px 0; padding: 10px 12px; margin-bottom: 14px; font-size: .86rem; line-height: 1.6; color: var(--text); }
+.later-note b:first-child { display: block; font-size: .78rem; color: var(--orange); margin-bottom: 2px; }
+.later-note a { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .lesson-header {
   padding: 20px 24px 16px;
   border-bottom: 1px solid var(--border);
@@ -504,6 +507,7 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
 </main>
 
 <script src="lessons-lite.js"></script>
+<script src="lesson-notes.js"></script>
 <script src="wrong-note.js"></script>
 <script>
 // 강의 본문 마크다운: **굵게** + | a | b | 표 (첫 줄 = 머리글, |---| 구분선은 건너뜀)
@@ -679,8 +683,14 @@ function renderLesson() {
         title="${LESSONS[i].title.replace(/"/g, '&quot;')}" onclick="pickLesson(${i})">${state.done[stateKey(dk, i)] ? '✓ ' : ''}${lessonLabel(LESSONS[i], i)} · ${LESSONS[i].title.split(' — ')[0]}</button>`).join('')}
     </div>` : '';
 
+  // 강의를 쓴 뒤 바뀐 규칙·숫자 (lesson-notes.js)
+  const noteKey = lesson.num ? String(lesson.num) : 'i' + idx;
+  const notesHTML = (window.LESSON_NOTES || []).filter(n => n.lessons.includes(noteKey)).map(n =>
+    `<div class="later-note"><b>이후 바뀜 · ${n.date.replace(/-/g, '.')}</b> ${n.text}${n.lesson ? ` <a href="?lesson=${n.lesson}">${n.lesson}강 보기 →</a>` : ''}${n.link ? ` <a href="${n.link}">정책 모음 →</a>` : ''}</div>`).join('');
+
   document.getElementById('lessonCard').innerHTML = `
     ${pickHTML}
+    ${notesHTML}
     <div class="lesson-header">
       <div>
         <div class="lesson-title">${lesson.title}</div>

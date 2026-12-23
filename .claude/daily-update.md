@@ -100,17 +100,23 @@ TZ=Asia/Seoul date '+%Y-%m-%d %a'   # Windows Git Bash에서는 TZ가 무시되�
   ```
   (`index.html` 1곳, `부동산_학습로드맵_2026.html` 2곳의 "N개 강의"를 자동으로 고침)
 
+### 2-8. `lesson-notes.js` — 지난 강의의 "이후 바뀜" 알림 (해당하는 날만)
+오늘 기사로 **규칙이나 기준 숫자가 바뀌었을 때**(대출 한도·세율·규제지역·토허구역 기한·기준금리 등) 예전 기준을 설명한 지난 강의를 찾아 `window.LESSON_NOTES` 끝에 항목 1개를 추가합니다. 그 강의 맨 위에 한 줄 알림이 뜹니다.
+- 찾는 법: `grep -n "예전 기준 표현" lessons.js`로 옛 숫자·기한을 "지금 기준"처럼 쓴 강의를 찾습니다. 이미 "예전엔 ~였다"고 설명한 강의는 넣지 않습니다.
+- 필드: `lessons`(강의 번호 문자열 배열, 날짜 없는 초기 강의는 `'i인덱스'`), `date`(바뀐 날·발표일), `text`(무엇이 바뀌었는지 1~2문장, 확인된 사실만, `<b>` 허용), `lesson`(오늘 강의 번호 또는 `''`), `link`(정책 모음이면 `'부동산_정책모음_2026.html#policies'`, 없으면 `''`)
+- 바뀐 것이 없는 날은 이 파일을 고치지 않습니다. 시행 예정·논의 중인 것은 넣지 않습니다.
+
 ## 3. 검증 (통과하지 못하면 push 금지)
 
 ```bash
 node .claude/scripts/verify.mjs DAY
 ```
-실패 항목을 고친 뒤 다시 실행합니다. 추가로 `git diff --stat`으로 위 8개 파일과 자동 생성 파일(`lessons-lite.js`, `lessons-body/`)(`lessons.js`, `news-popup.js`, `부동산_최신동향_2026.html`, `index.html`, `og-image.svg`, `article-quiz.js`, `curriculum.js`, `부동산_학습로드맵_2026.html`)만 바뀌었는지 확인합니다. `부동산_일일학습_2026.html`은 매일 고칠 필요가 없습니다.
+실패 항목을 고친 뒤 다시 실행합니다. 추가로 `git diff --stat`으로 위 8개 파일(해당하는 날은 `lesson-notes.js`도)과 자동 생성 파일(`lessons-lite.js`, `lessons-body/`)(`lessons.js`, `news-popup.js`, `부동산_최신동향_2026.html`, `index.html`, `og-image.svg`, `article-quiz.js`, `curriculum.js`, `부동산_학습로드맵_2026.html`)만 바뀌었는지 확인합니다. `부동산_일일학습_2026.html`은 매일 고칠 필요가 없습니다.
 
 ## 4. 커밋·배포
 
 ```bash
-git add index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js lessons-lite.js lessons-body article-quiz.js curriculum.js 부동산_학습로드맵_2026.html
+git add index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js lessons-lite.js lessons-body article-quiz.js curriculum.js 부동산_학습로드맵_2026.html lesson-notes.js
 git commit -m "YYYY.MM.DD 업데이트 — N강·N+1강 · 핵심 이슈 요약 · M.DD 이슈 섹션 · 데일리 TOP 7
 
 - N강: ...

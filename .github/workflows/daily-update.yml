@@ -81,7 +81,8 @@ jobs:
             Read .claude/daily-update.md in this repository from start to finish and follow it exactly:
             research with WebSearch and use only facts confirmed in articles, add 2 daily lessons, today's issue section in the trends page,
             the TOP 7 news popup, home page numbers, og-image, one article-reading quiz in article-quiz.js,
-            and placement of both new lessons on a roadmap floor in curriculum.js (then run node .claude/scripts/sync_roadmap_count.mjs). Write all site text in Korean for beginners.
+            and placement of both new lessons on a roadmap floor in curriculum.js (then run node .claude/scripts/sync_roadmap_count.mjs),
+            and only when a rule or reference number changed today, an "이후 바뀜" note for older lessons in lesson-notes.js. Write all site text in Korean for beginners.
             Use $RUNNER_TEMP (not /tmp) for the temporary lessons file.
             Run node .claude/scripts/verify.mjs ${{ steps.day.outputs.day }} and fix failures until it passes.
             Change only the 8 files listed in the runbook. Do NOT run git commit or git push — this workflow commits and pushes after verification.
@@ -100,7 +101,7 @@ jobs:
           node .claude/scripts/build_lessons.mjs # 페이지용 강의 파일(lessons-lite.js·lessons-body/) 다시 만들기
           node .claude/scripts/verify.mjs "$DAY"
           node .claude/scripts/build_search_index.mjs # 새 강의·뉴스를 사이트 검색에 반영
-          FILES="index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js lessons-lite.js lessons-body article-quiz.js curriculum.js 부동산_학습로드맵_2026.html search-index.js"
+          FILES="index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js lessons-lite.js lessons-body article-quiz.js curriculum.js 부동산_학습로드맵_2026.html lesson-notes.js search-index.js"
           OTHER=$(git status --porcelain -- . $(for f in $FILES; do printf ":(exclude)%s " "$f"; done))
           if [ -n "$OTHER" ]; then echo "정해진 파일 외 변경이 있어 push하지 않습니다:"; echo "$OTHER"; exit 1; fi
           git config user.name "leegh911-1848"

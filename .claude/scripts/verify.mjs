@@ -86,7 +86,17 @@ for (const r of refs) ok(/^i\d+$/.test(r) ? L[+r.slice(1)] : nums.includes(Numbe
 for (const f of ['index.html', '부동산_학습로드맵_2026.html'])
   ok(read(f).match(/\d+개 강의/g)?.every(s => s === refs.length + '개 강의'), `${f}의 "N개 강의"가 ${refs.length}이 아님 — node .claude/scripts/sync_roadmap_count.mjs 실행`);
 
-// 7) 흔한 사실 오류 방지
+// 7) 지난 강의 "이후 바뀜" 알림 형식
+let LN = [];
+try { const w = {}; new Function('window', read('lesson-notes.js'))(w); LN = w.LESSON_NOTES || []; }
+catch (e) { fails.push('lesson-notes.js 문법 오류: ' + e.message); }
+for (const n of LN) {
+  ok(Array.isArray(n.lessons) && n.lessons.length && /^\d{4}-\d{2}-\d{2}$/.test(n.date || '') && n.text, `lesson-notes.js 형식 오류: ${JSON.stringify(n).slice(0, 80)}`);
+  for (const r of n.lessons || []) ok(/^i\d+$/.test(r) ? L[+r.slice(1)] : nums.includes(Number(r)), `lesson-notes.js '${r}'에 해당하는 강의가 없음`);
+  ok(!n.lesson || nums.includes(Number(n.lesson)), `lesson-notes.js lesson ${n.lesson}강이 없음`);
+}
+
+// 8) 흔한 사실 오류 방지
 ok(!/파월 의장/.test(pop + trends.slice(0, 20000)), '연준 의장은 케빈 워시 — "파월 의장" 표기 금지');
 
 if (fails.length) { console.error('검증 실패:\n - ' + fails.join('\n - ')); process.exit(1); }
