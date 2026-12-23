@@ -66,7 +66,20 @@ ok(AQ.filter(x => x.date === day).length <= 1, '기사 읽기 연습 오늘 문�
 ok(aq.quote && aq.src && aq.q && aq.e && Array.isArray(aq.o) && aq.o.length === 3 && aq.a >= 0 && aq.a < 3, '기사 읽기 연습 오늘 문제 형식 오류 (quote·src·q·o[3]·a·e)');
 ok(!aq.lesson || nums.includes(Number(aq.lesson)), `기사 읽기 연습 lesson ${aq.lesson}강이 없음`);
 
-// 6) 흔한 사실 오류 방지
+// 6) 학습 로드맵: 212강부터 모든 강의가 층에 한 번씩 배치, "N개 강의" 숫자 일치
+let CUR = [];
+try { CUR = new Function(read('curriculum.js') + '\nreturn CURRICULUM;')(); }
+catch (e) { fails.push('curriculum.js 문법 오류: ' + e.message); }
+const refs = CUR.flatMap(f => f.refs || []);
+for (const n of nums.filter(n => n >= 212)) {
+  const c = refs.filter(r => r === String(n)).length;
+  ok(c === 1, c ? `${n}강이 로드맵에 ${c}번 배치됨` : `${n}강이 로드맵(curriculum.js)에 배치되지 않음`);
+}
+for (const r of refs) ok(/^i\d+$/.test(r) ? L[+r.slice(1)] : nums.includes(Number(r)), `로드맵 refs '${r}'에 해당하는 강의가 없음`);
+for (const f of ['index.html', '부동산_학습로드맵_2026.html'])
+  ok(read(f).match(/\d+개 강의/g)?.every(s => s === refs.length + '개 강의'), `${f}의 "N개 강의"가 ${refs.length}이 아님 — node .claude/scripts/sync_roadmap_count.mjs 실행`);
+
+// 7) 흔한 사실 오류 방지
 ok(!/파월 의장/.test(pop + trends.slice(0, 20000)), '연준 의장은 케빈 워시 — "파월 의장" 표기 금지');
 
 if (fails.length) { console.error('검증 실패:\n - ' + fails.join('\n - ')); process.exit(1); }

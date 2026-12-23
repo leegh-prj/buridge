@@ -87,17 +87,26 @@ TZ=Asia/Seoul date '+%Y-%m-%d %a'   # Windows Git Bash에서는 TZ가 무시되�
 - 주제는 **기사를 읽는 법**: 기준 시점, 비교 대상(전주·전월·전년), 잠정치·확정치, 평균·중위·지수, %·%p, 한 건·여러 건, 통계마다 다른 숫자, 정책의 실제 적용 대상 등. 시장 전망을 맞히는 문제는 내지 않습니다.
 - 오답 보기는 초보자가 흔히 하는 오해로 쓰고, 정답은 기사 안의 사실로 확인할 수 있어야 합니다.
 
+### 2-7. `curriculum.js` — 오늘 강의 2개를 로드맵 층에 배치
+`CURRICULUM` 배열의 15개 층(`{ f: 번호, name, desc, ..., refs: [...] }`) 중 강의 주제에 가장 맞는 층을 골라, 그 층 `refs` 배열 **맨 끝에** `'강의번호'`를 추가합니다(문자열, 예: `, '260'`). 한 강의는 한 층에만 넣습니다.
+- 고르는 기준은 각 층의 `name`·`desc`입니다. 자주 쓰는 층: 3층 대출과 금리 · 4층 세금 · 5층 전세와 월세 · 6층 청약과 분양 · 7층 시장 읽기(지수·매물·거래량·통계 읽는 법) · 8층 정책과 규제 · 13층 공급과 개발 · 14층 거시경제와 금융시장.
+- 배치한 뒤 강의 수 문구를 맞춥니다:
+  ```bash
+  node .claude/scripts/sync_roadmap_count.mjs
+  ```
+  (`index.html` 1곳, `부동산_학습로드맵_2026.html` 2곳의 "N개 강의"를 자동으로 고침)
+
 ## 3. 검증 (통과하지 못하면 push 금지)
 
 ```bash
 node .claude/scripts/verify.mjs DAY
 ```
-실패 항목을 고친 뒤 다시 실행합니다. 추가로 `git diff --stat`으로 위 6개 파일(`lessons.js`, `news-popup.js`, `부동산_최신동향_2026.html`, `index.html`, `og-image.svg`, `article-quiz.js`)만 바뀌었는지 확인합니다. `부동산_일일학습_2026.html`은 매일 고칠 필요가 없습니다.
+실패 항목을 고친 뒤 다시 실행합니다. 추가로 `git diff --stat`으로 위 8개 파일(`lessons.js`, `news-popup.js`, `부동산_최신동향_2026.html`, `index.html`, `og-image.svg`, `article-quiz.js`, `curriculum.js`, `부동산_학습로드맵_2026.html`)만 바뀌었는지 확인합니다. `부동산_일일학습_2026.html`은 매일 고칠 필요가 없습니다.
 
 ## 4. 커밋·배포
 
 ```bash
-git add index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js article-quiz.js
+git add index.html news-popup.js og-image.svg 부동산_최신동향_2026.html lessons.js article-quiz.js curriculum.js 부동산_학습로드맵_2026.html
 git commit -m "YYYY.MM.DD 업데이트 — N강·N+1강 · 핵심 이슈 요약 · M.DD 이슈 섹션 · 데일리 TOP 7
 
 - N강: ...
