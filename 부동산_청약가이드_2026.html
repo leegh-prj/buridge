@@ -116,8 +116,8 @@ nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20
 .fill-pur{background:linear-gradient(90deg,#5B21B6,#7C3AED);}
 
 /* WIN PROB TABLE */
-.win-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
-@media(max-width:500px){.win-grid{grid-template-columns:repeat(2,1fr);}}
+.win-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;}
+@media(max-width:500px){.win-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .win-card{border-radius:8px;padding:10px;text-align:center;}
 .win-card .wc-area{font-size:0.75rem;font-weight:700;margin-bottom:4px;}
 .win-card .wc-score{font-size:0.75rem;color:var(--t3);margin-bottom:6px;}
@@ -130,7 +130,7 @@ nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20
 .win-hard .wc-area,.win-hard .wc-status{color:var(--red);}
 
 /* FUTURE SCORE */
-.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.future-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;}
 @media(max-width:480px){.future-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .fc{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;}
 .fc .fy{font-size:0.75rem;font-weight:700;color:var(--t3);margin-bottom:4px;}
@@ -271,8 +271,8 @@ footer a{color:var(--accent);text-decoration:none;}
 .warn-score b{color:var(--gold);}
 
 /* REC RECOMMENDATION */
-.rec-sp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
-@media(max-width:520px){.rec-sp-grid{grid-template-columns:repeat(2,1fr);}}
+.rec-sp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px;}
+@media(max-width:520px){.rec-sp-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .rec-prob-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
 .rec-prob-big{text-align:center;min-width:90px;}
 .rec-prob-detail{flex:1;min-width:160px;}
@@ -610,6 +610,7 @@ footer a{color:var(--accent);text-decoration:none;}
     </div>
   </div>
   <div class="regnote">* 소득 기준 "월평균 소득 160%"는 2026년 3인 가구 기준 약 798만원. 공고문마다 기준표 첨부되므로 반드시 확인. 자산 기준(부동산·자동차) 별도 있음.</div>
+  <div class="regnote" style="background:var(--surface2);border-radius:8px;padding:10px 14px;color:var(--t2);"><b>발표됐지만 아직 시행 전 (2026.12.11 청년정책조정위원회)</b><br>· 아이를 더 낳으면 특공(신생아·다자녀·신혼부부·노부모)을 <b>한 번 더</b> 신청할 수 있게 합니다. 수도권과 규제지역은 빠지고 <b>비수도권 비규제지역</b>만 해당합니다. 정부는 2027년 상반기 주택공급규칙 개정 뒤 시행할 계획입니다.<br>· 결혼 전 각자 소형주택(아파트 전용 60㎡ 이하·공시가 1억 원, 수도권 1.6억 원 이하 등)을 1채씩 가진 부부도 청약 때 <b>무주택 세대로 간주</b>하는 방안입니다. 당첨 주택 등기 전까지 1채 이상 팔아야 합니다. 시행일은 아직 나오지 않았습니다.<br>· 지금 청약에는 적용되지 않으니, 공고문의 기준을 따르세요. <a href="https://biz.sbs.co.kr/amp/article/20000352207" target="_blank" rel="noopener" style="color:var(--accent);">SBS Biz 12.11</a></div>
 </div>
 
 <!-- ══ 청약공고문 읽는 법 ══ -->
@@ -1018,7 +1019,7 @@ footer a{color:var(--accent);text-decoration:none;}
     <!-- 총 필요 자금 요약 -->
     <div style="background:linear-gradient(135deg,var(--green-lt),var(--surface2));border:2px solid var(--green-bd);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:14px;">
       <div style="font-size:0.75rem;font-weight:700;color:var(--green);margin-bottom:10px;">총 필요 자금 요약</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;" id="fund-summary"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;" id="fund-summary"></div>
     </div>
 
     <!-- 단계별 납부 일정 -->

@@ -58,8 +58,8 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 .hero-ttl{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6D8CAD;margin-bottom:10px;}
 .hero h1{font-size:1.4rem;font-weight:900;color:#D0E4F8;letter-spacing:-.03em;margin-bottom:6px;}
 .hero-sub{font-size:.75rem;color:#748BA3;line-height:1.6;margin-bottom:20px;}
-.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid #1A3254;border-radius:4px;overflow:hidden;background:#081628;}
-@media(max-width:1100px){.kpi-row{grid-template-columns:repeat(3,1fr);}}
+.kpi-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid #1A3254;border-radius:4px;overflow:hidden;background:#081628;}
+@media(max-width:1100px){.kpi-row{grid-template-columns:repeat(3,minmax(0,1fr));}}
 .kpi{padding:12px 18px;border-right:1px solid #1A3254;min-width:0;}
 .kpi:last-child{border-right:none;}
 .kpi-v{font-size:1.2rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
@@ -82,7 +82,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 
 /* ─ 카드 그리드 ─ */
 .cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
 @media(max-width:800px){.cards-2,.cards-3{grid-template-columns:minmax(0,1fr);}}
 @media(min-width:801px) and (max-width:1000px){.cards-3{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
@@ -157,8 +157,8 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);}
 .sc-tab.active-nt{background:var(--blue-lt);border-color:var(--blue);color:var(--blue);}
 .sc-panel{display:none;}
 .sc-panel.active{display:block;}
-.sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-@media(max-width:700px){.sc-grid{grid-template-columns:repeat(2,1fr);}}
+.sc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+@media(max-width:700px){.sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .sc-item{border:1px solid var(--rule);border-radius:5px;padding:11px 12px;background:var(--paper);}
 .sc-item-lbl{font-size:.75rem;color:var(--ink3);margin-bottom:4px;}
 .sc-item-val{font-size:.85rem;font-weight:900;font-variant-numeric:tabular-nums;}

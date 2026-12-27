@@ -66,8 +66,8 @@ a{color:inherit;}
 .hero h1{font-size:1.55rem;font-weight:900;color:#D0E4F8;letter-spacing:-.03em;margin-bottom:8px;line-height:1.35;}
 .hero-sub{font-size:.8rem;color:#7F9CBC;line-height:1.7;margin-bottom:22px;max-width:760px;}
 .hero-sub b{color:#B8D6F2;}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr);}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .kpi{background:#081628;border:1px solid #1A3254;border-radius:6px;padding:12px 14px;min-width:0;}
 .kpi-l{font-size:.75rem;color:#6A8CB0;font-weight:600;margin-bottom:4px;}
 .kpi-v{font-size:1rem;font-weight:800;color:#B8D6F2;letter-spacing:-.02em;}
@@ -103,7 +103,7 @@ a{color:inherit;}
 .d-hold{background:var(--bg);color:var(--ink3);border:1px solid var(--rule);}
 .kr td{background:var(--blue-lt);}
 
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
 @media(max-width:860px){.themes{grid-template-columns:minmax(0,1fr);}}
 .theme h3{font-size:.88rem;font-weight:800;margin-bottom:6px;}
 .theme p{font-size:.77rem;color:var(--ink2);line-height:1.7;}
@@ -160,7 +160,7 @@ a{color:inherit;}
       <div class="kpi"><div class="kpi-l">미국 30년 고정 모기지</div><div class="kpi-v">7.28%</div><div class="kpi-s">11.19 주간 · 1년 전 6.26%</div></div>
       <div class="kpi"><div class="kpi-l">중국 70대 도시 신축 집값</div><div class="kpi-v">전년 대비 -2.8%</div><div class="kpi-s">9월 · 70곳 중 49곳 전월 하락</div></div>
       <div class="kpi"><div class="kpi-l">도쿄 23구 신축 맨션 평균</div><div class="kpi-v">1억7,925만 엔</div><div class="kpi-s">2026 회계연도 상반기 · +34.7%</div></div>
-      <div class="kpi"><div class="kpi-l">호주 기준금리</div><div class="kpi-v">4.85%</div><div class="kpi-s">2026.11.3 · 그해 5번째 인상</div></div>
+      <div class="kpi"><div class="kpi-l">호주 기준금리</div><div class="kpi-v">4.85%</div><div class="kpi-s">12.8 동결 · 2026년 5번 인상</div></div>
     </div>
   </div>
 </div>
@@ -187,7 +187,7 @@ a{color:inherit;}
 
   <div class="sh" id="themes"><span class="sh-label">2026년 하반기 세계 부동산 3가지 흐름</span></div>
   <div class="themes">
-    <div class="box theme"><h3>① 다시 시작된 금리 인상</h3><p>AP는 2월 말 시작된 <b>미국-이란 전쟁</b>으로 유가와 물가가 오르며 미국 모기지 금리가 10월 초 <b>7.4%</b>(약 3년 만의 최고)까지 올랐다고 전했습니다. 영국(4.00%)·캐나다(2.50%)·호주(4.85%)가 인상했고, 12월에는 미국(4.00~4.25%, 12.9)·유로존(예금금리 2.75%, 12.17)·일본(1.50%, 12.18)이 함께 올렸습니다. 영국은 12.17 동결(5대 4)했습니다.</p></div>
+    <div class="box theme"><h3>① 다시 시작된 금리 인상</h3><p>AP는 2월 말 시작된 <b>미국-이란 전쟁</b>으로 유가와 물가가 오르며 미국 모기지 금리가 10월 초 <b>7.4%</b>(약 3년 만의 최고)까지 올랐다고 전했습니다. 영국(4.00%)·호주(4.85%)가 인상했고, 12월에는 미국(4.00~4.25%, 12.9)·캐나다(2.75%, 12.9)·유로존(예금금리 2.75%, 12.17)·일본(1.50%, 12.18)이 함께 올렸습니다. 영국(12.17, 5대 4)과 호주(12.8, 만장일치)는 동결했습니다.</p></div>
     <div class="box theme"><h3>② 중국의 긴 침체</h3><p>중국 신축 집값은 3년 넘게 내리고 있고, 1~9월 부동산 개발투자는 <b>-20.6%</b>입니다. 헝다 본토 법인은 파산청산 절차에 들어갔고, 완커는 채무 재조정 중입니다. 정부는 9.29 생애 첫 주택 이자 지원으로 버티고 있습니다.</p></div>
     <div class="box theme"><h3>③ 금리는 같아도 도시마다 다른 집값</h3><p>금리를 올린 호주는 3월 고점보다 <b>-6.7%</b>, 캐나다는 1년 전보다 <b>-3.4%</b>입니다. 반면 도쿄 신축(+34.7%)·홍콩(+9.3%)·싱가포르(+1.4%, 분기)는 올랐습니다. 같은 금리 흐름에도 결과가 다르니, 해외 사례를 볼 때는 공급·수요·대출 구조를 함께 봐야 하고 한국에 그대로 대입하면 안 됩니다.</p></div>
   </div>
@@ -243,9 +243,9 @@ const S = {
   ecb: ['TD Economics 2026.12.18', 'https://economics.td.com/gbl-2026-g7'],
   ecbOct: ['ECB 2026.10.29', 'https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html'],
   de: ['Agenzia Nova (독일 연방통계청)', 'https://www.agenzianova.com/en/news/German-house-prices-rise-06-percent-in-second-quarter/'],
-  boc: ['Advisor.ca 2026.10.28', 'https://www.advisor.ca/economy/policy/bank-of-canada-delivers-1st-hike-in-three-years/'],
+  boc: ['캐나다은행 2026.12.9', 'https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/'],
   crea: ['CREA 2026.10.16 (보도 요약)', 'https://creastats.crea.ca/en-ca/'],
-  rba: ['Cotality 2026.11.3', 'https://www.cotality.com/au/press-releases/housing-markets-set-to-weaken-further-as-rba-hikes-again-in-november'],
+  rba: ['Forbes Australia 2026.12.8', 'https://www.forbes.com.au/news/investing/rba-interest-rate-decision-live-tracker/'],
   cot: ['PIP 2026.11 (보도 요약)', 'https://propertyinvestmentprofessionals.com.au/research-insights/cotality-home-value-index-october-2026-seventh-fall-brisbane-perth-lead'],
   proptrack: ['Broker News 2026.11', 'https://www.brokernews.com.au/news/breaking-news/home-values-fall-for-seventh-month-as-indices-split-on-depth-290239.aspx'],
   hk: ['The Standard 2026.10.28', 'https://www.thestandard.com.hk/property/article/346718/'],
@@ -272,8 +272,8 @@ const RATES = [
   ['중국', '1년 LPR 3.00% · 5년 3.50%', '10.20', 'hold', '17개월 동결, 대신 이자 지원·PSL 금리 인하'],
   ['영국', '4.00%', '12.17 동결 (5대 4)', 'hold', '11.5 인상 뒤 동결 — 4명은 인상 의견'],
   ['유로존', '예금금리 2.75%', '12.17 · +0.25%p', 'up', '6·9월에 이은 2026년 세 번째 인상 (12.23 적용)'],
-  ['캐나다', '2.50%', '10.28 인상', 'up', '2023.7 이후 첫 인상'],
-  ['호주', '4.85%', '11.3 인상 (6대 3)', 'up', '2026년 5번째, 2008년 이후 최고'],
+  ['캐나다', '2.75%', '12.9 · +0.25%p', 'up', '10.28에 이은 두 번째 인상, 다음 결정 2027.1.27'],
+  ['호주', '4.85%', '12.8 동결 (만장일치)', 'hold', '11.3까지 2026년 5번 인상, 다음 결정 2027.2.9'],
 ];
 const DIR = { up: ['d-up', '인상'], dn: ['d-dn', '인하'], hold: ['d-hold', '동결'] };
 const RSRC = { '미국': null, '일본': S.boj, '중국': S.lpr, '영국': S.boe, '유로존': S.ecb, '캐나다': S.boc, '호주': S.rba };
@@ -311,16 +311,16 @@ const COUNTRIES = [
     news: ['ECB는 "에너지 가격 상승이 물가 상방 위험"이라고 밝혔습니다.'],
     kr: '<b>한국과 연결:</b> 금리 인상기에도 집값이 크게 무너지지 않고 횡보할 수 있다는 사례입니다.',
     src: [S.ecb, S.ecbOct, S.de] },
-  { id: 'ca', flag: '', name: '캐나다', tag: '3년 만의 금리 인상',
-    one: '캐나다은행이 10.28에 2023.7 이후 처음으로 금리를 올렸고, 집값은 1년 전보다 내려 있습니다.',
-    m: [['캐나다은행 기준금리', '2.50%', '', '10.28 · +0.25%p'], ['CREA 종합 주택가격지수', '-3.4%', 'dn', '9월 전년 대비 · 전월 -0.4% (보도 요약 기준)']],
-    news: ['금리 인상은 0.25%p로, 약 3년 만의 방향 전환입니다.'],
+  { id: 'ca', flag: '', name: '캐나다', tag: '두 번 연속 금리 인상',
+    one: '캐나다은행이 10.28(2023.7 이후 첫 인상)에 이어 12.9에도 금리를 올렸고, 집값은 1년 전보다 내려 있습니다.',
+    m: [['캐나다은행 기준금리', '2.75%', '', '12.9 · +0.25%p'], ['CREA 종합 주택가격지수', '-3.4%', 'dn', '9월 전년 대비 · 전월 -0.4% (보도 요약 기준)']],
+    news: ['10.28과 12.9에 0.25%p씩 올려 2.25%에서 2.75%가 됐습니다. 캐나다은행은 앞으로의 결정은 성장·물가 지표에 달렸다고 밝혔습니다.'],
     kr: '<b>한국과 연결:</b> 내 주담대가 고정형·혼합형·변동형 중 무엇인지, 고정 기간이 언제 끝나는지 확인해 두면 금리 방향이 바뀔 때 부담 변화를 미리 계산할 수 있습니다.',
     src: [S.boc, S.crea] },
   { id: 'au', flag: '', name: '호주', tag: '연속 인상, 7개월 연속 하락',
     one: '2026년에 다섯 번 금리를 올린 호주는 집값이 7개월째 내리고 있습니다. 금리 인상이 집값에 시차를 두고 반영되는 모습입니다.',
-    m: [['호주중앙은행 기준금리', '4.85%', '', '2026.11.3 · 그해 5번째, 2008년 이후 최고'], ['Cotality 집값 (전월 대비)', '-1.2%', 'dn', '10월 · 7개월 연속 하락 (보도 요약 기준)'], ['3월 고점 대비', '-6.7%', 'dn', '5대 도시 합산은 -8.1%']],
-    news: ['지수마다 하락 깊이가 다릅니다. PropTrack은 10월 -0.3%, 고점 대비 -4.3%로 Cotality보다 작게 봅니다.', '금리 인상 결정은 6대 3으로 갈렸습니다.'],
+    m: [['호주중앙은행 기준금리', '4.85%', '', '12.8 동결 · 11.3까지 2026년 5번 인상'], ['Cotality 집값 (전월 대비)', '-1.2%', 'dn', '10월 · 7개월 연속 하락 (보도 요약 기준)'], ['3월 고점 대비', '-6.7%', 'dn', '5대 도시 합산은 -8.1%']],
+    news: ['지수마다 하락 깊이가 다릅니다. PropTrack은 10월 -0.3%, 고점 대비 -4.3%로 Cotality보다 작게 봅니다.', '11.3 인상은 6대 3으로 갈렸고, 12.8에는 만장일치로 동결했습니다.'],
     kr: '<b>한국과 연결:</b> 금리를 여러 번 올린 뒤 몇 달에 걸쳐 집값이 내리는 모습은, 금리 인상의 집값 효과가 6개월 무렵 가장 크다는 국내 분석(경향신문 2026.9.23)과도 맞닿아 있습니다.',
     src: [S.rba, S.cot, S.proptrack] },
   { id: 'hk', flag: '', name: '홍콩·싱가포르', tag: '아시아 금융도시는 상승',

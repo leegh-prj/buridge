@@ -185,7 +185,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 .sh::after{content:'';flex:1;height:1px;background:var(--rule);}
 
 /* ══ 추천 경로 스트립 ══ */
-.path-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:32px;}
+.path-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:32px;}
 @media(max-width:640px){.path-strip{grid-template-columns:minmax(0,1fr);}}
 .path-card{background:var(--sf);padding:16px 18px;position:relative;}
 .path-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
@@ -200,10 +200,10 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height
 .pc-link:hover{background:var(--blue-lt);color:var(--blue);}
 
 /* ══ 카드 그리드 ══ */
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px;}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;}
-@media(max-width:960px){.grid-4{grid-template-columns:repeat(2,1fr);}.grid-3{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:960px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:minmax(0,1fr);}}
 
 /* ══ 카드 ══ */
