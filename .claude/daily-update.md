@@ -12,7 +12,7 @@
 TZ=Asia/Seoul date '+%Y-%m-%d %a'   # Windows Git Bash에서는 TZ가 무시되므로 date -u -d '+9 hours' 사용
 ```
 
-- 이하 `DAY`=YYYY-MM-DD, `MMDD` 섹션 id는 `sec-{월}{일2자리}` (예: 11월 2일 → `sec-1102`, 9월 29일 → `sec-929`)
+- 이하 `DAY`=YYYY-MM-DD, `MMDD` 섹션 id는 2026년까지 `sec-{월}{일2자리}`(예: 2026.11.2 → `sec-1102`), **2027년부터는 `sec-{연도2자리}{월2자리}{일2자리}`**(예: 2027.1.5 → `sec-270105`, 2027.11.2 → `sec-271102`) — 해가 바뀌어도 id가 겹치지 않게. 아래 `sec-MMDD`는 모두 이 규칙의 id
 - 요일 표기는 반드시 위 명령 결과를 따릅니다(과거에 요일 오기가 있었음).
 - 이미 오늘 업데이트가 되어 있으면(`node .claude/scripts/verify.mjs DAY` 통과) 아무것도 하지 말고 종료합니다.
 

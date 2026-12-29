@@ -4,8 +4,9 @@ import fs from 'node:fs';
 
 const day = process.argv[2];
 if (!/^\d{4}-\d{2}-\d{2}$/.test(day || '')) { console.error('사용법: node .claude/scripts/verify.mjs YYYY-MM-DD'); process.exit(1); }
-const [, mm, dd] = day.split('-');
-const secId = `sec-${Number(mm)}${dd}`;          // 예: 2026-11-02 → sec-1102
+const [yyyy, mm, dd] = day.split('-');
+// 2026년은 sec-{월}{일2자리}(예: 2026-11-02 → sec-1102), 2027년부터는 해가 겹치지 않게 sec-{연도2자리}{월2자리}{일2자리}(예: 2027-01-05 → sec-270105)
+const secId = yyyy === '2026' ? `sec-${Number(mm)}${dd}` : `sec-${yyyy.slice(2)}${mm}${dd}`;
 const dotted = `${day.replace(/-/g, '.')}`;      // 2026.11.02
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); };
@@ -98,6 +99,16 @@ for (const n of LN) {
 
 // 8) 흔한 사실 오류 방지
 ok(!/파월 의장/.test(pop + trends.slice(0, 20000)), '연준 의장은 케빈 워시 — "파월 의장" 표기 금지');
+{ // 오늘 새로 쓴 글(강의 2개·팝업·오늘 섹션·홈 앞부분)에서 실제로 바로잡았던 실수 다시 막기
+  const si = trends.indexOf(`id="${secId}"`), se = trends.indexOf('<div class="sh"', si + 10);
+  const fresh = [JSON.stringify(today), pop, si < 0 ? '' : trends.slice(si, se < 0 ? undefined : se), home.slice(0, 60000)].join('\n');
+  for (const m of fresh.matchAll(/[^.。\n]{0,80}보증비율[^.。\n]{0,80}/g))
+    ok(!/80%\s*→\s*70%/.test(m[0]) || /1주택/.test(m[0]), `전세대출 보증비율 80%→70%는 "1주택자"만 해당 — 1주택자 표기 필요: "${m[0].trim().slice(0, 60)}"`);
+  const prev = String(Number(yyyy) - 1);
+  for (const m of JSON.stringify(today).matchAll(/1년 전\(?\s*(\d{4})년/g))
+    ok(m[1] === prev || !/^20\d\d$/.test(m[1]) || Number(m[1]) < Number(prev), `"1년 전" 연도 확인: ${m[0]} (올해 ${yyyy} → 1년 전은 ${prev})`);
+  ok(!/토지거래허가[^.\n]{0,40}(12\.31|12월 31일)[^.\n]{0,10}만료/.test(fresh), '토허구역은 2027.6.30까지 연장 — "12.31 만료" 표기 금지');
+}
 
 if (fails.length) { console.error('검증 실패:\n - ' + fails.join('\n - ')); process.exit(1); }
 console.log(`검증 통과: ${day} · 최신 ${maxNum}강 · 팝업 ${items}개 · ${secId}`);
