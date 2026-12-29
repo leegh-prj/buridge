@@ -52,7 +52,7 @@ jobs:
             fix changed rules and reference numbers on every listed page, add lesson-notes.js entries for older lessons when needed,
             update page-checked.js dates, and add this week's entry at the top of .claude/weekly-log.md. Write all site text in Korean for beginners.
             Run node .claude/scripts/build_search_index.mjs and node .claude/scripts/verify-weekly.mjs ${{ steps.day.outputs.day }} and fix failures until it passes.
-            Do NOT edit lessons.js or any daily-update file. Do NOT run git commit or git push — this workflow commits and pushes after verification.
+            Do NOT edit lessons.js or any daily-update output file (only the "참고: 고정 사실" section of .claude/daily-update.md may be updated, as the runbook says). Do NOT run git commit or git push — this workflow commits and pushes after verification.
             Finish with a short report in Korean: what changed (with sources), what was confirmed unchanged, what could not be confirmed.
           claude_args: >-
             --model claude-opus-5-5
@@ -66,7 +66,7 @@ jobs:
         run: |
           node .claude/scripts/build_search_index.mjs
           node .claude/scripts/verify-weekly.mjs "$DAY"
-          FILES="page-checked.js lesson-notes.js search-index.js .claude/weekly-log.md 부동산_정책모음_2026.html 부동산_경제분석_2026.html 부동산_해외분석_2026.html 부동산_세금가이드_2026.html 부동산_규제지도_2026.html 부동산_지도분석_2026.html 부동산_청약가이드_2026.html 부동산_내집마련플래너_2026.html 부동산_실전가이드_2026.html 부동산_백서_2026.html 부동산_개념학습_2026.html 부동산_시험_2026.html"
+          FILES="page-checked.js lesson-notes.js search-index.js .claude/weekly-log.md .claude/daily-update.md 부동산_정책모음_2026.html 부동산_경제분석_2026.html 부동산_해외분석_2026.html 부동산_세금가이드_2026.html 부동산_규제지도_2026.html 부동산_지도분석_2026.html 부동산_청약가이드_2026.html 부동산_내집마련플래너_2026.html 부동산_실전가이드_2026.html 부동산_백서_2026.html 부동산_개념학습_2026.html 부동산_시험_2026.html"
           OTHER=$(git status --porcelain -- . $(for f in $FILES; do printf ":(exclude)%s " "$f"; done))
           if [ -n "$OTHER" ]; then echo "정해진 파일 외 변경이 있어 push하지 않습니다:"; echo "$OTHER"; exit 1; fi
           git config user.name "leegh911-1848"
