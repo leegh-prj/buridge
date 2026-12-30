@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0C2040">
 <meta property="og:site_name" content="부릿지 BuRIDGE">
 <meta property="og:type" content="website">
@@ -432,6 +432,7 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
 <!-- 방문 통계(Vercel Web Analytics, 쿠키 없음) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 <header>
@@ -757,6 +758,7 @@ function renderLesson() {
       ${isDone && nextInDay !== undefined ? `<button class="next-lesson-btn" onclick="pickLesson(${nextInDay})">
         이 날의 다음 강의: ${lessonLabel(LESSONS[nextInDay], nextInDay)} →</button>` : ''}
     </div>
+    <div class="report-row"><button type="button" class="report-link" data-where="${lessonLabel(lesson, idx)} · ${lesson.title.split(' — ')[0].replace(/"/g, '&quot;')}">이 강의에서 틀린 곳 알려주기</button></div>
   `;
 
   renderStats();
@@ -1052,5 +1054,7 @@ renderLesson();
 </script>
 <script src="city-art.js"></script>
 <script src="news-popup.js" defer></script>
+<script src="report.js" defer></script>
+<script src="pwa.js" defer></script>
 </body>
 </html>

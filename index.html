@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0C2040">
 <meta property="og:site_name" content="부릿지 BuRIDGE">
 <meta property="og:type" content="website">
@@ -27,6 +27,28 @@
   .news-btn { min-height: 36px; }
   .pc-link, .ft-link { display: inline-flex; align-items: center; min-height: 32px; }
 }
+/* 어디서 시작할까요? · 이번 주 꼭 알 것 */
+.sg,.ws{background:var(--sf);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:16px;}
+.sg:empty,.ws:empty{display:none;}
+.sg-hd,.ws-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.sg-t,.ws-t{font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.sg-s,.ws-s{font-size:.78rem;color:var(--ink3);}
+.sg-re{background:none;border:0;padding:0;font:inherit;font-size:.78rem;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.sg-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;}
+.sg-l{flex-basis:100%;font-size:.8rem;font-weight:700;color:var(--ink2);}
+.sg-c{border:1px solid var(--rule);background:var(--sf);color:var(--ink2);border-radius:999px;padding:6px 13px;font:inherit;font-size:.82rem;cursor:pointer;}
+.sg-c.on{border-color:var(--ink);color:var(--ink);font-weight:700;}
+.sg-me{font-size:.78rem;color:var(--ink3);margin:-4px 0 8px;}
+.sg-p{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+@media(max-width:640px){.sg-p{grid-template-columns:minmax(0,1fr);}}
+.sg-p a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:8px;padding:10px 12px;height:100%;box-sizing:border-box;}
+.sg-n{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.sg-p b{display:block;font-size:.88rem;}
+.sg-p small{display:block;font-size:.75rem;color:var(--ink3);margin-top:1px;}
+.ws ol{margin:0;padding-left:20px;}
+.ws li{font-size:.88rem;line-height:1.6;color:var(--ink);margin-bottom:6px;}
+.ws li a{color:var(--blue);text-decoration:none;font-size:.8rem;white-space:nowrap;}
+.ws li small{color:var(--ink3);font-size:.75rem;}
 </style>
 <style>
 :root{
@@ -421,6 +443,7 @@ footer{
 <!-- 방문 통계(Vercel Web Analytics, 쿠키 없음) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 
@@ -536,6 +559,11 @@ footer{
 
 
 
+
+  <!-- ── 어디서 시작할까요? (start-guide.js) · 이번 주 꼭 알 것 (weekly-summary.js) ── -->
+  <div class="sg" id="startGuide"></div>
+  <div class="ws" id="weeklySummary"></div>
+  <script src="me.js"></script><script src="weekly-summary.js"></script><script src="start-guide.js"></script>
 
   <!-- ── 추천 학습 경로 ── -->
   <div class="sh"><span class="sh-title">추천 학습 경로</span></div>
@@ -949,5 +977,7 @@ footer{
 })();
 </script>
 <script src="news-popup.js" defer></script>
+<script src="report.js" defer></script>
+<script src="pwa.js" defer></script>
 </body>
 </html>

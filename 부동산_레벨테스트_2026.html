@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0C2040">
 <meta name="description" content="15문제로 알아보는 나의 부동산 레벨 — Lv.0 빈 땅의 부린이부터 Lv.10 도시를 설계하는 마스터까지. 결과 카드를 친구와 비교해 보세요.">
 <meta property="og:site_name" content="부릿지 BuRIDGE">
@@ -125,6 +125,7 @@ a{color:inherit;}
 <!-- 방문 통계(Vercel Web Analytics, 쿠키 없음) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 
@@ -243,5 +244,7 @@ function showLast() { try { const r = JSON.parse(localStorage.getItem(KEY)); if 
 if (typeof LESSONS === 'undefined' || typeof CURRICULUM === 'undefined') $app.innerHTML = '<p style="text-align:center;padding:40px">문제를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>';
 else intro();
 </script>
+<script src="report.js" defer></script>
+<script src="pwa.js" defer></script>
 </body>
 </html>
