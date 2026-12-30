@@ -49,6 +49,7 @@ const PAGES = [
   ['부동산_내집마련플래너_2026.html', '내집마련 플래너', '내 소득·자금으로 살 수 있는 집값 계산', '대출 한도 자금 계획 디딤돌 보금자리론 LTV DSR'],
   ['부동산_정책모음_2026.html', '정책 모음', '지금 시행 중이거나 논의 중인 부동산 정책 정리', '대책 규제 토지거래허가 주간 변동률 그래프 타임라인'],
   ['부동산_최신동향_2026.html', '최신 동향', '날짜별 부동산 뉴스와 읽는 법', '뉴스 이슈 오늘'],
+  ['부동산_지난동향.html', '지난 동향 기록', '한 달보다 오래된 날짜별 이슈(쓴 날 기준)', '지난 뉴스 기록 과거 이슈'],
   ['부동산_백서_2026.html', '서울·경기 백서', '서울·경기 부동산 한눈에 보기', '백서 서울 경기 시장'],
   ['부동산_경제분석_2026.html', '거시경제 분석', '금리·가계부채·물가와 집값', '기준금리 가계부채 경제'],
   ['부동산_해외분석_2026.html', '해외 부동산 분석', '미국·일본·중국 등 해외 금리와 집값 비교', '미국 연준 금리 한미 금리차 해외'],
@@ -95,14 +96,15 @@ for (const [f, name, desc, kw] of PAGES) {
 
 // 5) 뉴스 — 최신동향 날짜별 카드 제목
 {
-  const src = read('부동산_최신동향_2026.html');
+  for (const [file, src] of [['부동산_최신동향_2026.html', read('부동산_최신동향_2026.html')], ['부동산_지난동향.html', fs.existsSync('부동산_지난동향.html') ? read('부동산_지난동향.html') : '']]) {
   const re = /<div class="sh" id="(sec-[^"]+)"[\s\S]*?<span class="sh-date">([^<]*)<\/span>|<div class="nc-cat[^"]*">([\s\S]*?)<\/div>\s*<div class="nc-ttl">([\s\S]*?)<\/div>\s*<div class="nc-body">([\s\S]*?)<\/div>/g;
   let sec = null, date = '', m;
   while ((m = re.exec(src))) {
     if (m[1]) { sec = /^sec-\d+$/.test(m[1]) ? m[1] : null; date = m[2].trim(); continue; } // sec-index(지수 요약표)는 건너뜀
     if (!sec) continue;
     const body = strip(m[5]).replace(/^[^:]{0,40}:\s*/, '');
-    add('news', m[4], date + ' · ' + strip(m[3]) + ' — ' + body, '부동산_최신동향_2026.html#' + sec, strip(m[3]));
+    add('news', m[4], date + ' · ' + strip(m[3]) + ' — ' + body, file + '#' + sec, strip(m[3]));
+  }
   }
 }
 
