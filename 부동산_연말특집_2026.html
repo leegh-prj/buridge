@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 정리 · 2027 미리 보기 — 부릿지 연말특집</title>
+<meta name="description" content="붉은 양의 해 2027을 앞두고 정리한 부동산 학습자료 — 2026년 금리·정책·시장 정리, 2027년 확정 일정과 기관 전망, 내 상황별 체크포인트, 기사 읽는 법.">
+<meta property="og:title" content="2026 정리 · 2027 미리 보기 — 부릿지 연말특집">
+<meta property="og:description" content="2026년 부동산을 한 번에 정리하고, 붉은 양의 해 2027년에 확인할 일정과 숫자를 모았습니다.">
+<meta property="og:image" content="https://buridge.vercel.app/og-image.svg">
+<link rel="canonical" href="https://buridge.vercel.app/부동산_연말특집_2026.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#9E2F25">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#FBF8F3;--sf:#FFFFFF;--ink:#2A2320;--ink2:#54483F;--ink3:#8A7D73;--rule:#E9DFD4;
+  --red:#A8352A;--red2:#C8473A;--red-lt:#F7E9E5;--red-xl:#FCF4F1;--gold:#B8893B;--gold-lt:#F6EEDD;
+  --blue:#2F5D8A;--green:#2F6B4F;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#EFE8DF;color:var(--ink);font-family:var(--font);word-break:keep-all;overflow-wrap:break-word;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:var(--red)}
+b,strong{font-weight:700}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.topbar-in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar a.home{font-weight:800;text-decoration:none;color:var(--ink);font-size:.95rem}
+.topbar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--red);background:var(--red);color:#fff;border-radius:8px;padding:7px 14px;font:inherit;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--red)}
+.doc{max-width:860px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:18px}
+.pg{background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(60,40,30,.08);padding:34px 36px 30px;position:relative;overflow:hidden}
+@media(max-width:640px){.pg{padding:24px 18px 22px;border-radius:12px}}
+.pg-foot{margin-top:22px;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:8px;font-size:.7rem;color:var(--ink3)}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--red);margin-bottom:6px}
+h2{font-size:1.5rem;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:1.02rem;margin:18px 0 8px;letter-spacing:-.01em}
+.lead{color:var(--ink2);font-size:.92rem;margin:0 0 14px}
+.src{font-size:.7rem;color:var(--ink3);margin-top:8px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{background:var(--sf);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-size:.92rem}
+.box ul{margin:0;padding-left:18px;font-size:.84rem;color:var(--ink2)}
+.box li{margin-bottom:3px}
+.note{background:var(--red-xl);border-left:3px solid var(--red2);border-radius:0 8px 8px 0;padding:10px 14px;font-size:.84rem;color:var(--ink2)}
+.tag{display:inline-block;font-size:.66rem;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:1px;margin-right:4px}
+.t-done{background:#E6EFE9;color:var(--green)}
+.t-plan{background:var(--gold-lt);color:#8A6420}
+.t-view{background:#E7EEF5;color:var(--blue)}
+/* 표지 */
+.cover{background:linear-gradient(180deg,#FBF4EE 0%,#F8E9E2 100%);text-align:center;padding-top:44px}
+.cover .seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:78px;height:78px;border:2px solid var(--red);border-radius:12px;color:var(--red);font-weight:800;font-size:.8rem;line-height:1.25;transform:rotate(-4deg);background:rgba(255,255,255,.5)}
+.cover .yr{font-size:.85rem;font-weight:700;letter-spacing:.18em;color:var(--red);margin:18px 0 4px}
+.cover h1{font-size:2.3rem;line-height:1.2;margin:4px 0 10px;letter-spacing:-.03em}
+.cover h1 span{color:var(--red)}
+.cover .sub{color:var(--ink2);font-size:1rem;margin:0 auto 6px;max-width:30em}
+.cover .sheep{width:min(330px,80%);margin:14px auto 6px;display:block}
+.cover .who{font-size:.85rem;color:var(--ink2)}
+.cover .who b{color:var(--ink)}
+.cover .meta{margin-top:18px;font-size:.75rem;color:var(--ink3)}
+@media(max-width:640px){.cover h1{font-size:1.75rem}}
+/* 목차 */
+.toc{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--rule);font-size:.92rem}
+.toc li::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-weight:800;color:var(--red);min-width:24px}
+.toc small{display:block;color:var(--ink3);font-size:.76rem}
+/* 숫자 카드 */
+.stat{background:var(--sf);border:1px solid var(--rule);border-radius:10px;padding:12px 12px 10px;min-width:0}
+.stat .l{font-size:.72rem;color:var(--ink3);font-weight:600}
+.stat .v{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin:2px 0;color:var(--ink)}
+.stat .v.r{color:var(--red)}
+.stat .d{font-size:.72rem;color:var(--ink2);line-height:1.45}
+/* 타임라인 */
+.qtr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.qtr{grid-template-columns:minmax(0,1fr)}}
+.qtr .box h4{color:var(--red)}
+.ev{display:flex;gap:8px;font-size:.8rem;line-height:1.45;margin-bottom:5px;color:var(--ink2)}
+.ev .dt{flex-shrink:0;width:46px;font-weight:700;color:var(--ink)}
+/* 표 */
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.74rem;color:var(--ink3);font-weight:700;background:var(--red-xl)}
+td.n{font-weight:700;white-space:nowrap}
+/* 달력 */
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.cal{grid-template-columns:minmax(0,1fr)}}
+.cal .m{background:var(--sf);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.cal .m h4{margin:0 0 6px;font-size:.9rem;display:flex;align-items:center;gap:6px}
+.cal .m h4 i{font-style:normal;display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:.72rem;align-items:center;justify-content:center}
+.cal .ev .dt{width:38px}
+/* 기사 읽는 법 */
+.read{counter-reset:r;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.read{grid-template-columns:minmax(0,1fr)}}
+.read .box{position:relative;padding-left:46px}
+.read .box::before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;background:var(--red-lt);color:var(--red);font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+.read .box p{margin:0;font-size:.8rem;color:var(--ink2)}
+.read .box .ls{font-size:.7rem;color:var(--ink3);margin-top:4px}
+/* 용어 */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+@media(max-width:640px){.terms{grid-template-columns:minmax(0,1fr)}}
+.terms div{font-size:.8rem;color:var(--ink2);border-bottom:1px dashed var(--rule);padding:5px 0}
+.terms b{color:var(--ink);display:block;font-size:.85rem}
+.end{display:flex;gap:18px;align-items:center;background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.end .qr{width:96px;height:96px;flex-shrink:0}
+.end p{margin:0;font-size:.84rem;color:var(--ink2)}
+.mini-sheep{position:absolute;right:26px;top:24px;width:46px;opacity:.9}
+@media(max-width:640px){.mini-sheep{display:none}}
+/* 인쇄(A4) */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .topbar,.no-print,#rp-foot,#installBar{display:none!important}
+  .doc{max-width:none;padding:0;gap:0;display:block}
+  .pg{width:210mm;height:297mm;border-radius:0;box-shadow:none;padding:15mm 15mm 12mm;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+  .pg:last-child{page-break-after:auto;break-after:auto}
+  .pg-foot{margin-top:auto}
+  html{font-size:17px}
+  .cover{padding-top:0;justify-content:center;align-items:center}
+  .cover h1{font-size:2.9rem}
+  .cover .sheep{width:112mm;margin:12mm auto 6mm}
+  .cover .sub{font-size:1.05rem}
+  .grid2,.qtr,.cal,.read,.terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mini-sheep{display:block}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+<script src="font-size.js"></script>
+<!-- 방문 통계(Vercel Web Analytics, 쿠키 없음) -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<div class="topbar no-print"><div class="topbar-in">
+  <a class="home" href="./">부릿지</a><span style="font-size:.8rem;color:var(--ink3)">연말특집</span>
+  <span class="sp"></span>
+  <a class="btn" href="부릿지_2026정리_2027미리보기.pdf" download>PDF 내려받기</a>
+  <button class="btn ghost" type="button" id="shareBtn">공유하기</button>
+</div></div>
+
+<!-- 붉은 양 (재사용) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sheep" viewBox="0 0 240 190">
+      <g fill="#C8473A">
+        <circle cx="66" cy="96" r="28"/><circle cx="96" cy="74" r="31"/><circle cx="132" cy="72" r="30"/>
+        <circle cx="160" cy="92" r="26"/><circle cx="82" cy="122" r="27"/><circle cx="118" cy="124" r="29"/><circle cx="150" cy="118" r="24"/>
+      </g>
+      <g fill="#DB6A59" opacity=".55"><circle cx="92" cy="66" r="13"/><circle cx="128" cy="62" r="11"/><circle cx="64" cy="88" r="9"/></g>
+      <g fill="#3A2A26"><rect x="80" y="138" width="11" height="34" rx="5"/><rect x="100" y="142" width="11" height="32" rx="5"/><rect x="130" y="140" width="11" height="33" rx="5"/><rect x="148" y="134" width="11" height="34" rx="5"/></g>
+      <ellipse cx="184" cy="84" rx="21" ry="25" fill="#3A2A26"/>
+      <ellipse cx="166" cy="76" rx="11" ry="6" fill="#3A2A26" transform="rotate(-25 166 76)"/>
+      <path d="M176 64c-10-14 4-26 14-18 8 6 2 16-5 12" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M196 66c8-13 22-6 18 5-3 8-12 6-11 0" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="191" cy="82" r="3.2" fill="#FBF8F3"/>
+      <ellipse cx="190" cy="100" rx="6" ry="3" fill="#5A4038"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="doc">
+
+<!-- 1. 표지 -->
+<section class="pg cover">
+  <div class="seal">정미년<br>붉은 양</div>
+  <div class="yr">BuRIDGE 연말특집</div>
+  <h1>2026 정리<br><span>2027 미리 보기</span></h1>
+  <p class="sub">금리·정책·시장으로 돌아본 한 해와<br>붉은 양의 해에 확인할 일정과 숫자</p>
+  <svg class="sheep" viewBox="0 0 240 190" role="img" aria-label="붉은 양 그림"><use href="#sheep"/></svg>
+  <p class="who">부동산을 처음 공부하는 <b>모든 분</b>을 위한 학습자료</p>
+  <p class="meta">2026년 12월 30일 기준 · 부릿지 BuRIDGE (buridge.vercel.app)<br>학습 목적 자료이며 투자 권유가 아닙니다. 숫자는 출처의 발표 기준입니다.</p>
+</section>
+
+<!-- 2. 읽는 법·목차 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">시작하며</div>
+  <h2>이 자료를 읽는 법</h2>
+  <p class="lead">2026년은 <b>금리가 세 번 오르고</b>, <b>서울 전역이 규제지역·토지거래허가구역</b>인 채로 한 해를 보냈습니다. 94주 이어진 서울 아파트값 상승은 11월 말에 멈췄고, 전세와 월세는 끝까지 올랐습니다. 이 자료는 그 한 해를 정리하고, 2027년에 무엇을 확인하면 되는지 모았습니다.</p>
+  <div class="note" style="margin-bottom:14px">
+    <b>표시 세 가지</b> — 숫자와 일정마다 성격을 구분했습니다.<br>
+    <span class="tag t-done">확정</span>이미 일어났거나 법·발표로 정해진 것 &nbsp;
+    <span class="tag t-plan">예정</span>날짜는 정해졌지만 앞으로 바뀔 수 있는 것 &nbsp;
+    <span class="tag t-view">전망</span>기관이 낸 추정치(부릿지의 예측이 아님)
+  </div>
+  <ol class="toc">
+    <li><div>2026 숫자로 보기<small>금리·집값·전세·월세·대출 금리·심리, 8개 숫자</small></div></li>
+    <li><div>2026 한 해의 흐름<small>분기별 주요 사건 23개</small></div></li>
+    <li><div>2026 정책 정리 ① 대출·규제지역<small>10·15 대책, LTV 40%, 스트레스 DSR, 토지거래허가구역</small></div></li>
+    <li><div>2026 정책 정리 ② 세금·공급·임대차<small>양도세·종부세 개편, 공급 대책, 세입자 지원</small></div></li>
+    <li><div>2026 시장 흐름<small>매매·전세·월세·금리·심리 한 장 정리</small></div></li>
+    <li><div>세계는 어땠나<small>8개 나라 기준금리</small></div></li>
+    <li><div>2027 달력<small>날짜가 정해진 일정</small></div></li>
+    <li><div>2027 미리 보기<small>공급·분양·금리·보유세 — 기관 전망과 확인 포인트</small></div></li>
+    <li><div>내 상황별 2027 체크포인트<small>무주택·1주택·다주택·세입자</small></div></li>
+    <li><div>2026에 배운 기사 읽는 법 8가지<small>%와 %p, 평균과 지수, 설문, 신고가 기사</small></div></li>
+    <li><div>꼭 알아 둘 용어 12개</div></li>
+  </ol>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>2</span></div>
+</section>
+
+<!-- 3. 숫자로 보기 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">01 · 2026 숫자로 보기</div>
+  <h2>숫자 8개로 보는 2026년</h2>
+  <p class="lead">한 해를 가장 잘 보여 주는 숫자만 골랐습니다. 숫자마다 <b>무엇을 잰 숫자인지</b>를 함께 적었습니다.</p>
+  <div class="grid4">
+    <div class="stat"><div class="l">한국 기준금리</div><div class="v r">3.25%</div><div class="d">연초 2.50% → 7월 2.75% → 8월 3.00% → 11.26 3.25%, 한 해 세 번 인상</div></div>
+    <div class="stat"><div class="l">서울 아파트 매매 누적</div><div class="v">+8.64%</div><div class="d">1월~12월 3주(21일) 누적, 한국부동산원 주간 통계 기준</div></div>
+    <div class="stat"><div class="l">94주 연속 상승 끝</div><div class="v r">−0.01%</div><div class="d">11월 5주(11.30) 하락 전환 → 12월 3주 −0.11%, 4주 연속 하락</div></div>
+    <div class="stat"><div class="l">서울 아파트 전세</div><div class="v">98주</div><div class="d">12월 3주까지 98주 연속 상승, 올해 누적 +9.88%</div></div>
+    <div class="stat"><div class="l">서울 아파트 평균 월세</div><div class="v">170만 원</div><div class="d">11월 170만3,000원, 처음 170만 원 돌파 · 1년 새 +15.4%</div></div>
+    <div class="stat"><div class="l">수도권 아파트 월세 비중</div><div class="v r">50.1%</div><div class="d">2026년 9월, 거래 건수 기준(12개월 평균) 처음 절반 넘음 · 2020.1 31.5%</div></div>
+    <div class="stat"><div class="l">은행 주담대 금리</div><div class="v">4.96%</div><div class="d">10월 4.98%로 14년 7개월 만 최고 → 11월 4.96%로 7개월 만 하락</div></div>
+    <div class="stat"><div class="l">서울 집값 3개월 전망</div><div class="v">80.9</div><div class="d">KB 매매가격전망지수(12월), 기준 100보다 낮으면 "내릴 것" 응답이 많음</div></div>
+  </div>
+  <h3>숫자를 읽을 때 기억할 것</h3>
+  <div class="grid2">
+    <div class="box"><h4>누적 +8.64%와 하락 전환은 함께 맞습니다</h4><ul><li>상반기에 많이 오르고 11월 말부터 내려서, 1년 전체로는 여전히 크게 올랐습니다.</li><li>"올해 얼마"와 "이번 주 얼마"는 다른 기간을 잰 숫자입니다.</li></ul></div>
+    <div class="box"><h4>매매는 식고, 임대는 뜨거웠습니다</h4><ul><li>매매는 12월에 내렸지만 전세는 98주 연속 올랐습니다.</li><li>11월 서울 아파트 전셋값은 1년 전보다 10.54%, 월세는 10.31% 올랐습니다(월세 지수 2015.6 작성 이후 최고).</li></ul></div>
+  </div>
+  <p class="src">출처: 한국은행 금통위 · 한국부동산원 주간 아파트 가격동향(12.3·12.24 발표)·11월 전국주택가격동향 · 한국은행 하반기 금융안정보고서(12.23) · 한국은행 11월 금융기관 가중평균금리(12.29) · KB부동산 12월 월간 통계(12.27 보도) — 부릿지 222·246·254·261·262·272·268강</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>3</span></div>
+</section>
+
+<!-- 4. 흐름 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">02 · 2026 한 해의 흐름</div>
+  <h2>분기별로 보는 2026년</h2>
+  <p class="lead">상반기는 <b>공급 대책과 세금 정상화</b>, 하반기는 <b>금리 인상과 세제개편</b>, 연말은 <b>하락 전환과 규제 연장</b>으로 요약됩니다.</p>
+  <div class="qtr">
+    <div class="box"><h4>1분기 · 공급과 세금 예고</h4>
+      <div class="ev"><span class="dt">1.29</span><span>도심 공급 방안 — 수도권 6만 가구(서울 약 3.2만)</span></div>
+      <div class="ev"><span class="dt">2.12</span><span>다주택 양도세 중과 유예 종료 보완책 — 세입자 있는 집은 2028.2.11까지 실거주 유예</span></div>
+    </div>
+    <div class="box"><h4>2분기 · 중과 다시 적용, 실거주 유예</h4>
+      <div class="ev"><span class="dt">5.10</span><span>다주택자 양도세 중과 다시 적용(2주택 +20%p, 3주택 이상 +30%p)</span></div>
+      <div class="ev"><span class="dt">5.29</span><span>토허구역 실거주 유예 1차 — 세입자 있는 집을 산 무주택자는 입주를 미룰 수 있음</span></div>
+      <div class="ev"><span class="dt">6.15</span><span>민영주택 신생아 특별공급 시행</span></div>
+    </div>
+    <div class="box"><h4>3분기 · 금리 인상과 세제개편안</h4>
+      <div class="ev"><span class="dt">7.1</span><span>규제지역 추가 — 화성 동탄구·용인 기흥구·구리시</span></div>
+      <div class="ev"><span class="dt">7월</span><span>기준금리 2.50% → 2.75%</span></div>
+      <div class="ev"><span class="dt">8.3</span><span>2026 세제개편안 발표(양도세 거주 중심, 종부세 개편)</span></div>
+      <div class="ev"><span class="dt">8.13</span><span>금융 대책·주택 신속공급 방안(수도권 23만 호+α)</span></div>
+      <div class="ev"><span class="dt">8월</span><span>기준금리 3.00%</span></div>
+      <div class="ev"><span class="dt">9월</span><span>미국 연준 금리 인상</span></div>
+      <div class="ev"><span class="dt">9.17</span><span>토허 실거주 유예 신청 기한 2027.12.31까지 연장·갱신계약 인정</span></div>
+    </div>
+    <div class="box"><h4>4분기 · 하락 전환, 세제개편 통과, 규제 연장</h4>
+      <div class="ev"><span class="dt">10.1</span><span>갈아타기 처분기한 3년 → 2년(조정대상지역)</span></div>
+      <div class="ev"><span class="dt">10.29</span><span>공공택지 6곳 7만6,700가구 발표</span></div>
+      <div class="ev"><span class="dt">11.12</span><span>다세대·다가구 면적 660㎡ → 1,000㎡</span></div>
+      <div class="ev"><span class="dt">11.20</span><span>2027 공시가격 현실화율 69.0% 동결</span></div>
+      <div class="ev"><span class="dt">11.26</span><span>기준금리 3.25%(올해 세 번째 인상)</span></div>
+      <div class="ev"><span class="dt">11월 말</span><span>서울 아파트값 하락 전환 — 94주 연속 상승 끝</span></div>
+      <div class="ev"><span class="dt">12.2</span><span>세제개편 국회 통과(종부세 실거주 14억 등)</span></div>
+      <div class="ev"><span class="dt">12.9</span><span>미국 연준 4.00~4.25%(한미 금리차 1.00%p)</span></div>
+      <div class="ev"><span class="dt">12.10</span><span>지방 주담대 스트레스 DSR 완화 2027.6.30까지 연장</span></div>
+      <div class="ev"><span class="dt">12.18</span><span>서울 전역·경기 12곳 토허구역 2027.6.30까지 연장</span></div>
+      <div class="ev"><span class="dt">12.22</span><span>3대 민생 프로젝트 — 버팀목 보증금 기준 수도권 4억 원 등</span></div>
+    </div>
+  </div>
+  <p class="src">출처: 국토교통부·금융위원회·재정경제부 발표, 한국은행, 한국부동산원 — 부릿지 정책 모음(2026.12.30 기준)</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>4</span></div>
+</section>
+
+<!-- 5. 정책 ① -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">03 · 2026 정책 정리 ①</div>
+  <h2>대출과 규제지역 — "얼마나, 어디서"</h2>
+  <p class="lead">지금 서울에서 집을 살 때 적용되는 규칙은 대부분 <b>2025년 6월~10월</b>에 만들어졌고, 2026년 내내 유지됐습니다.</p>
+  <h3>대출</h3>
+  <table>
+    <tr><th style="width:30%">규칙</th><th>내용</th></tr>
+    <tr><td class="n">주담대 한도 (10·15)</td><td>수도권·규제지역에서 집값 15억 원 이하 <b>6억</b>, 15억~25억 <b>4억</b>, 25억 초과 <b>2억</b>. LTV로 계산한 금액과 한도 중 적은 쪽</td></tr>
+    <tr><td class="n">LTV 40%</td><td>규제지역 무주택자(기존 집 처분 약속한 1주택자 포함)는 집값의 40%까지 — <b>생애최초 구입자는 70%</b> 유지. 서울 전역이 규제지역</td></tr>
+    <tr><td class="n">스트레스 DSR</td><td>한도 계산 때만 쓰는 가산 금리. 3단계 1.5%, 수도권·규제지역 주담대는 하한 3.0%. 지방 주담대는 2단계 수준을 <b>2027.6.30</b>까지 유지</td></tr>
+    <tr><td class="n">다주택자</td><td>수도권·규제지역 2주택 이상은 집 사는 주담대 금지(6·27)</td></tr>
+    <tr><td class="n">전세대출</td><td>1주택자 한도 2억 원, 수도권·규제지역 1주택자 전세대출 이자는 DSR에 포함. <b>2027.1.1</b>부터 1주택자 보증비율 인하(아래 9장)</td></tr>
+  </table>
+  <h3>규제지역·토지거래허가구역</h3>
+  <div class="grid2">
+    <div class="box"><h4>규제지역 — 서울 25개 구 + 경기 15곳</h4><ul><li>10·15 대책으로 서울 전역 + 경기 12곳, 2026.7.1 동탄·기흥·구리 추가</li><li>LTV 40%, 다주택 취득세·양도세 중과, 청약 재당첨 제한</li><li>12.18 국토부: 그대로 유지(반기마다 검토)</li></ul></div>
+    <div class="box"><h4>토지거래허가구역 — 서울 전역·경기 12곳</h4><ul><li>아파트를 사려면 허가 + 4개월 안 입주 + <b>2년 실거주</b> → 전세 낀 갭투자는 사실상 막힘</li><li>12.18 발표로 <b>2027.6.30</b>까지 6개월 연장 · 동탄·기흥·구리는 별도로 2027.12.31까지</li><li>예외: 2026.5.12부터 계속 무주택인 사람은 세입자 있는 집을 사고 입주를 미룰 수 있음(2027.12.31까지 신청)</li></ul></div>
+  </div>
+  <p class="src">출처: 금융위원회(2025.6.27·10.15, 2026.12.10), 국토교통부(2025.10.15, 2026.9.17·12.18) — 부릿지 정책 모음</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>5</span></div>
+</section>
+
+<!-- 6. 정책 ② -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">04 · 2026 정책 정리 ②</div>
+  <h2>세금·공급·임대차 — "가진 기간보다 산 기간"</h2>
+  <p class="lead">12.2 국회를 통과한 세제개편의 방향은 한 줄로 <b>실제로 사는 집에 혜택, 여러 채에는 부담</b>입니다.</p>
+  <h3>세금</h3>
+  <table>
+    <tr><th style="width:28%">세목</th><th>2026년에 바뀐 것과 앞으로</th></tr>
+    <tr><td class="n">양도세 중과</td><td>5.10부터 다시 적용 → <b>2027.1.1 이후 양도분</b>(2년 이상 보유한 집)부터 한시 완화: 2주택 +5%p(2028년 +10%p), 3주택 이상 +10%p(2028년 +15%p)</td></tr>
+    <tr><td class="n">1주택 장기보유특별공제</td><td>2027년까지 보유 연 4% + 거주 연 4% → 2028년 보유 2% + 거주 6% → <b>2029년부터 거주 연 8%만</b>. 공제 한도 신설(2028년 20억, 2029년 10억)</td></tr>
+    <tr><td class="n">종부세</td><td>1주택 기본공제 실거주 <b>14억</b>·비거주 12억 원(2027.6.1 과세분부터). 세부담 상한 150% 유지, 공정시장가액비율 법정 하한 60% → 70%(실제 비율은 시행령으로 정함)</td></tr>
+    <tr><td class="n">갈아타기 2주택</td><td>두 집 모두 조정대상지역이면 처분기한 <b>2년</b>(10.1 시행, 8.3까지 계약했으면 3년)</td></tr>
+    <tr><td class="n">취득세</td><td>조정대상지역 2주택 8%, 3주택 이상 12%</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box"><h4>공급</h4><ul><li>9·7(2025): 2030년까지 수도권 <b>135만 호 착공</b> 목표</li><li>1·29: 도심 6만 가구 · 8·13: 수도권 23만 호+α · 10.29 공공택지 6곳</li><li>11.12: 빌라(다세대·다가구) 1,000㎡·다가구 4층까지</li><li>예산과 계획은 착공·입주와 다른 숫자 — 시차가 있음</li></ul></div>
+    <div class="box"><h4>임대차</h4><ul><li>계약 중 전세 → 월세 전환율 상한: 기준금리 + 2%p = <b>연 5.25%</b></li><li>12.22 발표: 버팀목 대상 보증금 수도권 3억 → <b>4억</b>, 청년 나이 39세까지(한도는 그대로, 시행일 미정)</li><li>보편형 공공임대 19만3,000가구 2030년까지</li><li>전세사기 특별법 2027.5.31까지</li></ul></div>
+  </div>
+  <p class="src">출처: 재정경제부 세제개편(2026.8.3, 12.2 국회 통과), 국토교통부 공급 대책, 12.22 국무회의 — 부릿지 220·221·271강, 정책 모음</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>6</span></div>
+</section>
+
+<!-- 7. 시장 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">05 · 2026 시장 흐름</div>
+  <h2>매매는 멈추고, 임대는 달렸다</h2>
+  <div class="grid2">
+    <div class="box"><h4>매매 — 상승 → 둔화 → 하락 전환</h4><ul>
+      <li>서울 아파트값은 2025년 2월부터 <b>94주 연속</b> 올랐고, 11월 5주(11.30) −0.01%로 멈췄습니다.</li>
+      <li>12월 2주 −0.10%(당시 3년 8개월 만 최대 낙폭)에 이어 12월 3주 −0.11%로 4주 연속 하락 — 2023년 4월 2주(−0.11%)와 같은 폭.</li>
+      <li>송파·강남·서초 등 고가 지역이 먼저 내렸습니다. KB 12월 평균 매매가는 강남 11개 구 20억1,593만 원, 강북 14개 구 12억1,497만 원.</li>
+      <li>시가총액 상위 50개 단지 KB선도아파트 50지수는 12월 −1.43%(3년 11개월 만 최대 하락).</li></ul></div>
+    <div class="box"><h4>전세·월세 — 끝까지 올랐다</h4><ul>
+      <li>서울 아파트 전세 <b>98주 연속</b> 상승, 올해 누적 +9.88%.</li>
+      <li>토허구역에서 세 낀 매매가 막히고 매물이 줄었습니다. 수도권 아파트 전월세 매물은 2023.8 12만 → 2026.11 6만9,000가구.</li>
+      <li>월세 거래가 처음 절반을 넘었고(수도권 아파트 50.1%), 서울 평균 월세는 170만3,000원.</li></ul></div>
+    <div class="box"><h4>금리 — 대출 이자가 다시 무거워졌다</h4><ul>
+      <li>기준금리 세 번 인상(3.25%). 주담대 금리는 10월 4.98%로 14년 7개월 만에 가장 높았고 11월 4.96%.</li>
+      <li>11월 신규 코픽스 3.74%(석 달 연속 상승) — 변동금리 대출은 금리 변경일에 반영.</li></ul></div>
+    <div class="box"><h4>심리 — 지표마다 다르게 말한다</h4><ul>
+      <li>한은 주택가격전망지수 12월 <b>106</b>(11월 118에서 −12p, 장기평균 107 아래).</li>
+      <li>KB 서울 3개월 뒤 매매가격전망지수 80.9, 매수우위지수 40.2 — 파는 쪽이 많음.</li>
+      <li>반면 수도권 집주인 설문에서는 49.2%가 "1년 안에 오를 것"(조사 8~11월).</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:12px"><b>한 줄 정리</b> — 금리와 대출 규제로 <b>사는 힘</b>은 약해졌고, 토허구역과 공급 부족으로 <b>빌리는 집</b>은 귀해졌습니다. 그래서 2026년 말에는 매매는 내리고 임대료는 오르는 엇갈린 모습이 나타났습니다.</div>
+  <p class="src">출처: 한국부동산원 주간 동향(12.3·12.17·12.24 발표), KB부동산(12.27 보도), 한국은행(금융안정보고서 12.23, 소비자동향 12.24, 가중평균금리 12.29), 은행연합회 코픽스(12.15) — 부릿지 222·244·248·260·261·262·266·268·269·272강</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>7</span></div>
+</section>
+
+<!-- 8. 세계 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">06 · 세계는 어땠나</div>
+  <h2>세계도 다시 금리를 올린 해</h2>
+  <p class="lead">2026년 하반기에는 미국·일본·유럽·캐나다 등이 함께 금리를 올렸습니다. 다른 나라 금리는 환율과 국내 금리를 거쳐 내 대출에 닿습니다.</p>
+  <table>
+    <tr><th>나라</th><th>기준금리</th><th>마지막 결정</th></tr>
+    <tr><td class="n">한국</td><td><b>3.25%</b></td><td>11.26 인상 · 다음 금통위 2027.1.14</td></tr>
+    <tr><td class="n">미국</td><td><b>4.00~4.25%</b></td><td>12.9 인상(9월에 이어 올해 두 번째) · 점도표 2027년 말 중간값 4.6%</td></tr>
+    <tr><td class="n">일본</td><td>1.50%</td><td>12.18 인상(올해 세 번째, 1995년 이후 최고)</td></tr>
+    <tr><td class="n">유로존</td><td>예금금리 2.75%</td><td>12.17 인상</td></tr>
+    <tr><td class="n">영국</td><td>4.00%</td><td>12.17 동결(5대 4)</td></tr>
+    <tr><td class="n">캐나다</td><td>2.75%</td><td>12.9 인상(10.28에 이어 두 번째)</td></tr>
+    <tr><td class="n">호주</td><td>4.85%</td><td>12.8 동결(올해 다섯 번 인상)</td></tr>
+    <tr><td class="n">중국</td><td>1년 LPR 3.00% · 5년 3.50%</td><td>동결 유지</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box"><h4>한미 금리차 1.00%p</h4><ul><li>미국 상단 4.25% − 한국 3.25% = 1.00%p(미국이 더 높음)</li><li>금리차가 크면 원화 약세 압력이 생길 수 있어, 한국 금리 결정에 영향을 줍니다.</li></ul></div>
+    <div class="box"><h4>해외 집값은 제각각</h4><ul><li>금리를 올린 호주·캐나다는 집값이 내렸고, 도쿄 신축·홍콩은 올랐습니다.</li><li>공급·수요·대출 구조가 달라 해외 사례를 한국에 그대로 대입하면 안 됩니다.</li></ul></div>
+  </div>
+  <p class="src">출처: 각국 중앙은행 발표(미 연준 12.9, 캐나다은행 12.9 등)와 보도 — 부릿지 해외 분석(2026.12.27 확인)</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>8</span></div>
+</section>
+
+<!-- 9. 2027 달력 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">07 · 2027 달력</div>
+  <h2>붉은 양의 해, 날짜가 정해진 일정</h2>
+  <p class="lead">아래는 법이나 발표로 날짜가 정해진 일정입니다. 정책은 바뀔 수 있으니 그때그때 다시 확인하세요.</p>
+  <div class="cal">
+    <div class="m"><h4><i>1</i>1월 — 새 규칙이 시작되는 달</h4>
+      <div class="ev"><span class="dt">1.1</span><span><span class="tag t-done">확정</span>다주택 양도세 중과 한시 완화(2년 이상 보유한 집, 2주택 +5%p, 3주택 이상 +10%p)</span></div>
+      <div class="ev"><span class="dt">1.1</span><span><span class="tag t-done">확정</span>1주택자 전세대출 보증비율 인하(수도권·규제지역 80% → 70%), 비거주 1주택자 전세대출 원칙적 금지, DSR 소득 산정 변경</span></div>
+      <div class="ev"><span class="dt">1.1</span><span><span class="tag t-done">확정</span>서울 전역·경기 12곳 토허구역 새 기간 시작(~6.30)</span></div>
+      <div class="ev"><span class="dt">1월</span><span><span class="tag t-plan">예정</span>청년미래보금자리론 출시 목표</span></div>
+      <div class="ev"><span class="dt">1.14</span><span><span class="tag t-plan">예정</span>한국은행 금통위(현재 3.25%)</span></div>
+      <div class="ev"><span class="dt">1.22</span><span><span class="tag t-plan">예정</span>표준단독주택·표준토지 공시가격 공시</span></div>
+    </div>
+    <div class="m"><h4><i>4</i>4~5월 — 공시가격과 기한들</h4>
+      <div class="ev"><span class="dt">4.26</span><span><span class="tag t-plan">예정</span>서울 압구정·여의도·목동·성수 토허구역 만료</span></div>
+      <div class="ev"><span class="dt">4.30</span><span><span class="tag t-plan">예정</span>공동주택 공시가격 공시(보유세 기준, 현실화율 69% 동결)</span></div>
+      <div class="ev"><span class="dt">5.31</span><span><span class="tag t-done">확정</span>전세사기 특별법 유효기간 만료</span></div>
+    </div>
+    <div class="m"><h4><i>6</i>6월 — 2027년의 갈림길</h4>
+      <div class="ev"><span class="dt">6.1</span><span><span class="tag t-done">확정</span>보유세 과세기준일 — 종부세 개편(실거주 14억 공제) 첫 적용</span></div>
+      <div class="ev"><span class="dt">6.30</span><span><span class="tag t-plan">예정</span>서울 전역·경기 12곳 토허구역 만료 예정 → 연장 여부 결정</span></div>
+      <div class="ev"><span class="dt">6.30</span><span><span class="tag t-plan">예정</span>지방 주담대 스트레스 DSR 완화 종료 예정</span></div>
+    </div>
+    <div class="m"><h4><i>12</i>12월 — 다음 해를 준비하는 달</h4>
+      <div class="ev"><span class="dt">12.31</span><span><span class="tag t-plan">예정</span>동탄·기흥·구리 토허구역 만료</span></div>
+      <div class="ev"><span class="dt">12.31</span><span><span class="tag t-done">확정</span>토허 실거주 유예 신청 마감 · 조정지역 매입임대 아파트 중과배제 시한</span></div>
+      <div class="ev"><span class="dt">2028</span><span><span class="tag t-done">확정</span>2028년 양도분부터 장기보유특별공제 보유 2% + 거주 6%로, 양도세 중과 완화 폭 축소(+10%p·+15%p)</span></div>
+    </div>
+  </div>
+  <p class="src">출처: 국토교통부·금융위원회·재정경제부 발표, 한국은행 금통위 일정 — 부릿지 정책 모음(2026.12.30 기준)</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>9</span></div>
+</section>
+
+<!-- 10. 2027 미리 보기 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">08 · 2027 미리 보기</div>
+  <h2>2027년을 움직일 네 가지</h2>
+  <p class="lead">부릿지는 집값을 예측하지 않습니다. 대신 기관이 낸 <span class="tag t-view">전망</span> 숫자와, 그 숫자가 맞는지 확인할 방법을 정리했습니다.</p>
+  <div class="grid2">
+    <div class="box"><h4>① 공급 — 서울 입주는 역대 최저 수준</h4><ul>
+      <li><span class="tag t-view">전망</span>2027년 서울 아파트 입주 예정 <b>1만3,019가구</b>(임대 제외), 2026년보다 24.4% 적고 1990년 집계 이후 최저(부동산R114, 2026.7 집계)</li>
+      <li>원인: 2022~2024년 착공 급감 — 착공에서 입주까지 2~3년이 걸립니다.</li>
+      <li>확인: 내가 사는 지역의 입주 예정 단지, 전세 매물 수</li></ul></div>
+    <div class="box"><h4>② 분양 — 서울은 늘지만 날짜 없는 물량이 많다</h4><ul>
+      <li><span class="tag t-view">전망</span>2027년 민간 아파트 분양 예정 <b>18만6,461가구</b>(2026년 실적보다 3.5% 적음), 서울 2만9,644가구(+51.6%)</li>
+      <li>그중 41.8%는 일정 미정, 서울은 87.8%가 재건축·재개발 — 계획은 자주 밀립니다.</li>
+      <li>확인: 매달 나오는 "다음 달 분양 예정"과 실제 공급 비교</li></ul></div>
+    <div class="box"><h4>③ 금리 — 1월 금통위부터</h4><ul>
+      <li>한국 기준금리 3.25%, 다음 결정 <b>2027.1.14</b>.</li>
+      <li><span class="tag t-view">전망</span>미 연준 위원들의 2027년 말 금리 전망 중간값 4.6%(12.9 점도표) — 지금(상단 4.25%)보다 높은 수준</li>
+      <li>확인: 금통위 결과 → 코픽스(매월 15일 전후) → 내 대출 금리 변경일</li></ul></div>
+    <div class="box"><h4>④ 보유세와 6월 — 정책의 갈림길</h4><ul>
+      <li>2027 표준주택 공시가격(안) 서울 <b>+5.45%</b>. 현실화율은 동결이지만 시세가 오른 만큼 보유세는 늘 수 있습니다.</li>
+      <li>6.1 과세기준일 전 절세 매물이 늘 수 있다는 전문가 전망(뉴스핌 12.18)과, 6.30 토허구역·지방 DSR 결정이 겹칩니다.</li>
+      <li>확인: 4.30 공동주택 공시가격, 6월 국토부 발표</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:12px"><b>왜 예측하지 않나요?</b> 2026년 가을까지는 "역대 최장 연속 상승"이 화제였지만 11월 말에는 하락으로 바뀌었습니다. 방향을 맞히려 하기보다, <b>매주 목요일 부동산원 통계 · 금통위 · 입주 물량 · 매물 수 · 정부 발표</b> 다섯 가지를 꾸준히 확인하는 편이 훨씬 정확합니다.</div>
+  <p class="src">출처: 부동산R114(한국경제 2026.7.6), 부동산114 건설사 분양 계획 조사(12.22 기준, 연합뉴스 12.27), 미 연준 FOMC(12.9), 국토교통부 표준 공시가격안(12.15) — 부릿지 232·251·252·253·258·270강</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>10</span></div>
+</section>
+
+<!-- 11. 상황별 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">09 · 내 상황별 2027 체크포인트</div>
+  <h2>나에게 해당하는 것만 골라 보기</h2>
+  <p class="lead">같은 정책도 사람마다 영향이 다릅니다. 내 상황 칸부터 읽어 보세요.</p>
+  <div class="grid2">
+    <div class="box"><h4>무주택 — 첫 집을 준비한다면</h4><ul>
+      <li>서울은 LTV 40%(생애최초 구입자는 70%), 주담대 한도 6억·4억·2억 원(집값 구간별) — 내 자금 계획부터</li>
+      <li>토허구역: 허가 + 2년 실거주. 세입자 있는 집은 2026.5.12부터 계속 무주택이면 입주 유예 가능(2027.12.31까지 신청)</li>
+      <li>버팀목 보증금 기준 수도권 4억 원(지방 3억)으로 확대 예정 — 한도는 그대로, 시행일 확인</li>
+      <li>청약: 신생아 특별공급(민영 포함), 1월 청년미래보금자리론 출시 목표</li></ul></div>
+    <div class="box"><h4>1주택 — 가지고 있거나 갈아탄다면</h4><ul>
+      <li><b>1.1부터</b> 전세대출 보증비율 인하(수도권·규제지역 70%), 내 집에 산 적 없이 세를 줬다면 전세대출 원칙적 금지</li>
+      <li>갈아타기: 두 집 모두 조정대상지역이면 기존 집 2년 안에 처분</li>
+      <li>종부세 실거주 공제 14억 원(2027.6.1부터) · 장특공제는 2028년부터 거주 중심 → <b>실거주 기간</b>이 세금을 가릅니다</li>
+      <li>1주택 비과세는 파는 값(양도가액) 12억 원까지 — 넘는 부분은 과세, 보유·거주 요건 확인</li></ul></div>
+    <div class="box"><h4>다주택 — 여러 채를 가지고 있다면</h4><ul>
+      <li>2027.1.1 이후 양도분(2년 이상 보유한 집) 중과 완화: 2주택 +5%p, 3주택 이상 +10%p → 2028년 +10%p·+15%p로 커짐</li>
+      <li>종부세: 공정시장가액비율 법정 하한이 60% → 70%로 올라 세금이 늘 수 있음(실제 비율은 시행령)</li>
+      <li>규제지역 추가 매수: 취득세 8%·12%, 수도권·규제지역 주담대 불가</li></ul></div>
+    <div class="box"><h4>세입자 — 전세·월세로 산다면</h4><ul>
+      <li>계약 중 월세 전환은 연 5.25%(기준금리 + 2%p)를 넘을 수 없음</li>
+      <li>계약갱신요구권: 한 번 더 2년, 갱신 때 보증금 인상은 5% 이내</li>
+      <li>전입신고 + 확정일자로 대항력·우선변제권 갖추기 · 전세사기 특별법 2027.5.31까지</li>
+      <li>서울 입주 물량이 적은 해 — 재계약 시점을 미리 계산</li></ul></div>
+  </div>
+  <p class="src">부릿지 정책 모음에서 "내 상황"을 고르면 해당 정책만 볼 수 있습니다. 세금은 개인마다 달라 실제 거래 전에는 세무사·은행 상담을 권합니다.</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>11</span></div>
+</section>
+
+<!-- 12. 기사 읽는 법 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">10 · 2026에 배운 기사 읽는 법</div>
+  <h2>기사 숫자에 속지 않는 8가지</h2>
+  <p class="lead">부릿지는 2026년 하반기부터 매일 강의 2개씩, 기사를 읽는 법을 다뤘습니다. 그중 가장 자주 쓰인 8가지입니다.</p>
+  <div class="read">
+    <div class="box"><h4>%와 %p를 구별</h4><p>월세 비중 45.7% → 48.1%는 "2.4%p 늘었다"입니다. "2.4% 늘었다"가 아닙니다.</p><div class="ls">255강</div></div>
+    <div class="box"><h4>평균값과 상승률은 다르게 움직인다</h4><p>KB 서울 +0.22%인데 평균 매매가는 내렸습니다. 비싼 지역이 내리고 싼 지역이 오르면 그렇습니다.</p><div class="ls">268강</div></div>
+    <div class="box"><h4>"N주 연속"은 시작점과 기준을 확인</h4><p>연속 주수, 이번 주 변동률, 올해 누적은 서로 다른 숫자입니다. 기사 표현도 이전 수치로 직접 확인하세요.</p><div class="ls">248·262강</div></div>
+    <div class="box"><h4>설문은 누구에게, 몇 명에게, 누가</h4><p>"집주인 절반이 오른다"는 수도권 35~69세 주택 소유자 1,000명의 답입니다. 국민 전체가 아닙니다.</p><div class="ls">266강</div></div>
+    <div class="box"><h4>대상 기준과 대출 한도는 다르다</h4><p>버팀목 보증금 기준 4억 원은 "어떤 집이 대상인가"이고, 빌리는 돈(수도권 일반 한도 1억2,000만 원)과는 다릅니다.</p><div class="ls">271강</div></div>
+    <div class="box"><h4>신고가는 무엇과 비교했나</h4><p>"직전 거래보다 몇 억 올랐다"는 비교 시점·층·면적을 확인해야 합니다. 같은 달 더 비싼 거래가 있을 수도 있습니다.</p><div class="ls">238·257강</div></div>
+    <div class="box"><h4>계획과 실제는 다르다</h4><p>분양 계획 물량의 절반 정도만 실제로 나오는 달도 많습니다. 예산·계획·착공·입주를 구별하세요.</p><div class="ls">223·225·270강</div></div>
+    <div class="box"><h4>평균 금리는 섞인 숫자</h4><p>주담대 평균이 내려도 고정형·변동형이 다르게 움직이고, 비중이 바뀌면 평균도 바뀝니다. 내 대출 종류를 보세요.</p><div class="ls">272강</div></div>
+  </div>
+  <p class="src">강의 번호는 부릿지 일일학습(buridge.vercel.app)에서 찾아볼 수 있습니다.</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 2026 정리 · 2027 미리 보기</span><span>12</span></div>
+</section>
+
+<!-- 13. 용어·마무리 -->
+<section class="pg">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">11 · 꼭 알아 둘 용어</div>
+  <h2>용어 12개</h2>
+  <div class="terms">
+    <div><b>기준금리</b>한국은행이 정하는 정책 금리. 예금·대출 금리의 출발점</div>
+    <div><b>코픽스(COFIX)</b>은행이 돈을 모으는 비용. 변동금리 주담대의 기준, 매월 15일 전후 공시</div>
+    <div><b>LTV</b>집값 대비 대출 비율. 서울(규제지역) 무주택자는 40%, 생애최초 구입자는 70%</div>
+    <div><b>DSR</b>연소득 대비 모든 대출의 1년 원리금 비율. 은행 40%</div>
+    <div><b>스트레스 DSR</b>금리가 오를 수 있다고 가정해 가산 금리를 더해 한도를 계산하는 방식</div>
+    <div><b>규제지역</b>투기과열지구·조정대상지역. 대출·세금·청약 규칙이 엄격</div>
+    <div><b>토지거래허가구역</b>집을 사려면 허가를 받고 직접 살아야 하는 구역</div>
+    <div><b>공시가격·현실화율</b>보유세를 매기는 정부 가격, 시세 대비 그 비율(공동주택 69%)</div>
+    <div><b>공정시장가액비율</b>공시가격 중 세금을 매기는 비율. 종부세는 2027년부터 최소 70%</div>
+    <div><b>장기보유특별공제</b>오래 가진(산) 집을 팔 때 양도차익을 깎아 주는 제도</div>
+    <div><b>전세가율</b>매매가 대비 전셋값 비율. 높을수록 깡통전세 위험</div>
+    <div><b>매수우위지수</b>중개업소가 보는 매수·매도 세력. 100보다 낮으면 파는 쪽이 많음</div>
+  </div>
+  <div class="end" style="margin-top:18px">
+    <svg class="qr" role="img" aria-label="부릿지 사이트 QR 코드" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#2A2320" d="M0 0.5h7m9 0h4m2 0h7M0 1.5h1m5 0h1m5 0h1m1 0h2m1 0h1m4 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h4m1 0h5m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h1m1 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h2m1 0h6m1 0h1m1 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h1m4 0h2m3 0h1M0 8.5h1m1 0h5m2 0h1m1 0h2m3 0h2m4 0h5M0 9.5h1m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m4 0h6m3 0h1M0 10.5h3m1 0h1m1 0h3m6 0h2m1 0h1m1 0h1m2 0h2M0 11.5h2m3 0h1m1 0h1m1 0h4m2 0h2m1 0h2m1 0h1m3 0h1m1 0h1M1 12.5h2m1 0h1m1 0h2m1 0h4m2 0h1m1 0h1m7 0h2M2 13.5h2m6 0h2m2 0h1m1 0h1m2 0h6m3 0h1M1 14.5h1m3 0h6m4 0h2m1 0h1m6 0h2M0 15.5h1m3 0h1m3 0h1m1 0h1m2 0h1m4 0h2m2 0h1m1 0h1m2 0h1M0 16.5h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h1m2 0h1m1 0h2M0 17.5h1m2 0h2m3 0h1m4 0h1m2 0h9m1 0h1m1 0h1M0 18.5h1m3 0h7m1 0h2m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1M0 19.5h1m1 0h1m1 0h2m1 0h2m1 0h2m8 0h1m2 0h2m2 0h1M0 20.5h1m1 0h5m1 0h1m1 0h9m1 0h5m1 0h3M8 21.5h3m5 0h2m2 0h1m3 0h5M0 22.5h7m2 0h2m4 0h3m1 0h2m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h1m2 0h1m3 0h2m2 0h2m3 0h1m2 0h2M0 24.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h3m2 0h5m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h2m1 0h1m1 0h4M0 26.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h5m1 0h7M0 27.5h1m5 0h1m2 0h2m2 0h1m2 0h1m2 0h2m1 0h1m2 0h1m1 0h1M0 28.5h7m1 0h1m1 0h3m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1"/></svg>
+    <p><b style="color:var(--ink)">매일 아침 강의 2개, 부릿지에서 이어서 공부하세요.</b><br>오늘의 뉴스와 읽는 법, 내 상황에 맞는 정책, 레벨테스트와 학습 로드맵이 있습니다.<br><span style="color:var(--red);font-weight:700">buridge.vercel.app</span></p>
+  </div>
+  <p class="src" style="margin-top:14px">이 자료는 2026년 12월 30일까지 발표된 공식 자료와 보도를 바탕으로 한 학습용 자료입니다. 투자 권유가 아니며, 정책·세금은 바뀔 수 있으니 실제 거래 전에는 국토교통부·금융위원회·국세청 발표와 전문가 상담으로 확인하세요. 틀린 곳을 발견하면 사이트의 "틀린 곳 알려주기"로 알려 주세요. 자유롭게 나눠 주셔도 됩니다(내용 수정 없이).</p>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 새해 복 많이 받으세요</span><span>13</span></div>
+</section>
+
+</main>
+
+<script>
+document.getElementById('shareBtn').addEventListener('click', function () {
+  var d = { title: '2026 정리 · 2027 미리 보기 — 부릿지 연말특집', url: location.href.split('#')[0] };
+  if (navigator.share) navigator.share(d).catch(function () {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(function () { alert('주소를 복사했습니다.'); });
+});
+</script>
+<script src="report.js" defer></script>
+<script src="pwa.js" defer></script>
+</body>
+</html>
