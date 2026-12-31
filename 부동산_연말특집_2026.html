@@ -220,6 +220,30 @@ table.calc-t td{font-size:.78rem;color:var(--ink2);line-height:1.5}
 table.calc-t td small{display:block;font-size:.66rem;color:var(--ink3);font-weight:500}
 table.calc-t td b{color:var(--ink)}
 table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800}
+
+/* 3차 보강: 교훈·흐름도 */
+.lsn{display:flex;flex-direction:column;gap:6px}
+.ls{display:flex;gap:12px;background:var(--sf);border:1px solid var(--rule);border-radius:10px;padding:8px 14px}
+.ls .ln{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.ls h4{margin:0 0 2px;font-size:.9rem}
+.ls p{margin:0 0 2px;font-size:.77rem;color:var(--ink2);line-height:1.5}
+.ls p b{color:var(--ink)}
+.ls p.so{color:var(--red)}
+.ls p.so b{color:var(--red)}
+.flow{display:flex;align-items:stretch;gap:6px}
+.flow .fs{flex:0 0 auto;min-width:96px;background:var(--sf);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.flow .fs b{font-size:.92rem}
+.flow .fs span{font-size:.7rem;color:var(--ink3)}
+.flow .fs.hl{background:var(--red-xl);border-color:#EFD5CE}
+.flow .fs.hl b{color:var(--red)}
+.flow .fa{flex:1;position:relative;font-size:.76rem;font-weight:700;color:var(--ink);text-align:center;padding:6px 8px 14px;display:flex;flex-direction:column;justify-content:center}
+.flow .fa::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:2px;background:var(--red2)}
+.flow .fa::before{content:"";position:absolute;right:4px;bottom:2px;border:5px solid transparent;border-left:8px solid var(--red2)}
+.flow .fa small{display:block;font-weight:500;color:var(--ink3);font-size:.68rem;margin-top:2px}
+@media(max-width:640px){.flow{flex-direction:column}.flow .fa{padding:4px 8px}.flow .fa::after,.flow .fa::before{display:none}}
+table.cmp td small{display:block}
+.toc2 li{padding:3px 0;font-size:.82rem}
+.toc2 small{font-size:.72rem}
 /* 인쇄(A4) */
 @page{size:A4;margin:0}
 @media print{
@@ -283,7 +307,7 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
   <div class="seal">정미년<br>붉은 양</div>
   <div class="yr">BuRIDGE 연말특집</div>
   <h1>2026 결산<br><span>2027 미리보기</span></h1>
-  <p class="sub">무슨 일이 있었고, 왜 그랬고, 2027년은 어떻게 읽을까<br>전문가·연구기관의 분석으로 정리한 27쪽</p>
+  <p class="sub">무슨 일이 있었고, 왜 그랬고, 2027년은 어떻게 읽을까<br>전문가·연구기관의 분석으로 정리한 30쪽</p>
   <svg class="sheep" viewBox="0 0 240 190" role="img" aria-label="붉은 양 그림"><use href="#sheep"/></svg>
   <p class="who">부동산을 처음 공부하는 <b>모든 분</b>을 위한 학습자료</p>
   <p class="meta">2026년 12월 30일 기준 · 부릿지 BuRIDGE (buridge.vercel.app)<br>학습 목적 자료이며 투자 권유가 아닙니다. 숫자는 출처의 발표 기준입니다.</p>
@@ -316,10 +340,13 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
     <li><div>2026 정책 정리 ② 세금·공급·임대차<small>세제개편, 공급 대책, 세입자 지원</small></div></li>
     <li><div>2026 정책 성적표<small>효과와 부작용, 가계부채</small></div></li>
     <li><div>세계는 어땠나<small>8개 나라 기준금리</small></div></li>
+    <li><div>2026년이 남긴 일곱 가지 교훈<small>2026 → 2027 다리</small></div></li>
     <li><div>2027 큰 그림 ① 경제와 금리<small>성장률·물가·점도표·대출 환경</small></div></li>
-    <li><div>2027 큰 그림 ② 기관 전망 비교<small>건산연·건정연·주산연, 설문</small></div></li>
-    <li><div>2027 큰 그림 ③ 힘의 균형<small>밀어 올리는 힘·누르는 힘</small></div></li>
-    <li><div>2027 큰 그림 ④ 세금과 6월<small>"매도 창"과 토허구역 결정</small></div></li>
+    <li><div>2027 큰 그림 ② 작년 전망 돌아보기<small>1년 전 2026 전망과 실제</small></div></li>
+    <li><div>2027 큰 그림 ③ 기관 전망 비교<small>건산연·건정연·주산연, 설문</small></div></li>
+    <li><div>2027 큰 그림 ④ 힘의 균형<small>밀어 올리는 힘·누르는 힘</small></div></li>
+    <li><div>2027 큰 그림 ⑤ 공급의 시차<small>인허가→착공→입주, 2028년</small></div></li>
+    <li><div>2027 큰 그림 ⑥ 세금과 6월<small>"매도 창"과 토허구역 결정</small></div></li>
     <li><div>2027 시나리오 세 갈래<small>어떤 신호가 보이면 어느 길인가</small></div></li>
     <li><div>2027 달력<small>날짜가 정해진 일정</small></div></li>
     <li><div>2027 지표 대시보드<small>지켜볼 숫자 10개와 출발점</small></div></li>
@@ -344,11 +371,11 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
   </div>
   <h3>2027년을 가를 다섯 개의 질문</h3>
   <ol class="qs">
-    <li><b>"상저하고"가 올까?</b> 상반기 약세 뒤 하반기 반등을 보는 기관(주산연)과, 오름폭만 줄어든다고 보는 기관(건산연·건정연)이 갈립니다. <span class="pref">→ 18·21쪽</span></li>
-    <li><b>금리는 어디서 멈출까?</b> 한은 금통위의 6개월 뒤 금리 점도표(점 21개) 중간값은 3.50%. 시장도 "한 번 더"가 다수입니다. <span class="pref">→ 17쪽</span></li>
-    <li><b>세금이 매물을 끌어낼까?</b> 2027년은 다주택 중과가 가장 가볍고, 2028년부터 장기보유공제가 줄어듭니다. 하지만 서울은 산 사람이 직접 살아야 합니다. <span class="pref">→ 20쪽</span></li>
-    <li><b>전세는 얼마나 더 귀해질까?</b> 기관 전망이 모두 같은 방향(상승)을 가리키는 항목이 전셋값입니다. <span class="pref">→ 9·18쪽</span></li>
-    <li><b>6월에 규칙이 바뀔까?</b> 6.1 보유세 기준일, 6.30 토허구역·지방 DSR 완화 만료가 한 달에 몰려 있습니다. <span class="pref">→ 20쪽</span></li>
+    <li><b>"상저하고"가 올까?</b> 상반기 약세 뒤 하반기 반등을 보는 기관(주산연)과, 오름폭만 줄어든다고 보는 기관(건산연·건정연)이 갈립니다. <span class="pref">→ 20·24쪽</span></li>
+    <li><b>금리는 어디서 멈출까?</b> 한은 금통위의 6개월 뒤 금리 점도표(점 21개) 중간값은 3.50%. 시장도 "한 번 더"가 다수입니다. <span class="pref">→ 18쪽</span></li>
+    <li><b>세금이 매물을 끌어낼까?</b> 2027년은 다주택 중과가 가장 가볍고, 2028년부터 장기보유공제가 줄어듭니다. 하지만 서울은 산 사람이 직접 살아야 합니다. <span class="pref">→ 23쪽</span></li>
+    <li><b>전세는 얼마나 더 귀해질까?</b> 기관 전망이 모두 같은 방향(상승)을 가리키는 항목이 전셋값입니다. <span class="pref">→ 9·20쪽</span></li>
+    <li><b>6월에 규칙이 바뀔까?</b> 6.1 보유세 기준일, 6.30 토허구역·지방 DSR 완화 만료가 한 달에 몰려 있습니다. <span class="pref">→ 23쪽</span></li>
   </ol>
   <div class="grid2" style="margin-top:12px">
     <div class="box agree"><h4>전문가들이 대체로 동의한 것</h4><ul><li>전셋값은 2027년에도 오른다(모든 기관)</li><li>매매가 오르더라도 2026년보다 덜 오른다</li><li>지방은 보합·약세, 미분양 부담이 남는다</li></ul></div>
@@ -492,7 +519,7 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
     <div class="box"><h4>"+8.1%"와 "−61.7%"는 같은 달 숫자입니다</h4><ul><li>2025년 10월은 10·15 대책 직전에 거래가 몰린 달이라 비교 기준이 유난히 높았습니다(<b>기저효과</b>).</li><li>그래서 2026년 10월은 전달보다는 늘었는데 1년 전보다는 크게 줄어든 것으로 나옵니다. 어느 달과 비교했는지부터 확인하세요.</li></ul></div>
     <div class="box"><h4>거래가 적을 때 지수 읽는 법</h4><ul><li>월 3천~4천 건대에서는 몇 건의 신고가·급매가 지수를 크게 흔들 수 있습니다.</li><li>최근 한두 달 거래량은 신고 기한 때문에 나중에 늘어납니다. "역대 최저" 기사는 집계 기준일을 보세요.</li></ul></div>
   </div>
-  <div class="note ana"><span class="tag t-ana">해석</span>12월 서울은 <b>팔려는 집(매물)은 늘고, 사려는 사람(매수우위지수)은 줄고, 거래는 월 3천~4천 건대</b>인 상태입니다. 세 숫자가 한 방향을 가리키는 가운데 지수도 11월 말 하락으로 돌아섰습니다. 2027년 1~2월에 이 세 숫자가 어느 쪽으로 움직이는지가 시나리오(21쪽)를 가르는 첫 신호입니다.</div>
+  <div class="note ana"><span class="tag t-ana">해석</span>12월 서울은 <b>팔려는 집(매물)은 늘고, 사려는 사람(매수우위지수)은 줄고, 거래는 월 3천~4천 건대</b>인 상태입니다. 세 숫자가 한 방향을 가리키는 가운데 지수도 11월 말 하락으로 돌아섰습니다. 2027년 1~2월에 이 세 숫자가 어느 쪽으로 움직이는지가 시나리오(24쪽)를 가르는 첫 신호입니다.</div>
   <p class="src">출처: 서울시 11월 서울 아파트 실거래 동향(12.22 공개, 뉴시스·코리아방송 보도) · KB부동산 주간 동향(12.24 보도) · 국토교통부 10월 주택통계(파이낸셜뉴스 11.30)</p>
   <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>8</span></div>
 </section>
@@ -629,7 +656,7 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
     <tr><td class="n">LTV 40%</td><td>규제지역 무주택자(기존 집 처분 약속한 1주택자 포함)는 집값의 40%까지 — <b>생애최초 구입자는 70%</b> 유지. 서울 전역이 규제지역</td></tr>
     <tr><td class="n">스트레스 DSR</td><td>한도 계산 때만 쓰는 가산 금리. 3단계 1.5%, 수도권·규제지역 주담대는 하한 3.0%. 지방 주담대는 2단계 수준을 <b>2027.6.30</b>까지 유지</td></tr>
     <tr><td class="n">다주택자</td><td>수도권·규제지역 2주택 이상은 집 사는 주담대 금지(6·27)</td></tr>
-    <tr><td class="n">전세대출</td><td>1주택자 한도 2억 원, 수도권·규제지역 1주택자 전세대출 이자는 DSR에 포함. <b>2027.1.1</b>부터 1주택자 보증비율 인하(22쪽 달력)</td></tr>
+    <tr><td class="n">전세대출</td><td>1주택자 한도 2억 원, 수도권·규제지역 1주택자 전세대출 이자는 DSR에 포함. <b>2027.1.1</b>부터 1주택자 보증비율 인하(25쪽 달력)</td></tr>
   </table>
   <h3>규제지역·토지거래허가구역</h3>
   <div class="grid2">
@@ -685,7 +712,7 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
       <li>가계신용 3분기 말 <b>2,030.5조 원</b>(잔액 역대 최대, 3분기 +9.8조), 그중 주택 관련 대출이 처음으로 <b>1,200조 원</b>을 넘었습니다(1,202.3조).</li>
       <li>가계대출은 9월 −2.2조 → 10월 +6.4조 → 11월 +5.8조 원. 중도금·이주비 같은 집단대출이 다시 늘렸습니다.</li>
       <li>한은(12.23): "수도권 주택가격에 대한 높은 상승 기대와 가계대출 증가세 재확대 등을 감안하여 거시건전성 관리 기조를 유지할 필요가 있다"</li>
-      <li>2027년에도 대출 문이 쉽게 열리기 어려운 이유입니다(17쪽).</li></ul></div>
+      <li>2027년에도 대출 문이 쉽게 열리기 어려운 이유입니다(18쪽).</li></ul></div>
   </div>
   <div class="note ana"><span class="tag t-ana">해석</span>2026년 정책은 "투기 수요 차단"에는 효과를, "임대 시장 안정"과 "실제 공급"에는 숙제를 남겼습니다. 규제가 강할수록 거래는 실수요 중심으로 바뀌지만, 그만큼 <b>세를 놓는 집</b>도 줄어듭니다. 2027년 정책의 핵심 과제가 공급(착공)과 임대 시장이 될 것이라는 점에서 기관과 전문가의 진단이 거의 같습니다.</div>
   <p class="src">출처: 더퍼블릭(10.13·10.15), 국정감사(10.7, EBN), 데일리안(10.16), 서울경제(12.3), 직썰·포인트데일리(12.22~23), 대한건설정책연구원 세미나(12.1, 아시아경제), 한국은행 가계신용(11.18)·금융안정보고서(12.23, 뉴스핌·파이낸셜뉴스 보도)</p>
@@ -717,10 +744,44 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
   <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>16</span></div>
 </section>
 
-<!-- 17. macro -->
+<!-- 17. lessons -->
 <section class="pg dense">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">14 · 2027 큰 그림 ① 경제와 금리</div>
+  <div class="kicker">14 · 2026 → 2027 다리</div>
+  <h2>2026년이 남긴 일곱 가지 교훈</h2>
+  <p class="lead">앞 장들의 사실을 이어 보면 반복되는 <b>패턴</b>이 있습니다. 교훈마다 근거와 "그래서 2027년에는"을 붙였습니다.</p>
+  <div class="lsn">
+    <div class="ls"><div class="ln">1</div><div><h4>같은 규칙도 가격대마다 다르게 작동한다</h4>
+      <p><b>근거</b> 대출 한도가 6억·4억·2억으로 갈린 뒤 1년, 성북 +16.52%·노원 +12.52% vs 강남 +1.40%(7쪽). 같은 서울 안에서 23%p 차이(11쪽).</p>
+      <p class="so">그래서 2027년에는 → "서울 집값"보다 <b>내가 보는 집이 어느 한도 구간인지</b>부터 확인합니다.</p></div></div>
+    <div class="ls"><div class="ln">2</div><div><h4>금리와 집값 사이에는 시차가 있다</h4>
+      <p><b>근거</b> 첫 금리 인상은 7월, 서울 하락 전환은 11월 말이었습니다. 2021년에도 인상한 해에는 올랐고 하락은 다음 해에 나타났습니다(6쪽).</p>
+      <p class="so">그래서 2027년에는 → 금통위 결과 그 자체보다 <b>그 뒤 3~6개월의 거래·매물</b>을 봅니다.</p></div></div>
+    <div class="ls"><div class="ln">3</div><div><h4>매매와 임대는 따로 움직인다</h4>
+      <p><b>근거</b> 매매는 12월에 내렸지만 전세는 98주 연속 올랐고, 수도권 아파트 거래의 절반이 월세가 됐습니다(9쪽).</p>
+      <p class="so">그래서 2027년에는 → 세입자라면 집값보다 <b>입주 물량·전세 매물</b>이 더 중요한 숫자입니다.</p></div></div>
+    <div class="ls"><div class="ln">4</div><div><h4>가격보다 거래와 매물이 먼저 움직인다</h4>
+      <p><b>근거</b> 매물이 늘고, 매수우위지수가 내려가고, 거래가 월 3천~4천 건대로 줄어드는 가운데 지수가 꺾였습니다(8쪽).</p>
+      <p class="so">그래서 2027년에는 → 매달 <b>매물·매수우위·거래량</b> 세 숫자를 함께 봅니다.</p></div></div>
+    <div class="ls"><div class="ln">5</div><div><h4>공급은 "허가"가 아니라 "착공"으로 센다</h4>
+      <p><b>근거</b> 서울 인허가는 1~11월 +36.2%였지만 11월 착공은 3개월 연속 줄었고, 최근 3년 허가 대비 착공 전환비율은 0.37이었습니다(건정연 박선구, 12.1)(15쪽, 22쪽).</p>
+      <p class="so">그래서 2027년에는 → 공급 대책 뉴스는 <b>착공 숫자</b>가 따라오는지로 판단합니다.</p></div></div>
+    <div class="ls"><div class="ln">6</div><div><h4>전망은 "숫자"보다 "가정"을 읽는다</h4>
+      <p><b>근거</b> 1년 전 주산연은 2026년 서울 +4.2%를 내다봤지만 스스로 추정한 결과는 +9.0%였습니다. 기관들은 금리 인하를 전제했는데 실제로는 세 번 올랐습니다(19쪽).</p>
+      <p class="so">그래서 2027년에는 → 기관 전망을 볼 때 <b>금리·대출을 어떻게 가정했는지</b>를 먼저 봅니다(20쪽).</p></div></div>
+    <div class="ls"><div class="ln">7</div><div><h4>같은 질문에도 통계마다 답이 다르다</h4>
+      <p><b>근거</b> 서울 아파트값 +8.64%(부동산원 주간)·+11.73%(KB, 1~11월), 11월 거래 4,550건(국토부)·3,287건(서울시), 2027 서울 입주 1만2,000~2만2,000가구(11·21쪽).</p>
+      <p class="so">그래서 2027년에는 → <b>같은 출처, 같은 기준일</b>끼리만 비교합니다.</p></div></div>
+  </div>
+  <div class="note ana"><span class="tag t-ana">해석</span>일곱 가지를 한 줄로 줄이면 <b>"평균 대신 구간을, 결과 대신 과정을, 숫자 대신 기준을 본다"</b>입니다. 2026년 시장은 평균값 하나로는 설명되지 않았고, 가격이 움직이기 전에 거래·매물·임대가 먼저 신호를 보냈습니다.</div>
+  <p class="src">근거는 각 쪽의 출처를 따릅니다. 11월 거래량은 국토교통부(12.31)·서울시(12.22).</p>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>17</span></div>
+</section>
+
+<!-- 18. macro -->
+<section class="pg dense">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">15 · 2027 큰 그림 ① 경제와 금리</div>
   <h2>성장은 좋은데, 돈은 비싸다</h2>
   <p class="lead">2027년 한국 경제는 반도체를 앞세워 빠르게 성장할 것으로 전망됩니다. 그런데 물가가 목표(2%)를 웃돌아 <b>금리는 쉽게 내려가지 않는</b> 조합입니다. 집값에는 서로 반대 방향의 힘입니다.</p>
   <div class="grid4">
@@ -748,13 +809,44 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
   <blockquote class="wide">"누적된 비용압력 전이와 수요측 압력 확대로 물가가 상당기간 목표치를 웃돌 것"<cite>한국은행 「2027년 통화신용정책 운영방향」 · 12.27 보도</cite></blockquote>
   <div class="note ana"><span class="tag t-ana">해석</span>주산연은 수도권 집값과 가장 강하게 함께 움직인 변수로 <b>주담대 금리(상관계수 −0.65)</b>와 유동성(0.62)을 꼽았습니다. 소득이 늘어 사는 힘이 커지더라도, 금리가 3.50% 근처에 머물면 그 힘이 대출로 크게 불어나기는 어렵습니다. 반대로 상반기에 금리 인상이 끝나고 하반기에 내려갈 기미가 보이면, 그때가 2027년 시장의 분위기가 바뀌는 지점이 될 수 있습니다 — 그래서 <b>금통위 결과와 점도표</b>가 가장 먼저 볼 숫자입니다.</div>
   <p class="src">출처: 한국은행 경제전망·총재 기자간담회(11.26), KDI(11.18), 정부 2027 경제정책방향(12.22, 정책브리핑·아이뉴스24), OECD(12.4), 헤럴드경제·이투데이(11.26), 서울경제, 재경일보(11.26·12.28), 리얼캐스트(12.18), 파이낸셜뉴스(12.27), 주산연(아시아타임즈 보도)</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>17</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>18</span></div>
 </section>
 
-<!-- 18. inst -->
+<!-- 19. past -->
 <section class="pg dense">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">15 · 2027 큰 그림 ② 기관 전망</div>
+  <div class="kicker">16 · 2027 큰 그림 ② 작년 전망 돌아보기</div>
+  <h2>1년 전 2026년 전망은 맞았을까</h2>
+  <p class="lead">1년 전 같은 기관들이 2026년을 어떻게 내다봤는지 확인합니다. 전망을 <b>얼마나 믿을지</b>가 아니라 <b>어떻게 읽을지</b>를 배우기 위해서입니다.</p>
+  <table class="cmp">
+    <tr><th style="width:22%">기관(발표)</th><th>2026 매매 전망</th><th>결과·수정</th><th style="width:28%">전망의 전제</th></tr>
+    <tr><td><b>주택산업연구원</b><small>2025.12.23</small></td><td>서울 +4.2% · 수도권 +2.5% · 전국 +1.3%<br><small>전세 서울 +4.7%</small></td><td class="dn">같은 기관의 2026 추정(12.23): 서울 +9.0% · 수도권 +6.1% · 전국 +3.1%<br><small>전세 서울 8.5~8.6%</small></td><td>대출금리 하락(주담대 3.98% → 약 3.65%), "갑작스런 금리상승이나 경기악화가 초래되지 않는 한"</td></tr>
+    <tr><td><b>건설산업연구원</b><small>2025.11.4</small></td><td>수도권 +2.0% · 전국 +0.8% · 지방 −0.5%<br><small>전세 전국 4%대</small></td><td class="dn">6월 수정 전망: 수도권 +4.5% · 전국 +2.5% · 지방 +0.5% · 수도권 전세 +5.0%</td><td>착공 감소에 따른 공급 부족 압력, 금리 인하 기대(발표 자료)</td></tr>
+    <tr><td><b>대한건설정책연구원</b><small>2025.11.25</small></td><td>수도권 약 2~3% · 지방 보합~1% 내외 하락<br><small>전세 수도권 약 3%</small></td><td>서울·전국 수치를 내지 않아 직접 비교 어려움</td><td>"금리 인하 예상과 유동성 유입 가능성 등을 반영"</td></tr>
+    <tr><td><b>전문가 20인 설문</b><small>조선비즈 2026.1.1</small></td><td>서울 아파트 1~5% 상승 11명, 5% 이상 상승 9명, 보합·하락 0명</td><td>부동산원 주간 서울 아파트 +8.64%(12.21까지)</td><td><small>건산연은 주택종합 지수 기준이라 방향만 비교</small></td></tr>
+  </table>
+    <div class="grid2" style="margin-top:10px">
+    <div class="box"><h4>금리 — 가장 크게 빗나간 전제</h4><ul>
+      <li>1년 전 한은 운영방향은 "추가 인하 여부 및 시기를 결정", 증권가 일부는 최종 2.25%를 점쳤습니다(KB증권).</li>
+      <li>실제로는 7월·8월·11월 세 번 올라 <b>3.25%</b>가 됐습니다. 주산연은 2026년 주담대 평균을 약 4.5%로 다시 잡았습니다.</li></ul></div>
+    <div class="box"><h4>그런데도 집값은 더 올랐다</h4><ul>
+      <li>금리 전제는 틀렸는데 서울은 예상보다 더 올랐습니다. 공급 부족·전세·소득 같은 다른 힘이 더 컸던 셈입니다.</li>
+      <li>서종대 주산연 원장: "삼성전자·SK하이닉스 등 반도체 호황에 따른 유동성 확대가 내년까지는 지속될 것"(헤럴드경제 12.23)</li></ul></div>
+  </div>
+  <div class="grid3" style="margin-top:10px">
+    <div class="force"><div class="fn">배운 점 1</div><h4>방향은 맞고 크기는 틀렸다</h4><p>모두 서울·수도권 상승을 봤지만, 실제 폭은 전망의 2~3배였습니다.</p></div>
+    <div class="force"><div class="fn">배운 점 2</div><h4>기관은 중간에 고친다</h4><p>건산연은 6월에 수도권을 2.0% → 4.5%로 올렸습니다.</p></div>
+    <div class="force"><div class="fn">배운 점 3</div><h4>연간 숫자는 경로를 숨긴다</h4><p>"+8.64%" 안에는 상반기 급등과 11월 말 하락 전환이 함께 들어 있습니다.</p></div>
+  </div>
+  <div class="note ana" style="margin-top:10px"><span class="tag t-ana">해석</span>다음 쪽의 2027년 전망(수도권 −0.7%~+3.0%)도 ① 숫자보다 <b>전제</b>(주산연은 주담대 5.5% 가정)를 보고, ② 전제가 맞는지 매달 확인하고(26쪽), ③ 6월 무렵 <b>수정 전망</b>에서 무엇을 고쳤는지 보는 방식으로 읽으면 됩니다.</div>
+  <p class="src">출처: 주산연(헤럴드경제 2025.12.23 · 스마트투데이 2026.12.23) · 건산연(대한경제 2025.11.4 · 파이낸셜뉴스 6.18) · 건정연(MTN·뉴스토마토 2025.11.25) · 조선비즈(2026.1.1) · 한국은행(2025.12) · 한경비즈니스(2025.10.28)</p>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>19</span></div>
+</section>
+
+<!-- 20. inst -->
+<section class="pg dense">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">17 · 2027 큰 그림 ③ 기관 전망</div>
   <h2>세 연구기관, 세 개의 2027년</h2>
   <p class="lead">주요 연구기관 세 곳의 2027년 전망을 나란히 놓았습니다. <b>전세는 모두 "상승"</b>, 매매는 <b>"소폭 하락"부터 "3% 상승"까지</b> 갈립니다.</p>
   <table class="cmp">
@@ -776,17 +868,17 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
         <tr><td>서울경제 · 경제전문가 34명(12.18)</td><td>상승 35.3% · 보합 32.4% · 하락 29.4%</td></tr>
         <tr><td>헤럴드경제 · 건설사 CEO 22명(12.26)</td><td>상승 45.5% · 하락 22.7%</td></tr>
       </table>
-      <p class="mini">부동산 전문가 설문은 "상승"이 많고, 경제전문가 설문은 셋으로 고르게 갈렸습니다. 같은 질문도 <b>누구에게 묻느냐</b>에 따라 답이 달라집니다(26쪽 기사 읽는 법 ④).</p></div>
+      <p class="mini">부동산 전문가 설문은 "상승"이 많고, 경제전문가 설문은 셋으로 고르게 갈렸습니다. 같은 질문도 <b>누구에게 묻느냐</b>에 따라 답이 달라집니다(29쪽 기사 읽는 법 ④).</p></div>
   </div>
   <div class="note"><b>2028년에 대한 경고</b> — "내년 서울 집값 상승률이 주춤한다고 주택 공급을 획기적으로 늘리지 않으면 2028년에는 집값이 상당히 위험할 수 있다", "굉장한 수요 압력이 지금 축적되고 있다"(서종대 주산연 원장, 12.23). 2027년의 약세 전망을 낸 기관이 오히려 그 다음 해를 걱정한다는 점이 흥미롭습니다.</div>
   <p class="src">출처: 건설산업연구원 「2027년 건설·자재·부동산 경기전망」(11.12, 대한경제·메트로신문), 대한건설정책연구원 세미나(12.1, 아시아경제·뉴스핌), 주택산업연구원 「2027년 주택시장 전망과 정책방향」(12.23, 한국경제·세계일보), 각 언론 설문. 증권사의 집값 전망은 원문을 확인하지 못해 싣지 않았습니다. 기관 전망은 부릿지의 예측이 아닙니다.</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>18</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>20</span></div>
 </section>
 
-<!-- 19. forces -->
+<!-- 21. forces -->
 <section class="pg dense">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">16 · 2027 큰 그림 ③ 힘의 균형</div>
+  <div class="kicker">18 · 2027 큰 그림 ④ 힘의 균형</div>
   <h2>2027년, 밀어 올리는 힘과 누르는 힘</h2>
   <p class="lead">기관 전망이 갈리는 이유는 아래 두 줄의 힘 중 어느 쪽을 더 크게 보느냐의 차이입니다. 각 힘에는 <b>확인할 숫자</b>를 붙였습니다.</p>
   <div class="tug">
@@ -812,16 +904,57 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
     <tr><td class="n">주택산업연구원 (12.23)</td><td>2만2,454</td><td>—</td><td>—</td></tr>
     <tr class="avg"><td class="n">10년 평균 (주산연)</td><td>3만5,943</td><td>—</td><td>서울 비교 기준</td></tr>
   </table>
-  <p class="mini" style="margin-top:6px">같은 해 서울 입주가 1만2,000~2만2,000가구로 두 배 가까이 차이 납니다. 집계 대상(임대·도시형 포함 여부)과 시점이 다르기 때문입니다. 하지만 <b>어느 숫자로 봐도 10년 평균의 35~62%</b>입니다. 한편 2027년 민간 분양 계획(부동산114)은 18만6,461가구입니다 — 하지만 올해 상위 10개사 실적은 계획의 65.6%였듯 계획은 자주 밀립니다.</p>
+  <p class="mini" style="margin-top:6px">같은 해 서울 입주가 1만2,000~2만2,000가구로 두 배 가까이 차이 납니다. 집계 대상(임대·도시형 포함 여부)과 시점이 다르기 때문입니다. 하지만 <b>어느 숫자로 봐도 10년 평균의 35~62%</b>입니다. 한편 2027년 민간 분양 계획(부동산114)은 18만6,461가구입니다 — 하지만 올해 10대 건설사 실적은 계획의 65.5%였듯 계획은 자주 밀립니다.</p>
   <div class="note ana"><span class="tag t-ana">해석</span>위쪽 힘은 대부분 <b>임대 시장</b>을 거쳐 천천히 작용하고, 아래쪽 힘은 <b>금리·대출·세금 일정</b>에 맞춰 빠르게 작용합니다. 그래서 "상반기는 누르는 힘, 하반기로 갈수록 밀어 올리는 힘"이라는 시간표를 그리는 전문가가 많습니다(반등 시점을 3분기로 본 응답 45%, 아주경제 설문). 다만 금리가 예상보다 오래 높으면 이 시간표 전체가 뒤로 밀립니다.</div>
   <p class="src">출처: 직방(12.21), 부동산R114(2026.7, 브릿지경제·한국경제), 한국부동산원·R114 공동 집계(8.31 보도), 주택산업연구원(12.23), 부동산114 분양 계획 조사(연합뉴스 12.27), 국토교통부 표준주택 공시가격안(12.15), 미디어펜(12.16), 리얼캐스트(12.29), 아주경제 설문(12.29)</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>19</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>21</span></div>
 </section>
 
-<!-- 20. window -->
+<!-- 22. pipe -->
 <section class="pg dense">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">17 · 2027 큰 그림 ④ 세금과 6월</div>
+  <div class="kicker">19 · 2027 큰 그림 ④ 공급의 시차</div>
+  <h2>오늘의 착공이 3년 뒤의 입주 — 공급은 늦게 도착한다</h2>
+  <p class="lead">아파트는 허가를 받고, 공사를 시작하고(착공), 3년쯤 지어야 입주합니다. 그래서 <b>2027년 입주는 대부분 2023~2024년 착공에서 이미 정해졌고</b>, 2027년의 착공이 2030년 무렵의 입주를 정합니다.</p>
+  <div class="flow">
+    <div class="fs"><b>인허가</b><span>짓겠다는 허가</span></div>
+    <div class="fa">모두 착공되지는 않음<small>서울 정비사업 관리처분 후 미착공 6만922호(2026.3)</small></div>
+    <div class="fs"><b>착공</b><span>공사 시작</span></div>
+    <div class="fa">평균 약 3년<small>2022년 착공 단지 평균 38개월(2013년 30개월)</small></div>
+    <div class="fs hl"><b>준공·입주</b><span>실제로 늘어나는 집</span></div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box"><h4>3년 전 착공이 지금의 입주가 됐다</h4><ul>
+      <li>서울 주택 착공은 2022년 6만2,688가구 → 2023년 3만3,305가구(<b>−46.9%</b>) → 2024년 2만6,066가구로 줄었습니다(국토부 확정통계).</li>
+      <li>그 결과 2026년 1~11월 서울 준공은 −22.3%입니다.</li></ul>
+      <blockquote>"당시 착공 물량이 줄어든 영향이 현재 준공 실적 감소로 나타나고 있다"<cite>이은형 대한건설정책연구원 연구위원 · 아시아타임즈 11.28</cite></blockquote></div>
+    <div class="box"><h4>2026년 서울 공급 숫자(1~11월 누적)</h4>
+      <table class="mini-t"><tr><th>단계</th><th>누적</th><th>전년 대비</th><th>11월만</th></tr>
+        <tr><td>인허가</td><td class="n">5만2,818</td><td class="n">+36.2%</td><td>−45.3%</td></tr>
+        <tr><td>착공</td><td class="n">2만6,605</td><td class="n">+19.8%</td><td>−25.5%</td></tr>
+        <tr><td>분양</td><td class="n">1만8,047</td><td class="n">+47.7%</td><td>766가구</td></tr>
+        <tr><td>준공</td><td class="n">3만3,797</td><td class="n r">−22.3%</td><td>−50.0%</td></tr></table>
+      <p class="mini">수도권 전체로는 인허가 −8.3%, 착공 −8.0%, 준공 −19.1%(1~11월). 서울은 허가·착공이 늘었지만 경기 인허가는 −26.3%였습니다.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box"><h4>앞으로의 서울 아파트 입주(부동산R114, 임대 포함)</h4>
+      <div class="chart-box" style="padding:6px 8px 4px;border:0"><svg class="chart" viewBox="0 0 320 116" role="img" aria-label="부동산R114 서울 아파트 입주 물량 2026~2028"><line x1="16" x2="304" y1="96" y2="96" stroke="#CDBFB2"/><rect x="34" y="23.9" width="46" height="72.1" rx="2" fill="#D9A79F"/><text x="57" y="18.9" text-anchor="middle" class="cv">24,682</text><text x="57" y="110" text-anchor="middle" class="cl">2026년</text><rect x="126" y="30.6" width="46" height="65.4" rx="2" fill="#D9A79F"/><text x="149" y="25.6" text-anchor="middle" class="cv">22,378</text><text x="149" y="110" text-anchor="middle" class="cl">2027년</text><rect x="218" y="53.3" width="46" height="42.7" rx="2" fill="#A8352A"/><text x="241" y="48.3" text-anchor="middle" class="cv r">14,615</text><text x="241" y="110" text-anchor="middle" class="cl">2028년</text></svg></div>
+      <p class="mini">임대 제외 기준은 숫자가 다릅니다(21쪽 표). 한 기준 안에서 방향을 읽으세요.</p></div>
+    <div class="box"><h4>목표와 실제 속도</h4><ul>
+      <li>9·7 대책: 수도권 2030년까지 <b>135만 호 착공</b>, 연평균 27만 호(최근 3년 평균 15만8,000호).</li>
+      <li>2026년 1~11월 수도권 착공은 <b>11만6,455호</b>(−8.0%)로 연평균 목표의 절반에 못 미칩니다.</li>
+      <li>걸림돌: 서울 정비사업 평당 공사비 2021년 578.5만 → 2025년 890.3만 원, 착공 지연 사업의 46%가 공사비 갈등(교보증권 분석, 더파워 보도).</li></ul></div>
+  </div>
+  <blockquote class="wide">"향후 2~3년간 서울 아파트 입주 물량 감소와 신규 공급 시차가 맞물리면서 수급 불균형이 심화할 가능성이 크다"<cite>함영진 우리은행 부동산리서치랩장 · 아시아투데이 12.30</cite></blockquote>
+  <div class="note ana" style="margin-top:6px"><span class="tag t-ana">해석</span>2027~2028년 입주 감소는 이미 정해진 결과라 정책으로 바꾸기 어렵습니다. 2026년 서울 착공 누적 증가는 2029년 이후에 긍정적 신호지만 11월까지 석 달 연속 줄었습니다. 2027년에는 <b>매달 국토부 "서울 착공"</b>이 2029~2030년을 미리 보여 주는 숫자입니다.</div>
+  <p class="src">출처: 국토부 11월 주택통계(12.31, 아주경제·현대경제)·확정통계(뉴스토마토 10.19) · 경향신문(12.31) · 아시아타임즈(11.28) · 한국경제(2025.4.22, 이윤홍 분석) · 더파워(11.12) · 부동산R114(아시아투데이 12.30) · 9·7 대책(뉴시스 2025.9.7)</p>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>22</span></div>
+</section>
+
+<!-- 23. window -->
+<section class="pg dense">
+  <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
+  <div class="kicker">20 · 2027 큰 그림 ⑥ 세금과 6월</div>
   <h2>세금 달력이 여는 2027년의 "매도 창"</h2>
   <p class="lead">12.2 통과한 세제개편은 해마다 단계적으로 바뀝니다. 그래서 <b>2027년은 일부 집주인에게 "2028년보다 파는 게 유리한 해"</b>가 됩니다.</p>
   <table class="cmp yr">
@@ -848,13 +981,13 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
     <div class="force"><span class="fn">6.30</span><h4>지방 DSR 완화 종료</h4><p>지방 비규제지역 주담대가 3단계로 바뀌면 대출 한도가 줄 수 있습니다.</p></div>
   </div>
   <p class="src">출처: 재정경제부 세제개편안(8.3)·국회 통과(12.2), 경기신문(8.3), 뉴스웨이(12.10), 국토교통부(9.17·12.18), 금융위원회(12.10). 2029년 이후 중과 규정과 개인별 세액은 법령·세무 상담으로 확인하세요.</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>20</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>23</span></div>
 </section>
 
-<!-- 21. scn -->
+<!-- 24. scn -->
 <section class="pg dense">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">18 · 2027 시나리오</div>
+  <div class="kicker">21 · 2027 시나리오</div>
   <h2>세 갈래의 2027년 — 어떤 신호가 보이면 어느 길인가</h2>
   <p class="lead">부릿지는 확률을 매기지 않습니다. 대신 기관과 전문가의 전망을 <b>세 갈래로 묶고</b>, 각 갈래로 가고 있다는 것을 알려 줄 신호를 붙였습니다. 그림은 모양만 보여 주는 개념도입니다.</p>
   <div class="scn">
@@ -880,13 +1013,13 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
   </div>
   <div class="note ana"><span class="tag t-ana">해석</span>시나리오를 쓰는 이유는 맞히기 위해서가 아니라 <b>"무엇이 보이면 생각을 바꿀지"를 미리 정해 두기 위해서</b>입니다. 2026년에도 가을까지 "역대 최장 상승"이 화제였지만, 매물 증가와 강남 약세라는 신호는 그보다 먼저 나타났습니다.</div>
   <p class="src">근거: 주택산업연구원(12.23), 건설산업연구원(11.12), 대한건설정책연구원(12.1), 뉴스웨이(12.10), 아주경제·머니투데이 설문, 한국은행 점도표(11.26), 미 연준 FOMC(12.9). 시나리오 구분과 신호는 부릿지가 정리한 것으로 예측이 아닙니다.</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>21</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>24</span></div>
 </section>
 
-<!-- 22. 9 -->
+<!-- 25. 9 -->
 <section class="pg">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">19 · 2027 달력</div>
+  <div class="kicker">22 · 2027 달력</div>
   <h2>붉은 양의 해, 날짜가 정해진 일정</h2>
   <p class="lead">아래는 법이나 발표로 날짜가 정해진 일정입니다. 정책은 바뀔 수 있으니 그때그때 다시 확인하세요.</p>
   <div class="cal">
@@ -916,13 +1049,13 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
     </div>
   </div>
   <p class="src">출처: 국토교통부·금융위원회·재정경제부 발표, 한국은행 금통위 일정 — 부릿지 정책 모음(2026.12.30 기준)</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>22</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>25</span></div>
 </section>
 
-<!-- 23. dash -->
+<!-- 26. dash -->
 <section class="pg dense">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">20 · 2027 지표 대시보드</div>
+  <div class="kicker">23 · 2027 지표 대시보드</div>
   <h2>1년 동안 지켜볼 숫자 10개와 "출발점"</h2>
   <p class="lead">2026년 말의 숫자를 <b>출발점</b>으로 적어 두었습니다. 2027년에 새 숫자가 나오면 이 표와 비교해 보세요. 방향을 맞히는 것보다 <b>변화를 빨리 알아채는 것</b>이 중요합니다.</p>
   <table class="dash">
@@ -940,13 +1073,13 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
   </table>
   <div class="note ana" style="margin-top:12px"><span class="tag t-ana">해석</span>숫자 하나로는 판단하지 마세요. 예를 들어 매매가가 내려도 <b>전세가 오르고 매물이 줄면</b> 반등이 가까울 수 있고, 매매가가 보합이어도 <b>매물이 쌓이고 거래가 줄면</b> 약세가 길어질 수 있습니다. 부릿지 최신 동향과 일일 강의에서 이 숫자들을 매주 이어서 다룹니다.</div>
   <p class="src">출발점 출처: 한국부동산원(12.24 발표), 미디어펜(12.16), KB부동산(12월), 한국은행(11.26·12.29), 은행연합회(12.15), 한국은행·금융안정보고서(12.23), 국토교통부(11.30·12.15)</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>23</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>26</span></div>
 </section>
 
-<!-- 24. calc -->
+<!-- 27. calc -->
 <section class="pg dense">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">21 · 직접 계산해 보기</div>
+  <div class="kicker">24 · 직접 계산해 보기</div>
   <h2>2027년 초, 서울 12억 원 아파트를 산다면</h2>
   <p class="lead">규칙은 한 번 계산해 보면 훨씬 잘 보입니다. <b>서울(규제지역·토지거래허가구역) 전용 85㎡ 이하 12억 원 아파트를 무주택자가 산다</b>고 가정했습니다. 다른 대출은 없다고 봤습니다.</p>
   <table class="calc-t">
@@ -973,13 +1106,13 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
   </div>
   <div class="think"><b>생각해 볼 질문</b>금리가 1%p 오르면 4억8,000만 원 대출의 월 상환액은 약 257만 원에서 약 287만 원이 됩니다. 내 한 달 예산이 감당할 수 있는 선은 어디까지인가요? 서울은 토지거래허가구역이라 사면 직접 들어가 살아야 하므로, 세입자가 있는 집은 사기 어렵다는 점도 함께 계산해야 합니다.</div>
   <p class="src">근거: 금융위원회 10·15 대책(LTV·금액 상한·스트레스 하한 3.0%) · 파이낸셜뉴스(2025.10.17, 생애최초 70%) · EBN(12.30, 2027년 규제 유지·DSR 소득 산정 사전예고) · 한국은행 11월 신규 주담대 평균 금리 4.96%(12.29) · 지방세법 취득세율 · 서울시 주택 중개보수 조례 · 인지세법 · 계산은 부릿지가 한 것이며, 실제 한도는 은행 심사·상품·다른 대출에 따라 달라집니다.</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>24</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>27</span></div>
 </section>
 
-<!-- 25. mine -->
+<!-- 28. mine -->
 <section class="pg dense">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">22 · 내 상황별 2027 체크포인트</div>
+  <div class="kicker">25 · 내 상황별 2027 체크포인트</div>
   <h2>나에게 해당하는 것만 골라 보기</h2>
   <p class="lead">같은 정책도 사람마다 영향이 다릅니다. 칸마다 <b>꼭 알아야 할 규칙</b>과 <b>생각해 볼 질문</b>을 나눴습니다.</p>
   <div class="grid2">
@@ -998,20 +1131,20 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
       <li>2027.1.1 이후 양도분(2년 이상 보유한 집) 중과 완화: 2주택 +5%p, 3주택 이상 +10%p → 2028년 +10%p·+15%p</li>
       <li>종부세: 공정시장가액비율 법정 하한 60% → 70%(실제 비율은 시행령)</li>
       <li>규제지역 추가 매수: 취득세 8%·12%, 수도권·규제지역 주담대 불가</li></ul>
-      <p class="think"><b>생각해 볼 질문</b> 2027년은 중과가 가장 가벼운 해지만, 서울에서 세입자가 있는 집은 살 수 있는 사람이 제한됩니다(20쪽). 팔 계획이라면 <b>매수자가 누구일지</b>(실거주 가능한지)부터 따져 보세요.</p></div>
+      <p class="think"><b>생각해 볼 질문</b> 2027년은 중과가 가장 가벼운 해지만, 서울에서 세입자가 있는 집은 살 수 있는 사람이 제한됩니다(23쪽). 팔 계획이라면 <b>매수자가 누구일지</b>(실거주 가능한지)부터 따져 보세요.</p></div>
     <div class="box"><h4>세입자 — 전세·월세로 산다면</h4><ul>
       <li>계약 중 월세 전환은 연 5.25%(기준금리 + 2%p) 상한 · 계약갱신요구권: 한 번 더 2년, 인상 5% 이내</li>
       <li>전입신고 + 확정일자로 대항력·우선변제권 · 전세사기 특별법 2027.5.31까지</li></ul>
       <p class="think"><b>생각해 볼 질문</b> 모든 기관이 2027년 전셋값 상승을 예상합니다. 서울 아파트 전세의 갱신 비중이 52.6%로 늘었듯 갱신요구권은 귀한 카드입니다 — <b>언제 쓸지</b>를 만료 6~2개월 전에 미리 정하세요. 집주인이 기준금리 인상을 이유로 전환율을 올리면 상한(기준금리 + 2%p)을 확인하세요.</p></div>
   </div>
   <p class="src">부릿지 정책 모음에서 "내 상황"을 고르면 해당 정책만 볼 수 있습니다. "생각해 볼 질문"은 판단을 돕기 위한 것이며 권유가 아닙니다. 세금·대출은 개인마다 달라 실제 거래 전에는 세무사·은행 상담을 권합니다.</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>25</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>28</span></div>
 </section>
 
-<!-- 26. 12 -->
+<!-- 29. 12 -->
 <section class="pg">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">23 · 2026에 배운 기사 읽는 법</div>
+  <div class="kicker">26 · 2026에 배운 기사 읽는 법</div>
   <h2>기사 숫자에 속지 않는 8가지</h2>
   <p class="lead">부릿지는 2026년 하반기부터 매일 강의 2개씩, 기사를 읽는 법을 다뤘습니다. 그중 가장 자주 쓰인 8가지입니다.</p>
   <div class="read">
@@ -1025,13 +1158,13 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
     <div class="box"><h4>평균 금리는 섞인 숫자</h4><p>주담대 평균이 내려도 고정형·변동형이 다르게 움직이고, 비중이 바뀌면 평균도 바뀝니다. 내 대출 종류를 보세요.</p><div class="ls">272강</div></div>
   </div>
   <p class="src">강의 번호는 부릿지 일일학습(buridge.vercel.app)에서 찾아볼 수 있습니다.</p>
-  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>26</span></div>
+  <div class="pg-foot"><span>BuRIDGE · 2026 결산 및 2027 미리보기</span><span>29</span></div>
 </section>
 
-<!-- 27. 13 -->
+<!-- 30. 13 -->
 <section class="pg">
   <svg class="mini-sheep" viewBox="0 0 240 190" aria-hidden="true"><use href="#sheep"/></svg>
-  <div class="kicker">24 · 꼭 알아 둘 용어</div>
+  <div class="kicker">27 · 꼭 알아 둘 용어</div>
   <h2>용어 12개</h2>
   <div class="terms">
     <div><b>기준금리</b>한국은행이 정하는 정책 금리. 예금·대출 금리의 출발점</div>
@@ -1052,7 +1185,7 @@ table.calc-t tr.tot td{background:var(--red-xl);color:var(--red);font-weight:800
     <p><b style="color:var(--ink)">매일 아침 강의 2개, 부릿지에서 이어서 공부하세요.</b><br>오늘의 뉴스와 읽는 법, 내 상황에 맞는 정책, 레벨테스트와 학습 로드맵이 있습니다.<br><span style="color:var(--red);font-weight:700">buridge.vercel.app</span></p>
   </div>
   <p class="src" style="margin-top:14px">이 자료는 2026년 12월 30일까지 발표된 공식 자료와 보도를 바탕으로 한 학습용 자료입니다. 투자 권유가 아니며, 정책·세금은 바뀔 수 있으니 실제 거래 전에는 국토교통부·금융위원회·국세청 발표와 전문가 상담으로 확인하세요. 틀린 곳을 발견하면 사이트의 "틀린 곳 알려주기"로 알려 주세요. 자유롭게 나눠 주셔도 됩니다(내용 수정 없이).</p>
-  <div class="pg-foot"><span>부릿지 BuRIDGE · 새해 복 많이 받으세요</span><span>27</span></div>
+  <div class="pg-foot"><span>부릿지 BuRIDGE · 새해 복 많이 받으세요</span><span>30</span></div>
 </section>
 
 </main>
